@@ -15,7 +15,7 @@ My coding agent writes UI it cannot see, and half of my admin work happens in we
 
 ## What I use it for
 
-**QA of my own app, as each kind of user.** On [Piktechs](https://piktechs.com), a browser agent signs in to the test environment as an account in a given state (free, Pro, lapsed, team member, frozen team), follows a one-line goal, and a SQL query on the database checks the result; the agent's "done" counts only as a claim. Sixteen standing checks cover plan gates and workspace permissions. I open-sourced the approach as [account-state-check](https://github.com/emoubarak/account-state-check), and it gets [its own case study](/blog/case-study-jev-check).
+**QA of my own app, as each kind of user.** On [Piktechs](https://piktechs.com), a browser agent signs in to the test environment as an account in a given state (free, Pro, lapsed, team member, frozen team), follows a one-line goal, and a SQL query on the database checks the result; the agent's "done" counts only as a claim. Sixteen standing checks cover plan gates and workspace permissions. I open-sourced the approach as [account-state-check](https://github.com/mahdidaemon/account-state-check), and it gets [its own case study](/blog/case-study-jev-check).
 
 **Screenshots that prove things.** A visible bug gets a screenshot in its ticket. A fixed one gets a before/after pair in the closing comment, so I can check the fix at a glance without running anything. One responsive audit produced a single ticket listing every mobile layout defect with its screenshot, ready to fix in one pass. Taking the "after" shots of a batch of closed tickets also found three follow-up bugs. A screenshot is a claim about the product, so it gets looked at before it gets published.
 

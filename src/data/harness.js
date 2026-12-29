@@ -259,12 +259,12 @@ export const harness = {
   },
 
   openSource: [
-    { name: 'claude-skill-router', url: 'https://github.com/emoubarak/claude-skill-router', text: 'Helps Claude Code load the skills a prompt needs, with a bench that replays your own sessions to measure it.', stack: 'Python · Claude Code hooks' },
-    { name: 'account-state-check', url: 'https://github.com/emoubarak/account-state-check', text: 'A browser agent tests your staging app as each kind of user, then reads the database to check the state of each account.', stack: 'Python · CDP · agent skill' },
-    { name: 'strata-flash-next-rtx3080-20gb', url: 'https://github.com/emoubarak/strata-flash-next-rtx3080-20gb', text: 'Settings and benchmark scripts for a 180B model on a mini PC with an RTX 3080 20 GB over OCuLink.', proof: '≈2,000 tok/s read, 110-204 tok/s write', stack: 'Strata · llama-swap · benchmarks' },
-    { name: 'sunshine-gnome-virtual-display', url: 'https://github.com/emoubarak/sunshine-gnome-virtual-display', text: 'Streams a GNOME desktop to Moonlight on a virtual monitor at the client\'s exact resolution, then puts the desktop back.', proof: 'Network latency 42 ms → 5-9 ms', stack: 'Bash · Python · Mutter' },
-    { name: 'llm-bot', url: 'https://github.com/emoubarak/llm-bot', text: 'An LLM bot for Signal groups, with WhatsApp deploy notes: summaries, voice-note transcripts, images, reminders. OpenRouter or a local model.', proof: 'Used by 7 people since October 2026', stack: 'Python · SQLite · Docker' },
-    { name: 'polymarket-updown-lab', url: 'https://github.com/emoubarak/polymarket-updown-lab', text: 'Trading research with out-of-sample backtests. Result: no tradable edge after fees.', proof: '≈12,000 paper trades, 75 strategy configurations', stack: 'Python · Go' },
+    { name: 'claude-skill-router', url: 'https://github.com/mahdidaemon/skill-router', text: 'Helps Claude Code load the skills a prompt needs, with a bench that replays your own sessions to measure it.', stack: 'Python · Claude Code hooks' },
+    { name: 'account-state-check', url: 'https://github.com/mahdidaemon/account-state-check', text: 'A browser agent tests your staging app as each kind of user, then reads the database to check the state of each account.', stack: 'Python · CDP · agent skill' },
+    { name: 'strata-flash-next-rtx3080-20gb', url: 'https://github.com/mahdidaemon/strata-flash-next-rtx3080-20gb', text: 'Settings and benchmark scripts for a 180B model on a mini PC with an RTX 3080 20 GB over OCuLink.', proof: '≈2,000 tok/s read, 110-204 tok/s write', stack: 'Strata · llama-swap · benchmarks' },
+    { name: 'sunshine-gnome-virtual-display', url: 'https://github.com/mahdidaemon/sunshine-gnome-virtual-display', text: 'Streams a GNOME desktop to Moonlight on a virtual monitor at the client\'s exact resolution, then puts the desktop back.', proof: 'Network latency 42 ms → 5-9 ms', stack: 'Bash · Python · Mutter' },
+    { name: 'llm-bot', url: 'https://github.com/mahdidaemon/llm-bot', text: 'An LLM bot for Signal groups, with WhatsApp deploy notes: summaries, voice-note transcripts, images, reminders. OpenRouter or a local model.', proof: 'Used by 7 people since October 2026', stack: 'Python · SQLite · Docker' },
+    { name: 'polymarket-updown-lab', url: 'https://github.com/mahdidaemon/polymarket-updown-lab', text: 'Trading research with out-of-sample backtests. Result: no tradable edge after fees.', proof: '≈12,000 paper trades, 75 strategy configurations', stack: 'Python · Go' },
   ],
 
   workshop: [
@@ -272,7 +272,7 @@ export const harness = {
     { name: 'Wireless debugging watchdog', icon: icons.shield, text: 'Android keeps turning off wireless debugging, which the phone remote needs. A small app turns it back on, even before the phone is unlocked.', tag: 'private' },
     { name: 'Live dictation', icon: icons.type, text: 'Speech to text at the cursor, French or English, about one second behind, on the CPU. Nothing leaves the house.', tag: 'private' },
     { name: 'Phone-sized screenshots', icon: icons.eye, text: 'Emulates my phone screen with real touch events and flags tap targets under 40 px before I see them.', tag: 'private' },
-    { name: 'prompter', icon: icons.slides, url: 'https://github.com/emoubarak/prompter', text: 'A Markdown script becomes a full-screen teleprompter on the second monitor.', tag: 'open source' },
+    { name: 'prompter', icon: icons.slides, url: 'https://github.com/mahdidaemon/prompter', text: 'A Markdown script becomes a full-screen teleprompter on the second monitor.', tag: 'open source' },
   ],
 
   lessons: [

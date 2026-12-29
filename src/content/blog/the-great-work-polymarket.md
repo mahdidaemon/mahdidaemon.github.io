@@ -96,6 +96,6 @@ I did transmute one thing: my ego, into a method.
 - **When the data contradicts a strategy you like, the strategy dies.** Even if it's called coagula and you were very proud of the name.
 - **"There is nothing here" is a result.** It was my most common one, and this post is me publishing it.
 
-The code and the dated research journal: [polymarket-updown-lab](https://github.com/emoubarak/polymarket-updown-lab).
+The code and the dated research journal: [polymarket-updown-lab](https://github.com/mahdidaemon/polymarket-updown-lab).
 
 **Lead remains lead. At least now it's measured lead.**

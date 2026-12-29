@@ -67,4 +67,4 @@ My rules drift out of date: I start a new project, I phrase things differently. 
 
 One user, one language (I write to Claude in French), one model: Claude Opus 5.5 in Claude Code 2.1.328. A skill Claude would load later in a real session, or had already loaded earlier, counts as a miss on both sides. The labels were proposed by four labeling agents and reviewed in a second pass, and some are judgment calls. Extra loads roughly doubled. Most are defensible, like the design skill on a "this interface is ugly" prompt, but each costs context.
 
-The hook, the bench and the weekly review are on GitHub as a Claude Code plugin: [emoubarak/claude-skill-router](https://github.com/emoubarak/claude-skill-router). Your rules will look nothing like mine, so start from your own transcripts.
+The hook, the bench and the weekly review are on GitHub as a Claude Code plugin: [mahdidaemon/skill-router](https://github.com/mahdidaemon/skill-router). Your rules will look nothing like mine, so start from your own transcripts.

@@ -8,7 +8,7 @@ coverAlt: "A tiny mini PC connected by one cable to a much bigger graphics card,
 tldr:
   - "A 180B model reads prompts at about 2,000 tokens per second and writes at 110 to 204 tokens per second on a mini PC with an RTX 3080 20 GB over one cable."
   - "Same mini PC, same cable, same model as before: the card and a handful of settings did the work."
-  - "Full config, dated benchmarks and reproduce scripts: github.com/emoubarak/strata-flash-next-rtx3080-20gb."
+  - "Full config, dated benchmarks and reproduce scripts: github.com/mahdidaemon/strata-flash-next-rtx3080-20gb."
 ---
 
 Two weeks ago I [ran a 180B model on a mini PC with an 8 GB card](/blog/a-180b-model-in-a-shoebox) and ended with some advice: if you have a similar setup and a GPU in your shopping cart, try this first.
@@ -80,4 +80,4 @@ Speed settings that skip work are only worth it if the answers survive, so I che
 
 In my defense, the software kept its promise. In two weeks: twelve Strata releases, one kernel module and a few environment variables, on top of the card. The same mini PC now reads five times faster and writes twice as fast as when I told you not to upgrade.
 
-So the advice stands, with an update: try the config first. Then buy the card. Then [try the config again](https://github.com/emoubarak/strata-flash-next-rtx3080-20gb).
+So the advice stands, with an update: try the config first. Then buy the card. Then [try the config again](https://github.com/mahdidaemon/strata-flash-next-rtx3080-20gb).

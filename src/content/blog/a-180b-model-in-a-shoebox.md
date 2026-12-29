@@ -8,7 +8,7 @@ coverAlt: "A tiny mini PC and an external graphics card connected by one cable, 
 tldr:
   - "A 180B model reads prompts at about 390 tokens per second and writes at 50 to 57 tokens per second on a mini PC with an 8 GB card."
   - "The engine is Strata; the gains came from its calibration, a better cable and two updates."
-  - "Full config, dated benchmarks and reproduce scripts: github.com/emoubarak/strata-flash-next-egpu."
+  - "Full config, dated benchmarks and reproduce scripts: github.com/mahdidaemon/strata-flash-next-egpu."
 ---
 
 Every year someone announces that you can run a frontier-class model at home. Every year "at home" turns out to mean four GPUs, a 1,600 W power supply and a spouse who no longer asks questions. This one runs on hardware many developers already own.
@@ -69,4 +69,4 @@ A year ago, "a local model on a gaming card" meant a 7B model that apologized a 
 
 And it keeps moving. Strata published 51 releases in the three weeks before this post, and people with stranger hardware than mine send it dozens of pull requests. The software is improving faster than the hardware I could buy to replace it.
 
-So if you have a similar setup and a 3,000 euro GPU in your shopping cart: try this first. The config is [on GitHub](https://github.com/emoubarak/strata-flash-next-egpu).
+So if you have a similar setup and a 3,000 euro GPU in your shopping cart: try this first. The config is [on GitHub](https://github.com/mahdidaemon/strata-flash-next-egpu).

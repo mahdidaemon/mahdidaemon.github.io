@@ -216,7 +216,7 @@ The rule is now written down: **the local model proposes, it never closes.** In 
 
 ## The local model next to a Claude subscription
 
-I run Qwen3.8-Flash-Next, a 180B mixture-of-experts model (about 6B active per token), with the [Strata](https://github.com/Niko1221/Strata) inference engine on an RTX 3080 20 GB and 64 GB of RAM. It writes 110 to 204 tokens per second and reads about 2,000 per second on long prompts ([benchmarks](https://github.com/emoubarak/strata-flash-next-rtx3080-20gb)).
+I run Qwen3.8-Flash-Next, a 180B mixture-of-experts model (about 6B active per token), with the [Strata](https://github.com/Niko1221/Strata) inference engine on an RTX 3080 20 GB and 64 GB of RAM. It writes 110 to 204 tokens per second and reads about 2,000 per second on long prompts ([benchmarks](https://github.com/mahdidaemon/strata-flash-next-rtx3080-20gb)).
 
 ![Services page of the mini PC: RTX 3080 eGPU at 93% memory with the 180B model loaded, RAM at 84%, processor at 19%, and a "Local AI" section with the model switcher, the RTX arbiter ("Target: Strata, default") and the list of models that can be loaded on the GPU.](/blog/one-person-it-department/services.webp)
 
