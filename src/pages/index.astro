@@ -1,127 +1,36 @@
 ---
-import Layout from '../layouts/Layout.astro';
-import Icon from '../components/Icon.astro';
-import Loop from '../components/Loop.astro';
-import { identity, testimonials } from '../data/profile.js';
-import { projects, showcases, groups, linkLabel } from '../data/projects.js';
+import Layout from '../layouts/Plain.astro';
+import { identity } from '../data/profile.js';
+import { projects, showcases, groups } from '../data/projects.js';
 
-const shelves = groups.map((g) => {
-  const items = projects.filter((p) => p.group === g.key && !p.showcase);
-  const n = items.length + (g.more ? 1 : 0);
-  // empty places that let the plank run to the end of the last row, on three columns and on two
-  return { ...g, items, gaps3: (3 - (n % 3)) % 3, gaps2: n % 2 };
-}).filter((g) => g.items.length);
-const [driveco, deuspi] = testimonials;
-const logos = [
-  { name: 'DRIVECO', file: 'driveco', h: '1.5rem' },
-  { name: 'Board of Cyber', file: 'board-of-cyber', h: '2.2rem' },
-  { name: 'ALTAO Santé', file: 'altao', h: '2.3rem' },
-  { name: 'Worldline', file: 'worldline', h: '1.15rem' },
-  { name: 'Deuspi', file: 'deuspi', h: '1.6rem' },
-  { name: 'KSUR', file: 'ksur', h: '1.7rem' },
-];
-// left %, top %, delay (s) of the fireflies over the picture
-const flies = [[81, 58, 0], [84, 40, 1.4], [86.5, 66, 2.6], [83, 74, 3.7], [87, 48, 4.4], [24, 40, 0.8], [30, 32, 2.1], [44, 36, 3.2], [67, 46, 1.9], [70, 34, 4.9]];
+const lists = [
+  { label: 'Main projects', items: showcases },
+  ...groups.map((g) => ({ ...g, items: projects.filter((p) => p.group === g.key && !p.showcase) })),
+].filter((l) => l.items.length);
 ---
 
-<Layout title="El Mahdi Moubarak - Software & AI Engineer" overlay>
-  <section class="cabin" data-hero>
-    <div class="cabin__view">
-      <picture>
-        <source media="(max-width: 760px)" srcset="/cabin/cabin-mobile.webp" width="1836" height="720" />
-        <img src="/cabin/cabin-1800.webp" srcset="/cabin/cabin-1800.webp 1800w, /cabin/cabin-3000.webp 3000w" sizes="100vw" width="3000" height="1000" fetchpriority="high"
-          alt="Drawing of a wooden cabin at night: a workbench with a wide screen, a mini PC and an open graphics card, lanterns, glowing mushrooms, a guitar, and a door open on the forest" />
-      </picture>
-      {flies.map(([x, y, d]) => <i class="fly" style={`left:${x}%;top:${y}%;animation-delay:-${d}s`} aria-hidden="true"></i>)}
-      <button type="button" class="lantern" data-theme-toggle aria-label="Lantern: switch between night and day" title="Night or day"></button>
-    </div>
-    <div class="wrap cabin__text">
-      <h1 class="t-display">{identity.name}</h1>
-      <div class="cabin__row">
-        <p class="t-lede">{identity.headline.en}.</p>
-        <div class="cabin__actions">
-          <a href="#work" class="btn btn--solid">See the work <Icon name="down" /></a>
-          <a href="/cv" class="btn btn--line">CV</a>
-        </div>
-      </div>
-    </div>
-  </section>
+<Layout title="El Mahdi Moubarak - Software & AI Engineer" home>
+  <h1>{identity.name}</h1>
+  <p>Software and AI engineer in France. I co-founded Piktechs and lead its engineering.</p>
+  <p class="links">
+    <a href={`mailto:${identity.email}`}>Email</a>
+    <a href={identity.github}>GitHub</a>
+    <a href={identity.linkedin}>LinkedIn</a>
+    <a href="/cv">CV</a>
+    <a href="/blog">Case studies</a>
+  </p>
 
-  <section class="wrap bench" id="work" aria-label="Main projects">
-    {showcases.map((p) => (
-      <article class="show" data-reveal>
-        <div class="show__media">
-          {p.video ? <Loop src={p.video} poster={p.poster} label={`${p.title}: a short demo`} /> : <a href={`/work/${p.slug}`} tabindex="-1" aria-hidden="true"><img src={p.thumb} alt="" width="1600" height="1000" decoding="async" /></a>}
-        </div>
-        <div class="show__body">
-          <p class="t-meta">{p.kind} · {p.role}</p>
-          <h2 class="t-h2"><a href={`/work/${p.slug}`}>{p.title}</a></h2>
-          <p class="t-lede">{p.line}</p>
-          <div class="show__links">
-            <a href={`/work/${p.slug}`} class="btn btn--solid btn--sm">How I built it <Icon name="arrow" /></a>
-            <a href={p.url} target="_blank" rel="noopener noreferrer" class="link-arrow">{linkLabel(p.url)} <Icon name="out" /></a>
-          </div>
-        </div>
-      </article>
-    ))}
-  </section>
-
-  <div class="wrap shelves">
-    {shelves.map((g) => (
-      <section aria-labelledby={`shelf-${g.key}`}>
-        <h2 class="t-h3" id={`shelf-${g.key}`}>{g.label}</h2>
-        <ul class="shelf">
-          {g.items.map((p) => (
-            <li class="item">
-              <div class="item__stand"><img src={p.thumb} alt={p.thumbAlt} width="1600" height="1000" loading="lazy" decoding="async" /></div>
-              <h3 class="item__title"><a href={`/work/${p.slug}`}>{p.title}</a></h3>
-              <p class="item__line">{p.line}</p>
-            </li>
+  <div id="work">
+    {lists.map((l) => (
+      <section>
+        <h2>{l.label}</h2>
+        <dl class="list">
+          {l.items.map((p) => (
+            <div><dt><a href={`/work/${p.slug}`}>{p.title}</a></dt><dd>{p.line}</dd></div>
           ))}
-          {g.more && (
-            <li class="item item--more">
-              <div class="item__stand"><a href={g.more.href} target="_blank" rel="noopener noreferrer" class="link-arrow">{g.more.label} <Icon name="out" /></a></div>
-            </li>
-          )}
-          {Array.from({ length: g.gaps3 }, () => <li class="item item--gap item--gap3" aria-hidden="true"><div class="item__stand"></div></li>)}
-          {g.gaps2 === 1 && <li class="item item--gap item--gap2" aria-hidden="true"><div class="item__stand"></div></li>}
-        </ul>
+        </dl>
+        {l.more && <p><a href={l.more.href}>{l.more.label}</a></p>}
       </section>
     ))}
   </div>
-
-  <section class="wrap about" aria-labelledby="about">
-    <div>
-      <h2 class="t-h3" id="about">Who works here</h2>
-      <p class="about__text">I co-founded Piktechs and lead its engineering. Before that: a hospital platform at ALTAO, as its only engineer, then three years at Board of Cyber, on a cyber-rating SaaS used by 200+ organizations.</p>
-      <p class="about__text">Off the bench: guitar for 17 years, philosophy, and strength training.</p>
-      <p class="t-meta">{identity.location.en}</p>
-    </div>
-    <div class="about__quotes">
-      <figure>
-        <blockquote>“He brought both technical depth and a very practical mindset.”</blockquote>
-        <figcaption class="t-meta">{driveco.role.en}, {driveco.org}, <a class="link" href="https://www.linkedin.com/posts/el-mahdi-moubarak_merci-%C3%A0-toute-l%C3%A9quipe-driveco-de-mavoir-share-7480266785208926210-AIX7/" target="_blank" rel="noopener noreferrer">on LinkedIn</a>, after an AI training I gave</figcaption>
-      </figure>
-      <figure>
-        <blockquote>“He taught himself what he needed and built the app autonomously.”</blockquote>
-        <figcaption class="t-meta">{deuspi.role.en}, {deuspi.org}, on Malt, translated from French</figcaption>
-      </figure>
-    </div>
-    <div class="logos about__logos" role="group" aria-label="Companies I have worked with">
-      {logos.map((l) => <span class="logo" role="img" aria-label={l.name} style={`--src:url(/logos/${l.file}.png);--h:${l.h}`}></span>)}
-    </div>
-  </section>
-
-  <section class="wrap door" id="contact" aria-labelledby="contact-title">
-    <div class="door__panel on-wood">
-      <h2 class="t-page" id="contact-title">The door is open</h2>
-      <p class="t-lede">Tell me what you need built, in a few lines or on a call.</p>
-      <div class="door__links">
-        <a href={identity.calendly} target="_blank" rel="noopener noreferrer" class="btn btn--solid">Book a call <Icon name="arrow" /></a>
-        <a href={`mailto:${identity.email}`} class="btn btn--line">{identity.email}</a>
-        <a href={identity.linkedin} target="_blank" rel="noopener noreferrer" class="btn btn--ghost">LinkedIn</a>
-        <a href={identity.github} target="_blank" rel="noopener noreferrer" class="btn btn--ghost">GitHub</a>
-      </div>
-    </div>
-  </section>
 </Layout>

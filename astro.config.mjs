@@ -20,6 +20,7 @@ export default defineConfig({
   },
   // /kit and /404 are noindex; /my-cv/* are redirects
   integrations: [sitemap({ filter: (page) => !/\/(kit|404|portfolio)\/?$/.test(page) && !page.includes('/my-cv') })],
+  markdown: { shikiConfig: { theme: 'github-light' } },
   vite: {
     plugins: [tailwindcss()]
   }

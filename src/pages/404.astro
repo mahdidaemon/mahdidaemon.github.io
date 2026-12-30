@@ -1,8 +1,8 @@
 ---
-import Layout from '../layouts/Layout.astro';
+import Layout from '../layouts/Plain.astro';
 ---
 
-<Layout title="Page not found - El Mahdi Moubarak" noindex={true} contained>
+<Layout title="Page not found - El Mahdi Moubarak" noindex={true}>
   <script is:inline>
     // Old project-site links (/my-cv/...) map to the same path at the root;
     // anything else goes home.
@@ -15,7 +15,7 @@ import Layout from '../layouts/Layout.astro';
   <noscript>
     <meta http-equiv="refresh" content="0; url=/" />
   </noscript>
-  <div class="max-w-2xl mx-auto py-24 text-center">
-    <p class="text-lg">Redirecting to <a href="/" class="underline">moubarak.dev</a>…</p>
+  <div>
+    <p>Redirecting to <a href="/">moubarak.dev</a>…</p>
   </div>
 </Layout>

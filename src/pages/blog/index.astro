@@ -1,99 +1,24 @@
 ---
-import Layout from '../../layouts/Layout.astro';
-import PageHero from '../../components/PageHero.astro';
-import Icon from '../../components/Icon.astro';
-import PostList from '../../components/PostList.astro';
+import Layout from '../../layouts/Plain.astro';
 import { getCollection } from 'astro:content';
 
-const allPosts = await getCollection('blog', ({ data }) => !data.draft);
-const sortedPosts = allPosts.sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
-const caseStudies = sortedPosts.filter((p) => p.data.tags.includes('Case Study')).sort((a, b) => Number(b.data.featured) - Number(a.data.featured));
-const articles = sortedPosts.filter((p) => !p.data.tags.includes('Case Study'));
-const [featured, ...others] = caseStudies;
-const base = import.meta.env.BASE_URL.replace(/\/$/, '');
-const src = (c: string) => (c.startsWith('/') ? `${base}${c}` : c);
-const shortTitle = (t: string) => t.replace(/^Case Study:\s*/, '');
-const minutes = (body = '') => Math.max(2, Math.round(body.split(/\s+/).length / 230));
-// hero card: the newest post, cover and title only
-const [latest] = sortedPosts;
+const posts = (await getCollection('blog', ({ data }) => !data.draft)).sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+const isCase = (p) => p.data.tags.includes('Case Study');
+const lists = [
+  { id: 'case-studies', label: 'Case studies', items: posts.filter(isCase) },
+  { id: 'articles', label: 'Articles', items: posts.filter((p) => !isCase(p)) },
+].filter((l) => l.items.length);
+const date = (d: Date) => d.toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' });
 ---
 
 <Layout title="Case studies and notes - El Mahdi Moubarak" description="Case studies and articles on AI engineering, Claude Code, browser agents and shipping products." ogImage="/og/blog.png?v=4" ogAlt="Blog of El Mahdi Moubarak: two article covers, a phone scanning a business card and a desk at night with checks passing on screen">
-  <PageHero eyebrow="Case studies and notes">
-    <h1 class="t-page">
-      <span class="rise"><span style="--i:0">Notes from</span></span>
-      <span class="rise"><span style="--i:1">the work</span></span>
-    </h1>
-    <p class="t-lede hero__lede fade-up" style="--i:1">Case studies from Piktechs and my open-source tools, and articles on working with AI agents every day.</p>
-    <div class="hero__actions fade-up" style="--i:2">
-      <a href="#case-studies" class="btn btn--solid">Case studies <Icon name="down" /></a>
-      <a href="#articles" class="btn btn--line">Articles</a>
-    </div>
-    <div slot="visual" class="hero-feature fade-up" style="--i:2">
-      <div class="latest">
-        <a href={`${base}/blog/${latest.id}`} class="latest__main">
-          {latest.data.cover && <span class="latest__media"><img src={src(latest.data.cover)} alt={latest.data.coverAlt ?? ''} width="1200" height="630" /></span>}
-          <span class="latest__body">
-            <span class="t-meta">Latest</span>
-            <span class="latest__title">{shortTitle(latest.data.title)}</span>
-          </span>
-        </a>
-      </div>
-    </div>
-  </PageHero>
-
-  {caseStudies.length > 0 && (
-    <section class="wrap section" id="case-studies">
-      <div class="s-head">
-        <div>
-          <p class="t-eyebrow">Piktechs and open source</p>
-          <h2 class="t-h2">Case studies</h2>
-        </div>
-      </div>
-
-      {featured && (
-        <a href={`${base}/blog/${featured.id}`} class="card card--wide mb-[clamp(1.25rem,2.4vw,2.25rem)]" data-reveal>
-          {featured.data.cover && (
-            <div class="card__media"><img src={src(featured.data.cover)} alt={featured.data.coverAlt ?? ''} loading="eager" /></div>
-          )}
-          <div class="card__body">
-            <p class="t-meta">Case study · {minutes(featured.body)} min read</p>
-            <h3 class="t-h3 card__title mt-4">{shortTitle(featured.data.title)}</h3>
-            <p class="text-2 leading-relaxed mt-5">{featured.data.description}</p>
-            <span class="link-arrow mt-8">Read the case study <Icon name="arrow" /></span>
-          </div>
-        </a>
-      )}
-
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-[clamp(1.25rem,2.4vw,2.25rem)]">
-        {others.map((p, i) => (
-          <a href={`${base}/blog/${p.id}`} class="card" data-reveal style={`--i:${i}`}>
-            {p.data.cover && (
-              <div class="card__media card__media--fit"><img src={src(p.data.cover)} alt={p.data.coverAlt ?? ''} loading="lazy" /></div>
-            )}
-            <div class="card__body">
-              <p class="t-meta">Case study · {minutes(p.body)} min read</p>
-              <h3 class="t-h4 card__title mt-3">{shortTitle(p.data.title)}</h3>
-              <p class="text-2 leading-relaxed mt-4 line-clamp-3">{p.data.description}</p>
-              <span class="link-arrow mt-auto pt-6">Read <Icon name="arrow" /></span>
-            </div>
-          </a>
-        ))}
-      </div>
+  <h1>Case studies and notes</h1>
+  {lists.map((l) => (
+    <section>
+      <h2 id={l.id}>{l.label}</h2>
+      <ul>
+        {l.items.map((p) => <li><a href={`/blog/${p.id}`}>{p.data.title.replace(/^Case Study:\s*/, '')}</a> <time class="small" datetime={p.data.pubDate.toISOString()}>{date(p.data.pubDate)}</time></li>)}
+      </ul>
     </section>
-  )}
-
-  <section class="wrap section" id="articles">
-    <div class="s-head">
-      <div>
-        <p class="t-eyebrow">Writing</p>
-        <h2 class="t-h2">Articles</h2>
-      </div>
-    </div>
-    {articles.length === 0 ? (
-      <p class="text-[var(--muted)]">Nothing here yet.</p>
-    ) : (
-      <PostList posts={articles} dateStyle="long" />
-    )}
-  </section>
+  ))}
 </Layout>

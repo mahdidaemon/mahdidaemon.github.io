@@ -1,0 +1,24 @@
+---
+import '../styles/plain.css';
+import Head, { type Props as HeadProps } from '../components/Head.astro';
+import { identity } from '../data/profile.js';
+
+interface Props extends HeadProps {
+  /** The home page carries the name itself, so it has no link back to it. */
+  home?: boolean;
+}
+const { home = false, ...head } = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+<head>
+  <Head {...head} />
+</head>
+<body>
+  {!home && <p class="top"><a href="/">{identity.name}</a></p>}
+  <main id="main">
+    <slot />
+  </main>
+</body>
+</html>

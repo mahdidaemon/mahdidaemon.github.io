@@ -1,0 +1,54 @@
+/* The whole look of the site: black on white, one font, blue links, one column. */
+:root { color-scheme: light; --text: #111; --soft: #555; --line: #ddd; --link: #0645ad; --visited: #5a3696; --page: #fff; }
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  max-width: 49rem;
+  margin: 0 auto;
+  padding: 3.5rem 1.25rem 5rem;
+  font: 1.0625rem/1.6 system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  color: var(--text);
+  background: var(--page);
+  overflow-wrap: break-word;
+}
+a { color: var(--link); text-underline-offset: 0.15em; }
+a:visited { color: var(--visited); }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 2px solid var(--link); outline-offset: 3px; }
+h1, h2, h3, h4 { line-height: 1.3; text-wrap: balance; }
+h1 { margin: 0 0 0.5rem; font-size: 1.75rem; }
+h2 { margin: 2.75rem 0 0.75rem; font-size: 1.1875rem; }
+h3, h4 { margin: 1.75rem 0 0.25rem; font-size: 1.0625rem; }
+p, ul, ol { margin: 0 0 1rem; }
+ul, ol { padding-left: 1.25rem; }
+li { margin-bottom: 0.35rem; }
+img, video { display: block; max-width: 100%; height: auto; border: 1px solid var(--line); }
+figure { margin: 2rem 0; }
+time { white-space: nowrap; }
+.small, figcaption { font-size: 0.9375rem; color: var(--soft); }
+figcaption { margin-top: 0.5rem; }
+.top { margin-bottom: 2.5rem; }
+.links a { margin-right: 1.1rem; white-space: nowrap; }
+
+/* name on the left, one sentence on the right */
+.list { margin: 0; }
+.list > div { display: grid; grid-template-columns: 12.5rem 1fr; gap: 0 1.5rem; margin-bottom: 0.7rem; }
+.list dt { font-weight: 600; }
+.list dd { margin: 0; }
+.list--facts dt { font-weight: 400; color: var(--soft); }
+.list--facts > div { grid-template-columns: 6.5rem 1fr; margin-bottom: 0.25rem; }
+@media (max-width: 600px) {
+  body { padding-top: 2rem; }
+  .list > div { grid-template-columns: 1fr; margin-bottom: 1rem; }
+  .list--facts > div { grid-template-columns: 6.5rem 1fr; margin-bottom: 0.25rem; }
+}
+
+/* articles */
+code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.9em; }
+pre { overflow-x: auto; margin: 0 0 1rem; padding: 0.9rem 1rem; border: 1px solid var(--line); line-height: 1.5; }
+blockquote { margin: 0 0 1rem; padding-left: 1rem; border-left: 3px solid var(--line); }
+table { display: block; overflow-x: auto; margin: 0 0 1rem; border-collapse: collapse; font-size: 0.9375rem; }
+th, td { padding: 0.4rem 0.75rem 0.4rem 0; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+hr { margin: 2.5rem 0; border: 0; border-top: 1px solid var(--line); }
+
+@media print { body { padding: 0; } }

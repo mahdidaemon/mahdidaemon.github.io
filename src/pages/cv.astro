@@ -1,211 +1,48 @@
 ---
-import Layout from '../layouts/Layout.astro';
-import PageHero from '../components/PageHero.astro';
-import Icon from '../components/Icon.astro';
-import { identity, experiences, education, techGroups, interests, } from '../data/profile.js';
-import { projects } from '../data/projects.js';
+import Layout from '../layouts/Plain.astro';
+import { identity, experiences, education, techGroups, interests } from '../data/profile.js';
 
-const base = import.meta.env.BASE_URL.replace(/\/$/, '');
-const href = (h: string) => (h.startsWith('/') ? `${base}${h}` : h);
-const ext = (h: string) => !h.startsWith('/');
-// the light markup of profile.js: **key phrase** in bold, ==result== in the accent colour
+// the light markup of profile.js: **key phrase** and ==result==, both in bold
 const esc = (t: string) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-const md = (t: string) => esc(t)
-  .replace(/\*\*(.+?)\*\*/g, '<strong class="font-semibold text-[var(--text)]">$1</strong>')
-  .replace(/==(.+?)==/g, '<strong class="font-semibold text-[var(--accent)]">$1</strong>');
-const toc = [
-  { id: 'profile', label: 'Profile' },
-  { id: 'experience', label: 'Experience' },
-  { id: 'education', label: 'Education' },
-  { id: 'skills', label: 'Technical expertise' },
-  { id: 'projects', label: 'Projects' },
-  { id: 'interests', label: 'Beyond code' },
-];
+const md = (t: string) => esc(t).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>').replace(/==(.+?)==/g, '<strong>$1</strong>');
 ---
 
 <Layout title="CV - El Mahdi Moubarak" description="CV of El Mahdi Moubarak, software and AI engineer: SaaS products, LLM features and browser agents in production. PDF in English and French." ogImage="/og/cv.png?v=6">
-  <PageHero eyebrow="El Mahdi Moubarak">
-    <h1 class="t-page">
-      <span class="rise"><span style="--i:0">Curriculum</span></span>
-      <span class="rise"><span style="--i:1">vitae</span></span>
-    </h1>
-    <p class="t-lede hero__lede fade-up" style="--i:1">{identity.cvTitle.en}</p>
-    <div class="hero__actions fade-up" style="--i:2">
-      <a href={`${base}/cv-en.pdf`} download class="btn btn--solid">PDF in English <Icon name="down" /></a>
-      <a href={`${base}/cv-fr.pdf`} download class="btn btn--line" lang="fr">PDF en français <Icon name="down" /></a>
-    </div>
-    <a href={identity.calendly} target="_blank" rel="noopener noreferrer" class="link-arrow mt-6 fade-up" style="--i:3">Book a call <Icon name="arrow" /></a>
-    <div slot="visual" class="fan">
-      <a href={`${base}/cv-fr.pdf`} download class="fan__item fan__item--link" style="--i:0;--r:-7deg;--r0:-12deg;width:50%;top:7%;right:40%" aria-label="Download the CV in French (PDF)" lang="fr"><img src={`${base}/cv-fr-page.webp`} alt="" width="900" height="1272" /><span class="fan__tag">PDF en français <Icon name="down" /></span></a>
-      <a href={`${base}/cv-en.pdf`} download class="fan__item fan__item--link" style="--i:1;--r:4deg;--r0:9deg;width:54%;top:4%;right:4%" aria-label="Download the CV in English (PDF)"><img src={`${base}/cv-en-page.webp`} alt="" width="900" height="1272" /><span class="fan__tag">PDF in English <Icon name="down" /></span></a>
-    </div>
-  </PageHero>
+  <h1>CV</h1>
+  <p>{identity.cvTitle.en}</p>
+  <p class="links"><a href="/cv-en.pdf">PDF in English</a> <a href="/cv-fr.pdf" lang="fr">PDF en français</a></p>
+  <p>Full-stack and AI engineer. Three years on a cyber-rating SaaS used by 200+ organizations, one as the only engineer of a hospital platform, now CTO of a B2B SaaS in production.</p>
+  <p class="small">{identity.location.en}<br />{identity.languages.en}</p>
 
-  <div class="wrap pt-[clamp(3.5rem,7vw,7rem)] pb-[var(--section)] lg:grid lg:grid-cols-[13rem_minmax(0,1fr)] lg:gap-x-[clamp(3rem,6vw,7rem)]">
-    <aside class="hidden lg:block">
-      <nav class="toc sticky top-[calc(var(--header-h)+2.5rem)]" aria-label="On this page" data-toc>
-        <p class="t-eyebrow mb-4">On this page</p>
-        {toc.map((t) => <a href={`#${t.id}`} data-toc-link={t.id}>{t.label}</a>)}
-      </nav>
-    </aside>
+  <h2 id="experience">Experience</h2>
+  {experiences.map((exp) => (
+    <section>
+      <h3>{exp.url ? <a href={exp.url}>{exp.company}</a> : exp.company}, {exp.role}</h3>
+      <p class="small">{exp.period} · {exp.location}</p>
+      <p set:html={md(exp.summary)} />
+      {exp.achievements.length > 0 && <ul>{exp.achievements.map((a) => <li set:html={md(a)} />)}</ul>}
+      {exp.ventures?.map((v) => (
+        <>
+          <h4>{v.url ? <a href={v.url}>{v.name}</a> : v.name}, {v.role}, since {v.since}</h4>
+          <p set:html={md(v.summary)} />
+          <ul>{v.achievements.map((a) => <li set:html={md(a)} />)}</ul>
+          {v.links && <p class="links">{v.links.map((l) => <><a href={l.href}>{l.label}</a>{' '}</>)}</p>}
+        </>
+      ))}
+      {exp.stack && <p class="small">Stack: {exp.stack.join(', ')}</p>}
+      {exp.links && <p class="links">{exp.links.map((l) => <><a href={l.href}>{l.label}</a>{' '}</>)}</p>}
+    </section>
+  ))}
 
-    <div class="min-w-0 max-w-[58rem] space-y-[clamp(4.5rem,8vw,7.5rem)]">
-      <!-- Profile -->
-      <section id="profile" data-toc-section>
-        <p class="t-eyebrow mb-5">Profile</p>
-        <p class="t-statement !text-[clamp(1.45rem,1.1rem+1.3vw,2.25rem)] !font-medium">
-          Full-stack and AI engineer. Three years on a cyber-rating SaaS used by 200+ organizations, one as the only engineer of a hospital platform, now CTO of a B2B SaaS in production.
-        </p>
-        <p class="t-meta mt-6">{identity.location.en} · {identity.languages.en}</p>
-      </section>
+  <h2 id="education">Education</h2>
+  <ul>{education.map((e) => <li>{e.degree}, {e.school} ({e.detail.replace(/\.$/, '')}), {e.period}</li>)}</ul>
 
-      <!-- Experience -->
-      <section id="experience" data-toc-section>
-        <p class="t-eyebrow mb-3">Career</p>
-        <h2 class="t-h2 mb-12">Experience</h2>
-        <div>
-          {experiences.map((exp) => (
-            <article class="grid md:grid-cols-[11rem_minmax(0,1fr)] gap-x-10 gap-y-3 py-10 border-t border-[var(--line)]" data-reveal>
-              <div>
-                <p class="t-meta !text-[var(--text)]">{exp.period}</p>
-                <p class="t-meta mt-1">{exp.location}</p>
-              </div>
-              <div>
-                <h3 class="t-h4">{exp.url
-                  ? <a href={exp.url} target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 hover:text-[var(--accent)] transition-colors">{exp.company}<span class="inline-block w-[0.8em] text-[var(--accent)]"><Icon name="out" /></span></a>
-                  : exp.company}</h3>
-                <p class="font-medium text-2 mt-1">{exp.role}</p>
-                <p class="mt-4 leading-relaxed" set:html={md(exp.summary)} />
-                {exp.achievements.length > 0 && (
-                  <ul class="bullet-list mt-5 text-2 leading-relaxed">
-                    {exp.achievements.map((a) => <li set:html={md(a)} />)}
-                  </ul>
-                )}
-                {exp.ventures && exp.ventures.map((v) => (
-                  <div class="mt-7">
-                    <p class="flex flex-wrap items-baseline gap-x-2">
-                      <span class="font-semibold">{v.url
-                        ? <a href={v.url} target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 hover:text-[var(--accent)] transition-colors">{v.name}<span class="inline-block w-[0.8em] text-[var(--accent)]"><Icon name="out" /></span></a>
-                        : v.name}</span>
-                      <span class="text-2">· {v.role}</span>
-                      <span class="t-meta">· since {v.since}</span>
-                    </p>
-                    <p class="mt-2 leading-relaxed text-2" set:html={md(v.summary)} />
-                    <ul class="bullet-list mt-3 text-2 leading-relaxed">
-                      {v.achievements.map((a) => <li set:html={md(a)} />)}
-                    </ul>
-                    {v.links && (
-                      <div class="mt-3 flex flex-wrap gap-x-6 gap-y-2">
-                        {v.links.map((l) => (
-                          <a href={href(l.href)} target={ext(l.href) ? '_blank' : undefined} rel={ext(l.href) ? 'noopener noreferrer' : undefined} class="link-arrow text-[0.95rem] !text-[var(--accent)]">{l.label} <Icon name="arrow" /></a>
-                        ))}
-                      </div>
-                    )}
-                  </div>
-                ))}
-                {exp.stack && <p class="t-meta mt-5"><span class="font-semibold !text-[var(--text)]">Stack</span> · {exp.stack.join(' · ')}</p>}
-                {exp.links && (
-                  <div class="mt-5 flex flex-wrap gap-x-6 gap-y-2">
-                    {exp.links.map((l) => (
-                      <a href={href(l.href)} target={ext(l.href) ? '_blank' : undefined} rel={ext(l.href) ? 'noopener noreferrer' : undefined} class="link-arrow text-[0.95rem] !text-[var(--accent)]">{l.label} <Icon name="arrow" /></a>
-                    ))}
-                  </div>
-                )}
-              </div>
-            </article>
-          ))}
-        </div>
-      </section>
+  <h2 id="skills">Skills</h2>
+  <dl class="list">{techGroups.map((g) => <div><dt>{g.label}</dt><dd>{g.items.join(', ')}</dd></div>)}</dl>
 
-      <!-- Education -->
-      <section id="education" data-toc-section>
-        <p class="t-eyebrow mb-3">Studies</p>
-        <h2 class="t-h2 mb-10">Education</h2>
-        {education.map((edu) => (
-          <div class="grid md:grid-cols-[11rem_minmax(0,1fr)] gap-x-10 gap-y-2 py-7 border-t border-[var(--line)]" data-reveal>
-            <p class="t-meta !text-[var(--text)]">{edu.period}</p>
-            <div>
-              <h3 class="t-h4">{edu.degree}</h3>
-              <p class="text-2 mt-1">{edu.school} · {edu.detail}</p>
-            </div>
-          </div>
-        ))}
-      </section>
+  <h2 id="interests">Beyond code</h2>
+  <dl class="list">{interests.map((i) => <div><dt>{i.title}</dt><dd>{i.detail}</dd></div>)}</dl>
 
-      <!-- Technical Stack -->
-      <section id="skills" data-toc-section>
-        <p class="t-eyebrow mb-3">Stack</p>
-        <h2 class="t-h2 mb-10">Technical expertise</h2>
-        {techGroups.map((g) => (
-          <div class="grid md:grid-cols-[11rem_minmax(0,1fr)] gap-x-10 gap-y-3 py-6 border-t border-[var(--line)]" data-reveal>
-            <p class="font-semibold">{g.label}</p>
-            <div class="chips">{g.items.map((t) => <span class="chip">{t}</span>)}</div>
-          </div>
-        ))}
-      </section>
-
-      <!-- Projects -->
-      <section id="projects" data-toc-section>
-        <div class="flex flex-wrap items-end justify-between gap-x-6 gap-y-4 mb-10">
-          <div>
-            <p class="t-eyebrow mb-3">Work</p>
-            <h2 class="t-h2">Projects</h2>
-          </div>
-          <a href={`${base}/#work`} class="link-arrow mb-2 shrink-0">Portfolio with screenshots <Icon name="arrow" /></a>
-        </div>
-        <div class="border-b border-[var(--line)]">
-          {projects.map((p) => {
-            return (
-              <a href={`${base}/work/${p.slug}`} class="group grid grid-cols-[minmax(0,1fr)_auto] md:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)_auto] items-baseline gap-x-6 gap-y-1 py-5 border-t border-[var(--line)]">
-                <span class="font-[family-name:var(--font-display)] font-semibold text-[1.2rem] tracking-tight transition-colors group-hover:text-[var(--accent)]">{p.title}</span>
-                <span class="t-meta max-md:col-start-1 max-md:row-start-2">{p.kind} · {p.role}</span>
-                <span class="t-meta md:text-right max-md:row-span-2 max-md:self-center">{p.status ?? '→'}</span>
-              </a>
-            );
-          })}
-        </div>
-      </section>
-
-      <!-- Interests -->
-      <section id="interests" data-toc-section>
-        <p class="t-eyebrow mb-3">Off screen</p>
-        <h2 class="t-h2 mb-10">Beyond code</h2>
-        <div class="grid sm:grid-cols-3 gap-8">
-          {interests.map((int, i) => (
-            <div class="pt-6 border-t-2 border-[var(--orange)]" data-reveal style={`--i:${i}`}>
-              <h3 class="t-h4">{int.title}</h3>
-              <p class="text-2 mt-2 leading-relaxed">{int.detail}</p>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      <!-- Download -->
-      <section class="band-orange on-orange px-[clamp(1.5rem,4vw,3.5rem)] py-[clamp(2.5rem,5vw,4rem)] flex flex-col md:flex-row md:items-center justify-between gap-8" data-reveal>
-        <h2 class="t-h2">Download the CV</h2>
-        <div class="flex flex-wrap gap-3">
-          <a href={`${base}/cv-en.pdf`} download class="btn btn--solid">PDF in English <Icon name="down" /></a>
-          <a href={`${base}/cv-fr.pdf`} download class="btn btn--line" lang="fr">PDF en français <Icon name="down" /></a>
-        </div>
-      </section>
-    </div>
-  </div>
-
-  <script is:inline>
-    // Table of contents follows the reading position
-    (function () {
-      var links = document.querySelectorAll('[data-toc-link]');
-      var sections = Array.prototype.slice.call(document.querySelectorAll('[data-toc-section]'));
-      if (!links.length) return;
-      var tick = false;
-      function update() {
-        tick = false;
-        var y = window.innerHeight * 0.35, current = sections[0].id;
-        sections.forEach(function (s) { if (s.getBoundingClientRect().top < y) current = s.id; });
-        links.forEach(function (l) { l.classList.toggle('is-active', l.dataset.tocLink === current); });
-      }
-      update();
-      window.addEventListener('scroll', function () { if (!tick) { tick = true; requestAnimationFrame(update); } }, { passive: true });
-    })();
-  </script>
+  <h2 id="projects">Projects</h2>
+  <p><a href="/#work">All projects are on the home page</a></p>
 </Layout>

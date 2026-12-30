@@ -1,0 +1,70 @@
+---
+// Title, description, share card and structured data: the same on every page.
+import { identity } from '../data/profile.js';
+
+export interface Props {
+  title: string;
+  description?: string;
+  noindex?: boolean;
+  /** Share image under public/, built by scripts/og.py (default: the home card). A changed image takes a new ?v=. */
+  ogImage?: string;
+  /** Text alternative of the share image (default: the page title; the home card describes itself). */
+  ogAlt?: string;
+  /** Set on articles: og:type article and its publication date. */
+  published?: Date;
+}
+
+const HOME_OG = '/og/home.png?v=3';
+const { title, description = "El Mahdi Moubarak, software and AI engineer in France: SaaS products, LLM features and browser agents in production. Co-founder and CTO of Piktechs.", noindex = false, ogImage: ogPath = HOME_OG, ogAlt, published } = Astro.props;
+// the home card shows the name, the title and the headline (scripts/og.html)
+const ogImageAlt = ogAlt ?? (ogPath === HOME_OG ? `${identity.name}, ${identity.title.en}. ${identity.headline.en}.` : title);
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const site = Astro.site ?? new URL('https://moubarak.dev');
+const ogImage = new URL(`${base}${ogPath}`, site).href;
+const canonicalUrl = new URL(Astro.url.pathname, site).href;
+// One person behind the companies: agence-ksur.com and piktechs.com point to this @id.
+const personLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  '@id': 'https://moubarak.dev/#person',
+  name: identity.name,
+  url: identity.website,
+  jobTitle: identity.title.en,
+  // country only: no public city (see identity.city)
+  address: { '@type': 'PostalAddress', addressCountry: 'FR' },
+  sameAs: [identity.linkedin, identity.github],
+  worksFor: [
+    // the name agence-ksur.com declares for this @id
+    { '@type': 'Organization', '@id': 'https://www.agence-ksur.com/#organization', name: 'Agence KSUR', url: 'https://www.agence-ksur.com/' },
+    { '@type': 'Organization', '@id': 'https://piktechs.com/#organization', name: 'Piktechs', url: 'https://piktechs.com/' },
+  ],
+  knowsAbout: ['Software engineering', 'SaaS', 'Artificial intelligence', 'LLM agents', 'Full-stack web development'],
+};
+---
+
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content={description} />
+  <meta name="generator" content={Astro.generator} />
+  {noindex && <meta name="robots" content="noindex, nofollow" />}
+  <link rel="canonical" href={canonicalUrl} />
+  <meta property="og:title" content={title} />
+  <meta property="og:description" content={description} />
+  <meta property="og:type" content={published ? 'article' : 'website'} />
+  <meta property="og:site_name" content="El Mahdi Moubarak" />
+  {published && <meta property="article:published_time" content={published.toISOString()} />}
+  {published && <meta property="article:author" content="El Mahdi Moubarak" />}
+  <meta property="og:url" content={canonicalUrl} />
+  <meta property="og:image" content={ogImage} />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content={ogImageAlt} />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content={title} />
+  <meta name="twitter:description" content={description} />
+  <meta name="twitter:image" content={ogImage} />
+  <link rel="icon" type="image/svg+xml" href={`${base}/favicon.svg`} />
+  <link rel="apple-touch-icon" href={`${base}/apple-touch-icon.png`} />
+  <title>{title}</title>
+  <script type="application/ld+json" set:html={JSON.stringify(personLd)} />
