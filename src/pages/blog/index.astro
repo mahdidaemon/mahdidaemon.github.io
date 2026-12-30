@@ -1,5 +1,6 @@
 ---
 import Layout from '../../layouts/Plain.astro';
+import Posts from '../../components/Posts.astro';
 import { getCollection } from 'astro:content';
 
 const posts = (await getCollection('blog', ({ data }) => !data.draft)).sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
@@ -8,17 +9,14 @@ const lists = [
   { id: 'case-studies', label: 'Case studies', items: posts.filter(isCase) },
   { id: 'articles', label: 'Articles', items: posts.filter((p) => !isCase(p)) },
 ].filter((l) => l.items.length);
-const date = (d: Date) => d.toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' });
 ---
 
 <Layout title="Case studies and notes - El Mahdi Moubarak" description="Case studies and articles on AI engineering, Claude Code, browser agents and shipping products." ogImage="/og/blog.png?v=4" ogAlt="Blog of El Mahdi Moubarak: two article covers, a phone scanning a business card and a desk at night with checks passing on screen">
   <h1>Case studies and notes</h1>
   {lists.map((l) => (
     <section>
-      <h2 id={l.id}>{l.label}</h2>
-      <ul>
-        {l.items.map((p) => <li><a href={`/blog/${p.id}`}>{p.data.title.replace(/^Case Study:\s*/, '')}</a> <time class="small" datetime={p.data.pubDate.toISOString()}>{date(p.data.pubDate)}</time></li>)}
-      </ul>
+      <h2 class="sep" id={l.id}>{l.label}</h2>
+      <Posts posts={l.items} />
     </section>
   ))}
 </Layout>

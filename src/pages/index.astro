@@ -1,19 +1,27 @@
 ---
 import Layout from '../layouts/Plain.astro';
 import Projects from '../components/Projects.astro';
+import Posts from '../components/Posts.astro';
+import { getCollection } from 'astro:content';
 import { identity } from '../data/profile.js';
+
+const posts = (await getCollection('blog', ({ data }) => !data.draft)).sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
 ---
 
-<Layout title="El Mahdi Moubarak - Software & AI Engineer" home>
-  <h1>{identity.name}</h1>
-  <p>Software and AI engineer in France. I co-founded Piktechs and run the web agency KSUR.</p>
-  <p class="links">
-    <a href={`mailto:${identity.email}`}>Email</a>
-    <a href="/cv">CV</a>
-    <a href={identity.github}>GitHub</a>
-    <a href={identity.linkedin}>LinkedIn</a>
-    <a href="/blog">Case studies</a>
-  </p>
+<Layout title="El Mahdi Moubarak - Software & AI Engineer">
+  <div class="hi">
+    <img src="/profile-picture.webp" alt="El Mahdi Moubarak" width="400" height="400" />
+    <div>
+      <h1>Hi, I'm {identity.name}</h1>
+      <p>I'm a software and AI engineer in France. I co-founded <a href="/work/piktechs">Piktechs</a>, I run the web agency <a href="/work/ksur">KSUR</a>, and I make <a href="/work/browsie">Browsie</a>, an open-source tool for AI agents.</p>
+      <p><a class="button" href={`mailto:${identity.email}`}>Email me</a> <a href={identity.calendly}>or book a call →</a></p>
+    </div>
+  </div>
+
   <Projects />
-  <p class="links"><a href="/work">All projects</a></p>
+  <p class="more"><a href="/work">All projects →</a></p>
+
+  <h2 class="sep">Latest posts</h2>
+  <Posts posts={posts.slice(0, 3)} />
+  <p class="more"><a href="/blog">All posts →</a></p>
 </Layout>

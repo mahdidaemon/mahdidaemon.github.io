@@ -3,20 +3,25 @@ import '../styles/plain.css';
 import Head, { type Props as HeadProps } from '../components/Head.astro';
 import { identity } from '../data/profile.js';
 
-interface Props extends HeadProps {
-  /** The home page carries the name itself, so it has no link back to it. */
-  home?: boolean;
-}
-const { home = false, ...head } = Astro.props;
+type Props = HeadProps;
+const nav = [
+  { label: 'home', href: '/' },
+  { label: 'projects', href: '/work' },
+  { label: 'posts', href: '/blog' },
+  { label: 'cv', href: '/cv' },
+  { label: 'github', href: identity.github },
+  { label: 'linkedin', href: identity.linkedin },
+  { label: 'contact', href: `mailto:${identity.email}` },
+];
 ---
 
 <!doctype html>
 <html lang="en">
 <head>
-  <Head {...head} />
+  <Head {...Astro.props} />
 </head>
 <body>
-  {!home && <p class="top"><a href="/">{identity.name}</a></p>}
+  <nav class="nav" aria-label="Main">{nav.map((n, i) => <>{i > 0 && ' · '}<a href={n.href}>{n.label}</a></>)}</nav>
   <main id="main">
     <slot />
   </main>

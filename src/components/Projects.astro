@@ -9,16 +9,17 @@ const lists = groups
   .filter((g) => g.items.length);
 ---
 
-<div class="projects" id="work">
-  {lists.map((g) => (
-    <section class="category">
-      <h2>{g.label}</h2>
-      <dl>
-        {g.items.map((p) => (
-          <div><dt><a href={`/work/${p.slug}`}>{p.title}</a></dt><dd>{p.line}</dd></div>
-        ))}
-        {all && g.more && <div><dt><a href={g.more.href}>{g.more.label}</a></dt></div>}
-      </dl>
-    </section>
-  ))}
-</div>
+{lists.map((g, i) => (
+  <section>
+    <h2 class="sep">{g.label}</h2>
+    <ul class="rows">
+      {g.items.map((p) => (
+        <li>
+          <img src={p.thumb} alt="" width="1600" height="1000" loading={i ? 'lazy' : 'eager'} decoding="async" />
+          <div><a href={`/work/${p.slug}`}>{p.title}</a><span>{p.line}</span></div>
+        </li>
+      ))}
+    </ul>
+    {all && g.more && <p class="more"><a href={g.more.href}>{g.more.label} →</a></p>}
+  </section>
+))}
