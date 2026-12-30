@@ -3,8 +3,7 @@
     "slug": "piktechs",
     "title": "Piktechs",
     "line": "Digital business cards and lead capture for field sales teams.",
-    "group": "product",
-    "showcase": true,
+    "group": "mine",
     "kind": "SaaS",
     "role": "Co-Founder & CTO",
     "url": "https://piktechs.com",
@@ -43,11 +42,40 @@
     ]
   },
   {
+    "slug": "ksur",
+    "title": "KSUR",
+    "line": "The web agency I run: websites, web apps and SEO for small businesses.",
+    "group": "mine",
+    "kind": "Agency",
+    "role": "CTO",
+    "url": "https://www.agence-ksur.com/",
+    "thumb": "/work/ksur.webp",
+    "thumbAlt": "Home page of the KSUR agency site, in French, with its services menu and quote button",
+    "description": "Web agency for small businesses, where I am CTO. It builds client websites, mostly in Morocco, plus La Réunion. Through a partnership with THE ICON, a Belgian marketing agency, KSUR also built THE ICON's website and the sites of several of its Belgian clients. I run the technical side, the delivery and the hosting.",
+    "media": [
+      {
+        "label": "Homepage",
+        "src": "/portfolio/ksur-home.webp"
+      },
+      {
+        "label": "Showreel",
+        "src": "/portfolio/ksur-showreel.mp4",
+        "poster": "/portfolio/ksur-showreel-poster.webp"
+      }
+    ],
+    "tags": [
+      "Websites",
+      "E-commerce",
+      "Web apps",
+      "Hosting"
+    ],
+    "more": []
+  },
+  {
     "slug": "browsie",
     "title": "Browsie",
     "line": "Your AI agent, on your logged-in accounts. It asks your phone when it needs you.",
     "group": "open",
-    "showcase": true,
     "kind": "Open source",
     "role": "Author · MIT",
     "url": "https://github.com/mahdidaemon/browsie",
@@ -130,7 +158,7 @@
     "slug": "amazzool",
     "title": "Amazzool",
     "line": "Marketplace app for Sudan and its diaspora, Arabic first.",
-    "group": "product",
+    "group": "mine",
     "kind": "Mobile App",
     "role": "Co-Founder & CTO",
     "url": "https://amazzool.com/en/",
@@ -227,36 +255,6 @@
     ]
   },
   {
-    "slug": "ksur",
-    "title": "KSUR",
-    "line": "The web agency where I run the technical side, delivery and hosting.",
-    "group": "client",
-    "kind": "Agency",
-    "role": "CTO",
-    "url": "https://www.agence-ksur.com/",
-    "thumb": "/work/ksur.webp",
-    "thumbAlt": "Home page of the KSUR agency site, in French, with its services menu and quote button",
-    "description": "Web agency for small businesses, where I am CTO. It builds client websites, mostly in Morocco, plus La Réunion. Through a partnership with THE ICON, a Belgian marketing agency, KSUR also built THE ICON's website and the sites of several of its Belgian clients. I run the technical side, the delivery and the hosting.",
-    "media": [
-      {
-        "label": "Homepage",
-        "src": "/portfolio/ksur-home.webp"
-      },
-      {
-        "label": "Showreel",
-        "src": "/portfolio/ksur-showreel.mp4",
-        "poster": "/portfolio/ksur-showreel-poster.webp"
-      }
-    ],
-    "tags": [
-      "Websites",
-      "E-commerce",
-      "Web apps",
-      "Hosting"
-    ],
-    "more": []
-  },
-  {
     "slug": "workshop-assistant",
     "title": "Workshop Assistant",
     "line": "Reads a garage's diagnostic scans and names the test that confirms each fault.",
@@ -326,7 +324,7 @@
     "slug": "mon-jouet-montessori",
     "title": "Mon Jouet Montessori",
     "line": "My own Shopify store: 1,000+ orders in its first year, then sold.",
-    "group": "product",
+    "group": "mine",
     "kind": "E-commerce",
     "role": "Founder · sold",
     "url": "https://mon-jouet-montessori.com",
@@ -647,7 +645,7 @@
     "slug": "altao-discharge-summary-tool",
     "title": "Altao Discharge Summary Tool",
     "line": "Corrects discharge summaries for French hospitals. Built solo, 5,000+ documents processed.",
-    "group": "client",
+    "group": "job",
     "kind": "Web App",
     "role": "Full-Stack Engineer",
     "url": null,
@@ -677,7 +675,7 @@
     "slug": "deuspi",
     "title": "Deuspi",
     "line": "Grocery delivery app with live geolocation, first version built as the only mobile engineer.",
-    "group": "client",
+    "group": "job",
     "kind": "Mobile App",
     "role": "Mobile Software Engineer",
     "url": null,
@@ -701,7 +699,7 @@
     "slug": "pdfold",
     "title": "PDFold",
     "line": "SaaS that converted PDFs to structured Markdown with two passes of a vision model (Gemini, then GPT through OpenRouter), in 11 languages.",
-    "group": "product",
+    "group": "mine",
     "hidden": true,
     "kind": "SaaS",
     "role": "Founder",
@@ -738,7 +736,7 @@
     "slug": "ai-search-visibility-tracker",
     "title": "AI Search Visibility Tracker",
     "line": "Apify Actor that measures how ChatGPT, Perplexity, Gemini and Google AI Overviews describe a brand.",
-    "group": "product",
+    "group": "mine",
     "hidden": true,
     "kind": "Apify Actor",
     "role": "Author",
@@ -839,7 +837,7 @@
     "slug": "calcpit",
     "title": "CalcPit",
     "line": "87 free calculators for construction and landscaping (concrete, framing, roofing, electrical, HVAC) that give the quantity to order.",
-    "group": "product",
+    "group": "mine",
     "hidden": true,
     "kind": "Web App",
     "role": "Founder",
@@ -871,7 +869,7 @@
     "slug": "lumber-calculator",
     "title": "Lumber Calculator",
     "line": "Android app with nine framing and sheet-goods calculators, built from the same tested formulas as the CalcPit calculators.",
-    "group": "product",
+    "group": "mine",
     "hidden": true,
     "kind": "Android App",
     "role": "Founder",
@@ -903,7 +901,7 @@
     "slug": "worldline-mqtt-tool",
     "title": "Worldline MQTT Tool",
     "line": "Web tool for an R&D team to create, store and replay payment test sets over MQTT, with message visualization, payload publishing and logging.",
-    "group": "product",
+    "group": "job",
     "hidden": true,
     "kind": "Web App",
     "role": "Full-Stack Engineer",

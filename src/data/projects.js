@@ -5,10 +5,12 @@ import raw from './projects.json';
 
 const list = raw.map((p) => ({ media: [], tags: [], more: [], ...p }));
 
+// The categories of the home page, in order.
 export const groups = [
-  { key: 'product', label: 'Products' },
+  { key: 'mine', label: 'My companies' },
   { key: 'open', label: 'Open source and research', more: { label: 'Everything on GitHub', href: 'https://github.com/mahdidaemon?tab=repositories' } },
-  { key: 'client', label: 'Built for clients', more: { label: 'More client websites', href: 'https://www.agence-ksur.com/realisations' } },
+  { key: 'client', label: 'Client work', more: { label: 'More client websites on agence-ksur.com', href: 'https://www.agence-ksur.com/realisations' } },
+  { key: 'job', label: 'Previous jobs' },
 ];
 
 const errors = [];
@@ -19,7 +21,6 @@ for (const p of list) {
   if (seen.has(p.slug)) say('this slug is used twice');
   seen.add(p.slug);
   if (!groups.some((g) => g.key === p.group)) say(`unknown group "${p.group}"`);
-  if (p.showcase && !p.url) say('a showcase needs a "url"');
   if (Boolean(p.problem) !== Boolean(p.built?.length)) say('"problem" and "built" go together');
   if (p.video && !p.poster) say('a "video" needs a "poster"');
   for (const m of p.media) if (!m.src || !m.label) say('each "media" needs a "label" and a "src"');
@@ -29,5 +30,4 @@ for (const p of list) {
 if (errors.length) throw new Error(`projects.json:\n  ${errors.join('\n  ')}`);
 
 export const projects = list.filter((p) => !p.hidden);
-export const showcases = projects.filter((p) => p.showcase);
 export const linkLabel = (url) => (url.includes('github.com') ? 'View on GitHub' : `Open ${new URL(url).hostname.replace(/^www\./, '')}`);

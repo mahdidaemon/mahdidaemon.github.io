@@ -1,6 +1,6 @@
 # Ajouter ou modifier un projet
 
-Tout se passe dans **`projects.json`**. Une entrée = une place sur l'étagère de l'accueil, une page `/work/<slug>`, une ligne
+Tout se passe dans **`projects.json`**. Une entrée = une ligne sur l'accueil, une page `/work/<slug>`, une ligne
 dans le CV et dans `llms.txt`. L'ordre du fichier est l'ordre du site. Un champ ou une image qui manque arrête la
 construction avec un message clair.
 
@@ -9,7 +9,7 @@ construction avec un message clair.
   "slug": "mon-projet",
   "title": "Mon projet",
   "line": "One sentence: what it does, for whom.",
-  "group": "product",
+  "group": "mine",
   "kind": "SaaS",
   "role": "Author",
   "url": "https://example.com",
@@ -24,15 +24,14 @@ construction avec un message clair.
 
 | Champ facultatif | Effet |
 |---|---|
-| `showcase: true` | en grand, en haut de l'accueil (aujourd'hui Piktechs et Browsie) |
 | `hidden: true` | retiré du site, gardé dans le fichier |
-| `video` + `poster` | la vidéo muette qui tourne dans le grand format |
 | `problem` + `built` | toujours ensemble : les blocs « The problem » et « What I built » de la page |
 | `status` | remplace `url` quand rien n'est public (`Confidential`) |
 | `media`, `tags`, `more` | captures légendées, outils, liens de la page |
 | `note` | jamais affiché sur le site, mais **le dépôt est public** : rien de confidentiel |
 
-`group` : `product`, `open` ou `client` (libellés dans `projects.js`). `thumb` : 1600×1000.
+`group` : `mine` (mes sociétés et produits), `open`, `client` ou `job` (anciens postes) ; libellés dans `projects.js`.
+Le premier projet de chaque groupe dans le fichier est le premier de sa catégorie sur l'accueil. `thumb` : 1600×1000.
 Ensuite `./scripts/og.py work/<slug>` fait l'image de partage, et la fiche EN/FR de `/kit` suit dans le même commit.
 
 # `profile.js`, la source mère du reste
