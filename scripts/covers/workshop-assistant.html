@@ -1,0 +1,19 @@
+<!doctype html><meta charset=utf-8><link rel=stylesheet href=base.css><style>
+:root{--bg:#070b14;--ink:#fff}
+.car{position:absolute;left:-20px;top:318px;width:1010px;-webkit-mask:linear-gradient(90deg,#000 80%,#0000 99%),linear-gradient(#0000 0,#000 18%,#000 88%,#0000 99%);-webkit-mask-composite:source-in}
+.sub{color:#b9c3d4}
+.r{left:985px;width:535px;padding:24px 30px;background:#141b29;border:2px solid #263145}
+.r b{font-size:33px;font-weight:650;display:block}.r span{font-size:26px;color:#a9b5c8;display:block;margin-top:6px}
+.one{background:#ff7a30;border-color:#ff7a30;color:#1c0b00;box-shadow:0 20px 70px #ff7a3055}.one span{color:#4a1f04}
+.code{position:absolute;z-index:2;left:80px;top:896px;background:#fff;color:#14181f;border-radius:16px;padding:14px 24px;font-size:29px;font-weight:600}.code i{font:600 27px 'Geist Mono';color:#c9480a;margin-right:14px}
+.lab{position:absolute;left:985px;top:474px;font-size:27px;color:#b9c3d4;font-weight:550}
+svg{position:absolute;inset:0}</style>
+<img class=car src=car.webp>
+<div class=name>Workshop Assistant</div>
+<h1>From the fault code<br>to the part to test first.</h1>
+<p class=sub>An AI assistant that helps a garage find the cause of a fault.</p>
+<svg width=1600 height=1000 fill=none stroke=#ff7a30 stroke-width=5 stroke-linecap=round><path d="M308 896V806"/></svg><div class=code><i>P0299</i>Turbo pressure too low</div>
+<div class=lab>Likely causes, ranked</div>
+<div class="card r one" style="top:526px"><b>1. Boost pressure sensor</b><span>Test: read the live boost</span></div>
+<div class="card r" style="top:672px"><b>2. Turbo</b><span>Rule out: pull the pressure hose</span></div>
+<div class="card r" style="top:818px"><b>3. Wiring</b><span>Test: continuity, key on</span></div>

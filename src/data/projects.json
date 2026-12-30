@@ -204,8 +204,8 @@
     "kind": "Open source",
     "role": "Author · MIT",
     "url": "https://github.com/mahdidaemon/account-state-check",
-    "thumb": "/work/account-state-check.webp",
-    "thumbAlt": "A browser window shows a green check mark, but the database it is linked to answers with a red cross",
+    "thumb": "/work/account-state-check-cover.webp",
+    "thumbAlt": "The agent says it works, the database says no: the app shows Draft project as live, the SQL check fails because a free account got past the paywall",
     "description": "Open-source agent skill for Claude Code, Codex and OpenClaw: an AI browser agent signs in to a staging app as an account in a given state (free, paid, lapsed, team member, stranger) and follows a plain-English goal, then a SQL query on the database decides pass or fail. Built to catch what mocks miss: paywalls, roles and cross-account isolation disagreeing on a deployed app.",
     "media": [],
     "tags": [
@@ -230,8 +230,8 @@
     "kind": "Open source",
     "role": "Author · MIT",
     "url": "https://github.com/mahdidaemon/skill-router",
-    "thumb": "/work/skill-router-3d.webp",
-    "thumbAlt": "A prompt is linked to a wall of twelve tools, and only the two it needs light up",
+    "thumb": "/work/skill-router-cover.webp",
+    "thumbAlt": "Your agent has 100 skills, load the right two: the words search console and ticket in a prompt light up the seo and create-issue skills",
     "description": "A Claude Code hook that names the skills a prompt needs, from rules written in your own words, and a bench that replays your own sessions to measure it. On my setup, the share of needed skills loaded went from 57% to 84% on prompts the rules were never tuned on, for about 150 tokens and 20 ms per prompt.",
     "media": [
       {
@@ -260,8 +260,8 @@
     "kind": "Client AI tool",
     "role": "Client work · KSUR",
     "url": "https://www.agence-ksur.com/assistant-ia-garage",
-    "thumb": "/work/workshop-assistant-3d.webp",
-    "thumbAlt": "A see-through car with one faulty engine part glowing, linked to a diagnostic tablet showing the same part",
+    "thumb": "/work/workshop-assistant-cover.webp",
+    "thumbAlt": "From the fault code to the part to test first: a see-through car with its turbo glowing, and three likely causes ranked with their test",
     "description": "AI workshop assistant installed in a multi-brand garage in Le Port, La Réunion. Each tool gets its own Windows virtual machine, all on one PC: the workstation is built from its own scanners and software, and the number of machines follows its fleet. At Central Garage, an example with seven: ODIS for the VW group, DiagBox for PSA, XENTRY for Mercedes, PIWIS for Porsche, FORScan for Ford and Mazda, CLIP for Renault and Dacia, Autocom for the rest and trucks. a Claude-based assistant reads the diagnostic tablet's scans over the local network, ranks the fault hypotheses and names, for each one, the test that confirms it and the test that rules it out. Every solved fault is written back with its real cause, the measurement that proved it and the false leads, and that workshop memory is read again before the next diagnosis. In daily use since late November 2026; it also drafts the client PDF report, part diagrams and click-by-click screenshots.",
     "media": [
       {

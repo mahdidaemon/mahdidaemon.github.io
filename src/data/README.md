@@ -33,7 +33,7 @@ construction avec un message clair.
 
 `group` : `mine` (mes sociétés et produits), `open`, `client` ou `job` (anciens postes) ; libellés dans `projects.js`.
 `date` : le mois du début ou de la sortie. `pinned: true` : en haut de l'accueil, sous « Pinned ».
-`line` : 48 caractères au plus, pour tenir sur une ligne. `thumb` : 1600×1000.
+`line` : 48 caractères au plus, pour tenir sur une ligne. `thumb` : 1600×1000. Trois projets ont leur image composée dans `scripts/covers/<nom>.html` : changer le texte, puis `./scripts/covers.py <nom>`.
 Ensuite `./scripts/og.py work/<slug>` fait l'image de partage, et la fiche EN/FR de `/kit` suit dans le même commit.
 
 # `profile.js`, la source mère du reste

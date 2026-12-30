@@ -1,43 +1,27 @@
-#!/usr/bin/env python3
-"""Blog covers: one illustration per article, generated on OpenRouter from docs/blog-covers.json.
-
-    OPENROUTER_API_KEY=... ./scripts/covers.py <slug> [slug ...]   # one generation per slug
-    ./scripts/covers.py --force <slug>                             # regenerate an existing cover
-
-Writes public/blog/<slug>.webp (WebP q80). Skips a slug whose cover already exists, so a rerun never pays twice.
-The prompt is the shared style followed by the article's scene; the cost of each call is printed.
-"""
-import base64, io, json, os, sys, urllib.request
-from pathlib import Path
-
+#!/usr/bin/env -S uv run --with playwright --with pillow python
+"""Presentation pictures of the projects: scripts/covers/<name>.html becomes public/work/<name>-cover.webp (1600x1000)."""
+import asyncio, glob, io, os, pathlib, sys
 from PIL import Image
+from playwright.async_api import async_playwright
 
-ROOT = Path(__file__).resolve().parent.parent
-cfg = json.loads((ROOT / "docs/blog-covers.json").read_text())
-args = sys.argv[1:]
-force = "--force" in args
-slugs = [a for a in args if a != "--force"]
-if not slugs:
-    sys.exit(__doc__)
-key = os.environ.get("OPENROUTER_API_KEY") or sys.exit("OPENROUTER_API_KEY is not set")
+HERE = pathlib.Path(__file__).resolve().parent
+names = sys.argv[1:] or sorted(p.stem for p in (HERE / "covers").glob("*.html"))
 
-total = 0.0
-for slug in slugs:
-    out = ROOT / "public/blog" / f"{slug}.webp"
-    if out.exists() and not force:
-        print(f"{slug}: exists, skipped (--force to regenerate)")
-        continue
-    body = {
-        "model": cfg["model"], "quality": cfg["quality"], "aspect_ratio": cfg["aspect_ratio"], "n": 1,
-        "prompt": cfg["style"] + "\n\nScene: " + cfg["covers"][slug]["scene"],
-    }
-    req = urllib.request.Request("https://openrouter.ai/api/v1/images", data=json.dumps(body).encode(),
-                                 headers={"Authorization": f"Bearer {key}", "Content-Type": "application/json"})
-    with urllib.request.urlopen(req, timeout=300) as r:
-        res = json.load(r)
-    im = Image.open(io.BytesIO(base64.b64decode(res["data"][0]["b64_json"]))).convert("RGB")
-    im.save(out, "WEBP", quality=80, method=6)
-    cost = (res.get("usage") or {}).get("cost") or 0
-    total += cost
-    print(f"{slug}: {im.width}x{im.height} -> {out.relative_to(ROOT)}  {out.stat().st_size // 1024} KB  ${cost}")
-print(f"total ${total:.3f}")
+
+async def main():
+    shells = sorted(glob.glob(os.path.expanduser("~/.cache/ms-playwright/chromium_headless_shell-*/*/*headless-shell*")))
+    async with async_playwright() as p:
+        browser = await p.chromium.launch(executable_path=shells[-1] if shells else None)
+
+        async def one(name):
+            page = await browser.new_page(viewport={"width": 1600, "height": 1000})
+            await page.goto((HERE / "covers" / f"{name}.html").as_uri(), wait_until="networkidle")
+            await page.evaluate("document.fonts.ready")
+            out = HERE.parent / "public" / "work" / f"{name}-cover.webp"
+            Image.open(io.BytesIO(await page.screenshot())).convert("RGB").save(out, quality=90, method=6)
+            print(out.relative_to(HERE.parent), out.stat().st_size // 1024, "KB")
+
+        await asyncio.gather(*map(one, names))
+        await browser.close()
+
+asyncio.run(main())
