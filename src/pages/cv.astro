@@ -2,7 +2,8 @@
 import Layout from '../layouts/Layout.astro';
 import PageHero from '../components/PageHero.astro';
 import Icon from '../components/Icon.astro';
-import { identity, experiences, education, techGroups, interests, projects } from '../data/profile.js';
+import { identity, experiences, education, techGroups, interests, } from '../data/profile.js';
+import { projects } from '../data/projects.js';
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const href = (h: string) => (h.startsWith('/') ? `${base}${h}` : h);
@@ -22,7 +23,7 @@ const toc = [
 ];
 ---
 
-<Layout title="CV - El Mahdi Moubarak" description="CV of El Mahdi Moubarak, software and AI engineer: SaaS products, LLM features and browser agents in production. PDF in English and French." ogImage="/og/cv.png?v=5">
+<Layout title="CV - El Mahdi Moubarak" description="CV of El Mahdi Moubarak, software and AI engineer: SaaS products, LLM features and browser agents in production. PDF in English and French." ogImage="/og/cv.png?v=6">
   <PageHero eyebrow="El Mahdi Moubarak">
     <h1 class="t-page">
       <span class="rise"><span style="--i:0">Curriculum</span></span>
@@ -145,22 +146,21 @@ const toc = [
 
       <!-- Projects -->
       <section id="projects" data-toc-section>
-        <div class="flex items-end justify-between gap-6 mb-10">
+        <div class="flex flex-wrap items-end justify-between gap-x-6 gap-y-4 mb-10">
           <div>
             <p class="t-eyebrow mb-3">Work</p>
             <h2 class="t-h2">Projects</h2>
           </div>
-          <a href={`${base}/portfolio`} class="link-arrow mb-2 shrink-0">Portfolio with screenshots <Icon name="arrow" /></a>
+          <a href={`${base}/#work`} class="link-arrow mb-2 shrink-0">Portfolio with screenshots <Icon name="arrow" /></a>
         </div>
         <div class="border-b border-[var(--line)]">
           {projects.map((p) => {
-            const Tag = p.url ? 'a' : 'div';
             return (
-              <Tag href={p.url ?? undefined} target={p.url ? '_blank' : undefined} rel={p.url ? 'noopener noreferrer' : undefined} class="group grid grid-cols-[minmax(0,1fr)_auto] md:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)_auto] items-baseline gap-x-6 gap-y-1 py-5 border-t border-[var(--line)]">
+              <a href={`${base}/work/${p.slug}`} class="group grid grid-cols-[minmax(0,1fr)_auto] md:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)_auto] items-baseline gap-x-6 gap-y-1 py-5 border-t border-[var(--line)]">
                 <span class="font-[family-name:var(--font-display)] font-semibold text-[1.2rem] tracking-tight transition-colors group-hover:text-[var(--accent)]">{p.title}</span>
-                <span class="t-meta max-md:col-start-1 max-md:row-start-2">{p.categoryLabel} · {p.role}</span>
-                <span class="t-meta md:text-right max-md:row-span-2 max-md:self-center">{p.url ? '↗' : p.archived ? 'Archived' : ('private' in p ? p.private : p.categories.includes('tool')) ? 'Private' : 'Confidential'}</span>
-              </Tag>
+                <span class="t-meta max-md:col-start-1 max-md:row-start-2">{p.kind} · {p.role}</span>
+                <span class="t-meta md:text-right max-md:row-span-2 max-md:self-center">{p.status ?? '→'}</span>
+              </a>
             );
           })}
         </div>

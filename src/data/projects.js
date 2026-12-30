@@ -1,0 +1,33 @@
+// Reads projects.json, the only place where projects are written. The order of the file is the order on the site.
+// Every page (home, /work/<slug>, CV, llms.txt) comes from it; a missing field or image stops the build.
+import { existsSync } from 'node:fs';
+import raw from './projects.json';
+
+const list = raw.map((p) => ({ media: [], tags: [], more: [], ...p }));
+
+export const groups = [
+  { key: 'product', label: 'Products' },
+  { key: 'open', label: 'Open source and research', more: { label: 'Everything on GitHub', href: 'https://github.com/mahdidaemon?tab=repositories' } },
+  { key: 'client', label: 'Built for clients', more: { label: 'More client websites', href: 'https://www.agence-ksur.com/realisations' } },
+];
+
+const errors = [];
+const seen = new Set();
+for (const p of list) {
+  const say = (m) => errors.push(`${p.slug ?? p.title ?? '(no slug)'}: ${m}`);
+  for (const k of ['slug', 'title', 'line', 'group', 'kind', 'role', 'thumb', 'thumbAlt', 'description']) if (!p[k]) say(`"${k}" is missing`);
+  if (seen.has(p.slug)) say('this slug is used twice');
+  seen.add(p.slug);
+  if (!groups.some((g) => g.key === p.group)) say(`unknown group "${p.group}"`);
+  if (p.showcase && !p.url) say('a showcase needs a "url"');
+  if (Boolean(p.problem) !== Boolean(p.built?.length)) say('"problem" and "built" go together');
+  if (p.video && !p.poster) say('a "video" needs a "poster"');
+  for (const m of p.media) if (!m.src || !m.label) say('each "media" needs a "label" and a "src"');
+  if (!p.url && !p.status) say('needs a "url", or a "status" such as "Confidential"');
+  for (const f of [p.thumb, p.video, p.poster, ...p.media.flatMap((m) => [m.src, m.poster])]) if (f && !existsSync(`public${f}`)) say(`public${f} does not exist`);
+}
+if (errors.length) throw new Error(`projects.json:\n  ${errors.join('\n  ')}`);
+
+export const projects = list.filter((p) => !p.hidden);
+export const showcases = projects.filter((p) => p.showcase);
+export const linkLabel = (url) => (url.includes('github.com') ? 'View on GitHub' : `Open ${new URL(url).hostname.replace(/^www\./, '')}`);

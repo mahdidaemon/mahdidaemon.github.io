@@ -1,0 +1,933 @@
+[
+  {
+    "slug": "piktechs",
+    "title": "Piktechs",
+    "line": "Digital business cards and lead capture for field sales teams.",
+    "group": "product",
+    "showcase": true,
+    "kind": "SaaS",
+    "role": "Co-Founder & CTO",
+    "url": "https://piktechs.com",
+    "thumb": "/work/piktechs.webp",
+    "thumbAlt": "Piktechs on a laptop and a phone: the web app dashboard and a published digital business card",
+    "problem": "A two-week prototype had to become a product that bills: several teams on one database, paid seats, and no way for one account to read another one's data.",
+    "built": [
+      "Team workspaces kept apart by Postgres row-level security",
+      "Per-seat Stripe billing, with webhooks and a scheduled reconciliation",
+      "An AI card scanner whose fallback model was picked by attacking it with a prompt injection",
+      "A web app, and an Android app on Google Play from the same code"
+    ],
+    "description": "NFC and QR cards, lead capture, CRM sync and team workspaces, in one app. Billing and permission changes get a review by a second model and my approval before production.",
+    "media": [
+      {
+        "label": "Dashboard",
+        "src": "/portfolio/piktechs-devices.webp"
+      }
+    ],
+    "tags": [
+      "React",
+      "TypeScript",
+      "Supabase",
+      "Stripe",
+      "Vision LLM"
+    ],
+    "more": [
+      {
+        "label": "Case study: from prototype to production",
+        "href": "/blog/case-study-piktechs"
+      },
+      {
+        "label": "Case study: the AI card scanner",
+        "href": "/blog/case-study-ai-card-scanner"
+      }
+    ]
+  },
+  {
+    "slug": "browsie",
+    "title": "Browsie",
+    "line": "Your AI agent, on your logged-in accounts. It asks your phone when it needs you.",
+    "group": "open",
+    "showcase": true,
+    "kind": "Open source",
+    "role": "Author · MIT",
+    "url": "https://github.com/mahdidaemon/browsie",
+    "thumb": "/work/browsie.webp",
+    "thumbAlt": "Browsie: small coloured balls with eyes in front of browser windows, next to a phone waiting for a tap",
+    "video": "/portfolio/browsie-demo.mp4",
+    "poster": "/portfolio/browsie-demo.webp",
+    "problem": "AI agents get stuck where the web wants a human: a login, a code, a captcha, the last click before something is sent.",
+    "built": [
+      "One signed-in browser per agent, on your own computer",
+      "An alert on your phone when a site needs you, then the agent carries on",
+      "One container per task, and a receipt at the end: answer, files, time and cost",
+      "Works with Claude Code, OpenCode, Antigravity, Pi or any OpenAI-compatible API"
+    ],
+    "description": "You ask in one sentence. The agent works in a copy of its own browser, already signed in to the accounts you chose. Before Post, Send, Buy or Delete, it stops by default and leaves the button to you.",
+    "media": [
+      {
+        "label": "A run on a public demo shop, waits cut",
+        "src": "/portfolio/browsie-demo.mp4",
+        "poster": "/portfolio/browsie-demo.webp"
+      },
+      {
+        "label": "Agents, each with its own browser (sample data)",
+        "src": "/portfolio/browsie-all-agents.webp"
+      },
+      {
+        "label": "The receipt of a finished task (sample data)",
+        "src": "/portfolio/browsie-receipt.webp"
+      }
+    ],
+    "tags": [
+      "Python",
+      "Browser agents",
+      "Containers",
+      "Self-hosted"
+    ],
+    "more": [
+      {
+        "label": "Browser agents at work",
+        "href": "/blog/browser-agents-at-work-jev"
+      }
+    ]
+  },
+  {
+    "slug": "headcoin",
+    "title": "HeadCoin",
+    "line": "One-minute 1v1 football duels in pixel art, free in the browser.",
+    "group": "client",
+    "kind": "Online game",
+    "role": "Client project",
+    "url": "https://headcoin.io",
+    "thumb": "/work/headcoin.webp",
+    "thumbAlt": "A HeadCoin match in pixel art: a goal has just been scored in front of a neon wall",
+    "video": "/portfolio/headcoin-match.mp4",
+    "poster": "/portfolio/headcoin-match.webp",
+    "problem": "Two players on two connections share one ball: the match has to feel instant, and nobody should be able to cheat.",
+    "built": [
+      "The server runs the match 60 times a second; players only send key presses",
+      "Your own moves show at once, then line up with the server",
+      "Every match can be replayed from its inputs, so a score can be checked",
+      "The shop sells looks only: every character plays the same"
+    ],
+    "description": "The whole game: engine, online play, friends, crews, cups, shop and back-office. It runs on Cloudflare and is played for training coins.",
+    "media": [
+      {
+        "label": "A training match, played by the computer",
+        "src": "/portfolio/headcoin-match.mp4",
+        "poster": "/portfolio/headcoin-match.webp"
+      }
+    ],
+    "tags": [
+      "TypeScript",
+      "Canvas",
+      "Cloudflare Durable Objects",
+      "Netcode"
+    ],
+    "more": []
+  },
+  {
+    "slug": "amazzool",
+    "title": "Amazzool",
+    "line": "Marketplace app for Sudan and its diaspora, Arabic first.",
+    "group": "product",
+    "kind": "Mobile App",
+    "role": "Co-Founder & CTO",
+    "url": "https://amazzool.com/en/",
+    "thumb": "/work/amazzool.webp",
+    "thumbAlt": "Amazzool Google Play banner: buy and sell in Sudan, with the app home screen and a Cairo to Port Sudan delivery route",
+    "description": "Marketplace app for Sudan and its diaspora, from Nile Intelligence, which I co-founded and where I built the whole product: listings for goods, homes, vehicles and services, travelers who carry parcels between cities, in-app chat and a moderation back-office. Arabic first (right to left) and English, with search that finds Arabic words however they are spelled. Every access rule sits in Postgres row-level security and is tested per role. The web app is live; the Android app is in Google Play testing before the public launch.",
+    "media": [
+      {
+        "label": "Screens",
+        "src": "/portfolio/amazzool-screens.webp"
+      },
+      {
+        "label": "Store listing",
+        "src": "/portfolio/amazzool-store.webp"
+      },
+      {
+        "label": "Landing page",
+        "src": "/portfolio/amazzool-landing.webp"
+      }
+    ],
+    "tags": [
+      "React",
+      "Capacitor",
+      "Supabase",
+      "Arabic RTL"
+    ],
+    "more": []
+  },
+  {
+    "slug": "account-state-check",
+    "title": "account-state-check",
+    "line": "An AI agent uses your app as each kind of account, then a SQL query decides pass or fail.",
+    "group": "open",
+    "kind": "Open source",
+    "role": "Author · MIT",
+    "url": "https://github.com/mahdidaemon/account-state-check",
+    "thumb": "/work/jev-check.webp",
+    "thumbAlt": "Terminal output of an account-state-check audit: the agent reports done, the database check fails",
+    "description": "Open-source agent skill for Claude Code, Codex and OpenClaw: an AI browser agent signs in to a staging app as an account in a given state (free, paid, lapsed, team member, stranger) and follows a plain-English goal, then a SQL query on the database decides pass or fail. Built to catch what mocks miss: paywalls, roles and cross-account isolation disagreeing on a deployed app.",
+    "media": [
+      {
+        "label": "What it catches",
+        "src": "/portfolio/jev-check-audit.webp"
+      },
+      {
+        "label": "Repository",
+        "src": "/portfolio/jev-check.webp"
+      }
+    ],
+    "tags": [
+      "Python",
+      "Browser agents",
+      "Agent skill",
+      "QA"
+    ],
+    "more": [
+      {
+        "label": "Case study",
+        "href": "/blog/case-study-jev-check"
+      }
+    ]
+  },
+  {
+    "slug": "claude-skill-router",
+    "title": "Claude Skill Router",
+    "line": "Loads the skills a prompt needs, by rules in your own words.",
+    "group": "open",
+    "kind": "Open source",
+    "role": "Author · MIT",
+    "url": "https://github.com/mahdidaemon/skill-router",
+    "thumb": "/work/skill-router.webp",
+    "thumbAlt": "Skill Router summary: the skills loaded for a prompt, and the share of needed skills rising from 57% to 84%",
+    "description": "A Claude Code hook that names the skills a prompt needs, from rules written in your own words, and a bench that replays your own sessions to measure it. On my setup, the share of needed skills loaded went from 57% to 84% on prompts the rules were never tuned on, for about 150 tokens and 20 ms per prompt.",
+    "media": [
+      {
+        "label": "What it does",
+        "src": "/portfolio/skill-router-illustration.webp"
+      },
+      {
+        "label": "The write-up",
+        "src": "/blog/claude-skills-that-actually-load.webp"
+      }
+    ],
+    "tags": [
+      "Python",
+      "Claude Code hooks",
+      "Evaluation"
+    ],
+    "more": [
+      {
+        "label": "The write-up",
+        "href": "/blog/claude-skills-that-actually-load"
+      }
+    ]
+  },
+  {
+    "slug": "ksur",
+    "title": "KSUR",
+    "line": "The web agency where I run the technical side, delivery and hosting.",
+    "group": "client",
+    "kind": "Agency",
+    "role": "CTO",
+    "url": "https://www.agence-ksur.com/",
+    "thumb": "/work/ksur.webp",
+    "thumbAlt": "Home page of the KSUR agency site, in French, with its services menu and quote button",
+    "description": "Web agency for small businesses, where I am CTO. It builds client websites, mostly in Morocco, plus La Réunion. Through a partnership with THE ICON, a Belgian marketing agency, KSUR also built THE ICON's website and the sites of several of its Belgian clients. I run the technical side, the delivery and the hosting.",
+    "media": [
+      {
+        "label": "Homepage",
+        "src": "/portfolio/ksur-home.webp"
+      },
+      {
+        "label": "Showreel",
+        "src": "/portfolio/ksur-showreel.mp4",
+        "poster": "/portfolio/ksur-showreel-poster.webp"
+      }
+    ],
+    "tags": [
+      "Websites",
+      "E-commerce",
+      "Web apps",
+      "Hosting"
+    ],
+    "more": []
+  },
+  {
+    "slug": "workshop-assistant",
+    "title": "Workshop Assistant",
+    "line": "Reads a garage's diagnostic scans and names the test that confirms each fault.",
+    "group": "client",
+    "kind": "Client AI tool",
+    "role": "Client work · KSUR",
+    "url": "https://www.agence-ksur.com/assistant-ia-garage",
+    "thumb": "/work/workshop-assistant.webp",
+    "thumbAlt": "Workshop assistant diagram: the diagnostic tablet, the manufacturer software in virtual machines on one PC, ranked hypotheses and the workshop memory",
+    "description": "AI workshop assistant installed in a multi-brand garage in Le Port, La Réunion. Each tool gets its own Windows virtual machine, all on one PC: the workstation is built from its own scanners and software, and the number of machines follows its fleet. At Central Garage, an example with seven: ODIS for the VW group, DiagBox for PSA, XENTRY for Mercedes, PIWIS for Porsche, FORScan for Ford and Mazda, CLIP for Renault and Dacia, Autocom for the rest and trucks. a Claude-based assistant reads the diagnostic tablet's scans over the local network, ranks the fault hypotheses and names, for each one, the test that confirms it and the test that rules it out. Every solved fault is written back with its real cause, the measurement that proved it and the false leads, and that workshop memory is read again before the next diagnosis. In daily use since late November 2026; it also drafts the client PDF report, part diagrams and click-by-click screenshots.",
+    "media": [
+      {
+        "label": "Overview",
+        "src": "/portfolio/workshop-assistant-illustration.webp"
+      },
+      {
+        "label": "The system",
+        "src": "/portfolio/workshop-assistant-system.webp"
+      },
+      {
+        "label": "Workshop memory",
+        "src": "/portfolio/workshop-assistant-memory.webp"
+      }
+    ],
+    "tags": [
+      "Claude",
+      "QEMU / KVM",
+      "Autel diagnostics",
+      "Local memory"
+    ],
+    "more": []
+  },
+  {
+    "slug": "vyrion-international-consulting",
+    "title": "Vyrion International Consulting",
+    "line": "Trilingual site and client acquisition for a consultancy in China.",
+    "group": "client",
+    "kind": "Website",
+    "role": "Client work · KSUR",
+    "url": "https://www.vyrioncapital.com",
+    "thumb": "/work/vyrion.webp",
+    "thumbAlt": "Vyrion home page: Your business in China, from setup to execution, over a dark map of southern China",
+    "description": "For a consultancy that helps companies set up and operate in China, I run client acquisition through KSUR: the redesign of its trilingual site (English, French, Chinese), ads, automated social-media content, and the strategy around them (SEO, AI search, lead magnets such as a quiz on each service page that emails a checklist PDF). About ten clients signed since.",
+    "media": [
+      {
+        "label": "Homepage",
+        "src": "/portfolio/vyrion-home.webp"
+      },
+      {
+        "label": "Quiz & checklist",
+        "src": "/portfolio/vyrion-quiz.webp"
+      },
+      {
+        "label": "CINA directory",
+        "src": "/portfolio/vyrion-cina.webp"
+      }
+    ],
+    "tags": [
+      "Next.js",
+      "TypeScript",
+      "EN · FR · ZH",
+      "Lead magnets"
+    ],
+    "more": []
+  },
+  {
+    "slug": "mon-jouet-montessori",
+    "title": "Mon Jouet Montessori",
+    "line": "My own Shopify store: 1,000+ orders in its first year, then sold.",
+    "group": "product",
+    "kind": "E-commerce",
+    "role": "Founder · sold",
+    "url": "https://mon-jouet-montessori.com",
+    "thumb": "/work/montessori.webp",
+    "thumbAlt": "Mon Jouet Montessori home page: a wooden activity cube and the headline Toys that awaken your children",
+    "description": "My own Shopify store of Montessori toys: a custom Liquid theme and a custom Shopify app for our own needs, grown through SEO and marketing to €18,000 in revenue and more than 1,000 orders in its first year, then sold.",
+    "media": [
+      {
+        "label": "Landing page",
+        "src": "/portfolio/montessori.png"
+      }
+    ],
+    "tags": [
+      "Shopify",
+      "Liquid",
+      "Shopify app",
+      "SEO"
+    ],
+    "more": []
+  },
+  {
+    "slug": "the-icon",
+    "title": "THE ICON",
+    "line": "Website for a Belgian sales and marketing agency, with two calculators.",
+    "group": "client",
+    "kind": "Website",
+    "role": "Client work",
+    "url": "https://the-icon.be",
+    "thumb": "/work/the-icon.webp",
+    "thumbAlt": "THE ICON home page in black and white, headline in French: sell more online and in the field",
+    "description": "Website for THE ICON, a Belgian digital marketing and sales support agency: their services, three offer tiers, method and results, plus two calculators (ad ROI, lost leads).",
+    "media": [
+      {
+        "label": "Homepage",
+        "src": "/portfolio/the-icon-home.webp"
+      },
+      {
+        "label": "Offers",
+        "src": "/portfolio/the-icon-offres.webp"
+      }
+    ],
+    "tags": [
+      "HTML / CSS / JS",
+      "Lead generation",
+      "Calculators"
+    ],
+    "more": []
+  },
+  {
+    "slug": "atandem-agency",
+    "title": "Atandem Agency",
+    "line": "A scroll-driven site with a 3D tandem bike, for an agency in Vienna.",
+    "group": "client",
+    "kind": "Website",
+    "role": "Client work",
+    "url": "https://atandemagency.com",
+    "thumb": "/work/atandem.webp",
+    "thumbAlt": "Atandem home page: a dark scene with a tandem bike and the question: transformation or empathy?",
+    "description": "Website for T&EM, an integrated agency in Vienna: a scroll-driven horizontal journey on the home page, an interactive 3D tandem bike on the contact page, and a small admin to add, hide or back up languages.",
+    "media": [],
+    "tags": [
+      "Astro",
+      "Three.js",
+      "Scroll-driven",
+      "i18n"
+    ],
+    "more": []
+  },
+  {
+    "slug": "group-bw-invest",
+    "title": "Group BW Invest",
+    "line": "Website for a Belgian construction company (structural work, steel structures, building extensions), in French, English and Dutch, with a quote request that accepts building plans.",
+    "group": "client",
+    "hidden": true,
+    "kind": "Website",
+    "role": "Client work · with THE ICON",
+    "url": "https://www.groupbw.be",
+    "thumb": "/work/groupbw.webp",
+    "thumbAlt": "Group BW Invest home page: a building under construction at sunset, headline in French: build, strengthen, raise",
+    "description": "Website for a Belgian construction company (structural work, steel structures, building extensions), in French, English and Dutch, with a quote request that accepts building plans. Built for a client of THE ICON.",
+    "media": [
+      {
+        "label": "Homepage",
+        "src": "/portfolio/groupbw-home.webp"
+      }
+    ],
+    "tags": [
+      "HTML / CSS / JS",
+      "FR · EN · NL",
+      "Quote form"
+    ],
+    "more": [],
+    "note": "The site keeps three client websites and links to the agency for the rest (2026-12-07); the kit keeps it."
+  },
+  {
+    "slug": "id-advise",
+    "title": "ID Advise",
+    "line": "Website for a Belgian general contractor that coordinates every trade on a building site, in French, English and Dutch: one page per trade, maintenance, job offers and a contact form.",
+    "group": "client",
+    "hidden": true,
+    "kind": "Website",
+    "role": "Client work · with THE ICON",
+    "url": "https://www.idadvise.com",
+    "thumb": "/work/idadvise.webp",
+    "thumbAlt": "ID Advise home page: a modern house, headline in French: every trade of a project, one direction",
+    "description": "Website for a Belgian general contractor that coordinates every trade on a building site, in French, English and Dutch: one page per trade, maintenance, job offers and a contact form. Built for a client of THE ICON.",
+    "media": [
+      {
+        "label": "Homepage",
+        "src": "/portfolio/idadvise-home.webp"
+      }
+    ],
+    "tags": [
+      "HTML / CSS / JS",
+      "FR · EN · NL",
+      "Careers"
+    ],
+    "more": [],
+    "note": "The site keeps three client websites and links to the agency for the rest (2026-12-07); the kit keeps it."
+  },
+  {
+    "slug": "forest-pneus",
+    "title": "Forest Pneus",
+    "line": "Website for a tyre centre and garage in Brussels, open since 1991: online booking of free slots, tyre, service and advice pages, and 301 redirects from the old site.",
+    "group": "client",
+    "hidden": true,
+    "kind": "Website",
+    "role": "Client work · with THE ICON",
+    "url": "https://forestpneus.be",
+    "thumb": "/work/forestpneus.webp",
+    "thumbAlt": "Forest Pneus home page: a car on a lift in the workshop, headline in French: your tyres and your car, in good hands",
+    "description": "Website for a tyre centre and garage in Brussels, open since 1991: online booking of free slots, tyre, service and advice pages, and 301 redirects from the old site. Built for a client of THE ICON.",
+    "media": [
+      {
+        "label": "Homepage",
+        "src": "/portfolio/forestpneus-home.webp"
+      }
+    ],
+    "tags": [
+      "HTML / CSS / JS",
+      "PHP · SQLite",
+      "Online booking"
+    ],
+    "more": [],
+    "note": "The site keeps three client websites and links to the agency for the rest (2026-12-07); the kit keeps it."
+  },
+  {
+    "slug": "meca-forest",
+    "title": "Meca Forest",
+    "line": "Website for a car garage in Brussels (mechanics, diagnostics, electrics, bodywork, leasing cars), with online booking of free slots and calendar invites for the garage.",
+    "group": "client",
+    "hidden": true,
+    "kind": "Website",
+    "role": "Client work · with THE ICON",
+    "url": "https://mecaforest.be",
+    "thumb": "/work/mecaforest.webp",
+    "thumbAlt": "Meca Forest home page: a car on a lift in a bright workshop, with the garage name",
+    "description": "Website for a car garage in Brussels (mechanics, diagnostics, electrics, bodywork, leasing cars), with online booking of free slots and calendar invites for the garage. Built for a client of THE ICON.",
+    "media": [
+      {
+        "label": "Homepage",
+        "src": "/portfolio/mecaforest-home.webp"
+      }
+    ],
+    "tags": [
+      "HTML / CSS / JS",
+      "PHP · SQLite",
+      "Online booking"
+    ],
+    "more": [],
+    "note": "The site keeps three client websites and links to the agency for the rest (2026-12-07); the kit keeps it."
+  },
+  {
+    "slug": "prestige-auto-ecoservice",
+    "title": "Prestige Auto Ecoservice",
+    "line": "One-page site for a BMW and Mini repair workshop in Casablanca: services, customer reviews, opening hours and one-tap call.",
+    "group": "client",
+    "hidden": true,
+    "kind": "Website",
+    "role": "Client work · KSUR",
+    "url": "https://prestige-auto-ecoservices.com",
+    "thumb": "/work/prestige-auto.webp",
+    "thumbAlt": "Prestige Auto Ecoservice home page: BMW cars in the workshop, headline in French: car repair workshop",
+    "description": "One-page site for a BMW and Mini repair workshop in Casablanca: services, customer reviews, opening hours and one-tap call.",
+    "media": [
+      {
+        "label": "Homepage",
+        "src": "/portfolio/prestige-auto-home.webp"
+      }
+    ],
+    "tags": [
+      "HTML / CSS / JS",
+      "Local business"
+    ],
+    "more": [],
+    "note": "The site keeps three client websites and links to the agency for the rest (2026-12-07); the kit keeps it."
+  },
+  {
+    "slug": "central-garage",
+    "title": "Central Garage",
+    "line": "Website for a multi-brand garage in Le Port, La Réunion: services, opening hours, directions and appointment booking.",
+    "group": "client",
+    "hidden": true,
+    "kind": "Website",
+    "role": "Client work · KSUR",
+    "url": "https://central-garage.re",
+    "thumb": "/work/central-garage.webp",
+    "thumbAlt": "Central Garage home page: the garage front in Le Port, headline in French: general mechanics in Le Port",
+    "description": "Website for a multi-brand garage in Le Port, La Réunion: services, opening hours, directions and appointment booking.",
+    "media": [
+      {
+        "label": "Homepage",
+        "src": "/portfolio/central-garage-home.webp"
+      }
+    ],
+    "tags": [
+      "HTML / CSS / JS",
+      "Appointments"
+    ],
+    "more": [],
+    "note": "The site keeps three client websites and links to the agency for the rest (2026-12-07); the kit keeps it."
+  },
+  {
+    "slug": "polymarket-up-down-lab",
+    "title": "Polymarket Up/Down Lab",
+    "line": "I looked for a trading edge on paper. There is none after fees, and the repo shows why.",
+    "group": "open",
+    "kind": "Research",
+    "role": "Solo",
+    "url": "https://github.com/mahdidaemon/polymarket-updown-lab",
+    "thumb": "/work/polymarket.webp",
+    "thumbAlt": "Polymarket research summary: a Bitcoin up-or-down market and the equity curves of the paper-trading runs",
+    "description": "A search for a trading edge on Polymarket's 5 and 15 minute binary crypto markets, in paper trading only: hypothesis, out-of-sample backtest, simulated trades against the live order books, then falsification. ~12,000 simulated trades across 75 strategy configurations (strategy, coin, time frame), settled against the Chainlink oracle. Result: no edge after fees; nearly every apparent edge came from a measurement artifact.",
+    "media": [
+      {
+        "label": "What it found",
+        "src": "/portfolio/polymarket-illustration.webp"
+      }
+    ],
+    "tags": [
+      "Python",
+      "Backtesting",
+      "Paper trading",
+      "Out-of-sample tests"
+    ],
+    "more": [
+      {
+        "label": "The write-up",
+        "href": "/blog/the-great-work-polymarket"
+      }
+    ]
+  },
+  {
+    "slug": "local-ai-harness",
+    "title": "Local AI Harness",
+    "line": "The mini PC, GPU and local models my agents run on.",
+    "group": "open",
+    "kind": "Internal tool",
+    "role": "Author",
+    "url": null,
+    "status": "Internal",
+    "thumb": "/work/local-harness.webp",
+    "thumbAlt": "Dashboard of the harness: what is running now, and every app and agent with its status",
+    "description": "The complete setup my AI agents run on, on my own mini PC and GPU: local models next to Claude, scheduled routines, browser agents, shared memory and a dashboard to watch it all. Every tool calls the same local address, so the model behind it can change without touching them.",
+    "media": [
+      {
+        "label": "Dashboard",
+        "src": "/harness/overview.webp"
+      },
+      {
+        "label": "Routines",
+        "src": "/harness/routines-schedule.webp"
+      }
+    ],
+    "tags": [
+      "Local LLM",
+      "AI agents",
+      "Automation",
+      "Self-hosted"
+    ],
+    "more": [
+      {
+        "label": "How it works",
+        "href": "/harness"
+      }
+    ]
+  },
+  {
+    "slug": "llm-bot",
+    "title": "LLM Bot",
+    "line": "A bot for Signal groups: summaries, voice notes, images, reminders.",
+    "group": "open",
+    "kind": "Open source",
+    "role": "Author",
+    "url": "https://github.com/mahdidaemon/llm-bot",
+    "thumb": "/work/llm-bot.webp",
+    "thumbAlt": "Signal group chat where the bot answers when called by name, next to the list of what it can do",
+    "description": "Bot for Signal group chats that also posts WhatsApp deploy notes, maintained since April 2026 and used by 7 people in one group since October 2026. Called by name in plain language, it summarizes what was said, transcribes voice notes, makes images, searches the web and posts reminders at the time you set. No message is lost while it restarts, and a reminder that came due meanwhile is posted when it is back. Runs in Docker on OpenRouter models, or on a local model with nothing leaving the machine.",
+    "media": [
+      {
+        "label": "In a group",
+        "src": "/portfolio/llm-bot-illustration.webp"
+      },
+      {
+        "label": "Repository",
+        "src": "/portfolio/llm-bot-repo.webp"
+      }
+    ],
+    "tags": [
+      "Python",
+      "OpenRouter",
+      "Tool use",
+      "Docker"
+    ],
+    "more": []
+  },
+  {
+    "slug": "altao-discharge-summary-tool",
+    "title": "Altao Discharge Summary Tool",
+    "line": "Corrects discharge summaries for French hospitals. Built solo, 5,000+ documents processed.",
+    "group": "client",
+    "kind": "Web App",
+    "role": "Full-Stack Engineer",
+    "url": null,
+    "status": "Confidential",
+    "thumb": "/work/altao.webp",
+    "thumbAlt": "Mock-up of the recoding tool: a hospital stay with its diagnosis codes and the tariff before and after",
+    "description": "Web application that corrects discharge summaries (RSS, the French standardized format) for French hospitals, with ML models from ALTAO's data-science team. Built solo; 5,000+ documents processed.",
+    "media": [
+      {
+        "label": "Recoding tool",
+        "src": "/portfolio/altao-devices.webp"
+      },
+      {
+        "label": "Full app",
+        "src": "/portfolio/altao-mockup.webp"
+      }
+    ],
+    "tags": [
+      "Vue.js",
+      "Django",
+      "PostgreSQL",
+      "AWS"
+    ],
+    "more": []
+  },
+  {
+    "slug": "deuspi",
+    "title": "Deuspi",
+    "line": "Grocery delivery app with live geolocation, first version built as the only mobile engineer.",
+    "group": "client",
+    "kind": "Mobile App",
+    "role": "Mobile Software Engineer",
+    "url": null,
+    "status": "Confidential",
+    "thumb": "/work/deuspi.webp",
+    "thumbAlt": "Mock-up of the delivery app: its landing page and the catalogue screen on a phone",
+    "description": "Grocery delivery mobile app with real-time geolocation, on the Uber model. I was the only mobile engineer on the first version, built in React Native from the designer's wireframes. Its CEO recommends my work publicly on Malt.",
+    "media": [
+      {
+        "label": "App screenshot",
+        "src": "/portfolio/deuspi.png"
+      }
+    ],
+    "tags": [
+      "React Native",
+      "JavaScript"
+    ],
+    "more": []
+  },
+  {
+    "slug": "pdfold",
+    "title": "PDFold",
+    "line": "SaaS that converted PDFs to structured Markdown with two passes of a vision model (Gemini, then GPT through OpenRouter), in 11 languages.",
+    "group": "product",
+    "hidden": true,
+    "kind": "SaaS",
+    "role": "Founder",
+    "url": null,
+    "status": "Archived",
+    "thumb": "/work/pdfold.webp",
+    "thumbAlt": "PDFold diagram: a scanned PDF goes through OCR, layout and Gemini passes and comes out as Markdown",
+    "description": "SaaS that converted PDFs to structured Markdown with two passes of a vision model (Gemini, then GPT through OpenRouter), in 11 languages.",
+    "media": [
+      {
+        "label": "How it works",
+        "src": "/portfolio/pdfold-illustration.webp"
+      },
+      {
+        "label": "Motion design",
+        "src": "/portfolio/pdfold-motion.mp4",
+        "poster": "/portfolio/pdfold-motion-poster.webp"
+      },
+      {
+        "label": "Landing page",
+        "src": "/portfolio/pdfold.png"
+      }
+    ],
+    "tags": [
+      "Next.js",
+      "TypeScript",
+      "Gemini API",
+      "Stripe"
+    ],
+    "more": [],
+    "note": "Archived product, off the site since 2026-11-25; the kit keeps it."
+  },
+  {
+    "slug": "ai-search-visibility-tracker",
+    "title": "AI Search Visibility Tracker",
+    "line": "Apify Actor that measures how ChatGPT, Perplexity, Gemini and Google AI Overviews describe a brand.",
+    "group": "product",
+    "hidden": true,
+    "kind": "Apify Actor",
+    "role": "Author",
+    "url": "https://apify.com/emoubarak/ai-search-visibility-tracker",
+    "thumb": "/work/ai-visibility.webp",
+    "thumbAlt": "Tracker diagram: one prompt asked five times to ChatGPT, Perplexity, Gemini and AI Overviews, with mention counts and a weekly trend",
+    "description": "Apify Actor that measures how ChatGPT, Perplexity, Gemini and Google AI Overviews describe a brand. Each prompt is sampled several times per engine, with localized results, week-over-week tracking and an MCP endpoint for AI agents.",
+    "media": [
+      {
+        "label": "How it works",
+        "src": "/portfolio/ai-visibility-illustration.webp"
+      },
+      {
+        "label": "Store page",
+        "src": "/portfolio/ai-visibility.webp"
+      }
+    ],
+    "tags": [
+      "TypeScript",
+      "Node.js",
+      "MCP",
+      "GEO / AEO"
+    ],
+    "more": [],
+    "note": "Off the site since the 2026-11-26 selection; the kit keeps it."
+  },
+  {
+    "slug": "hindsight",
+    "title": "Hindsight",
+    "line": "Claude Code plugin that gives the agent a memory of every past session.",
+    "group": "open",
+    "hidden": true,
+    "kind": "Open source",
+    "role": "Author · MIT",
+    "url": "https://github.com/mahdidaemon/hindsight",
+    "thumb": "/work/hindsight.webp",
+    "thumbAlt": "Claude Code session where Hindsight recalls a deploy command from an earlier session",
+    "description": "Claude Code plugin that gives the agent a memory of every past session. Ask \"do you remember how we deployed this?\" and a hook searches the old transcripts by meaning and puts the best matches in context. Corrections you keep repeating are logged, and the plugin proposes each one as a hook, a skill or a CLAUDE.md rule; nothing is written before you say yes. Runs on your machine, with no server and no account.",
+    "media": [
+      {
+        "label": "Recall in action",
+        "src": "/portfolio/hindsight-demo.webp"
+      },
+      {
+        "label": "How it works",
+        "src": "/portfolio/hindsight-how.webp"
+      },
+      {
+        "label": "Repository",
+        "src": "/portfolio/hindsight-repo.webp"
+      }
+    ],
+    "tags": [
+      "Python",
+      "Claude Code plugin",
+      "Hooks",
+      "Semantic search"
+    ],
+    "more": [],
+    "note": "Off the site since the 2026-11-26 selection; the kit keeps it."
+  },
+  {
+    "slug": "voice-browser",
+    "title": "Voice Browser",
+    "line": "Browser extension that carries out a spoken task in your own Chromium profile, already signed in to your accounts.",
+    "group": "open",
+    "hidden": true,
+    "kind": "Open source",
+    "role": "Author · MIT",
+    "url": "https://github.com/mahdidaemon/voice-browser",
+    "thumb": "/work/jev-voice.webp",
+    "thumbAlt": "Voice Browser: a spoken Wikipedia request, the steps it runs and the extension panel with the answer",
+    "description": "Browser extension that carries out a spoken task in your own Chromium profile, already signed in to your accounts. Claude turns the sentence into one or two narrow goals, then jev-ultrafast, Browser Use's browser agent, acts one click or keystroke at a time, with no chrome.debugger and no remote-debugging port. A Wikipedia lookup takes 12 to 19 seconds from command to answer.",
+    "media": [
+      {
+        "label": "How it works",
+        "src": "/portfolio/jev-voice-illustration.webp"
+      },
+      {
+        "label": "Architecture",
+        "src": "/portfolio/jev-voice-arch.webp"
+      },
+      {
+        "label": "Repository",
+        "src": "/portfolio/jev-voice-repo.webp"
+      }
+    ],
+    "tags": [
+      "Browser extension",
+      "Speech to text",
+      "Browser agents",
+      "Claude"
+    ],
+    "more": [],
+    "note": "Off the site since the 2026-11-26 selection; the kit keeps it."
+  },
+  {
+    "slug": "calcpit",
+    "title": "CalcPit",
+    "line": "87 free calculators for construction and landscaping (concrete, framing, roofing, electrical, HVAC) that give the quantity to order.",
+    "group": "product",
+    "hidden": true,
+    "kind": "Web App",
+    "role": "Founder",
+    "url": null,
+    "status": "Archived",
+    "thumb": "/work/calcpit.webp",
+    "thumbAlt": "CalcPit: Archived project",
+    "description": "87 free calculators for construction and landscaping (concrete, framing, roofing, electrical, HVAC) that give the quantity to order. Static site with no framework, every formula tested against hand-worked cases, and a link that shares each result with its numbers.",
+    "media": [
+      {
+        "label": "Homepage",
+        "src": "/portfolio/calcpit-home.webp"
+      },
+      {
+        "label": "Concrete slab",
+        "src": "/portfolio/calcpit-slab.webp"
+      }
+    ],
+    "tags": [
+      "JavaScript",
+      "Static site",
+      "SEO",
+      "Cloudflare"
+    ],
+    "more": [],
+    "note": "Archived product, off the site since 2026-11-25; the kit keeps it."
+  },
+  {
+    "slug": "lumber-calculator",
+    "title": "Lumber Calculator",
+    "line": "Android app with nine framing and sheet-goods calculators, built from the same tested formulas as the CalcPit calculators.",
+    "group": "product",
+    "hidden": true,
+    "kind": "Android App",
+    "role": "Founder",
+    "url": null,
+    "status": "Archived",
+    "thumb": "/work/lumber.webp",
+    "thumbAlt": "Lumber Calculator: Archived project",
+    "description": "Android app with nine framing and sheet-goods calculators, built from the same tested formulas as the CalcPit calculators. It reads feet and inches as people type them (8' 6 1/2\"), saves results into jobs that export a material list, and works offline with no account and no network request.",
+    "media": [
+      {
+        "label": "Screens",
+        "src": "/portfolio/lumber-screens.webp"
+      },
+      {
+        "label": "Job material list",
+        "src": "/portfolio/lumber-job.webp"
+      }
+    ],
+    "tags": [
+      "React Native",
+      "Expo",
+      "Android",
+      "Offline"
+    ],
+    "more": [],
+    "note": "Archived product, off the site since 2026-11-25; the kit keeps it."
+  },
+  {
+    "slug": "worldline-mqtt-tool",
+    "title": "Worldline MQTT Tool",
+    "line": "Web tool for an R&D team to create, store and replay payment test sets over MQTT, with message visualization, payload publishing and logging.",
+    "group": "product",
+    "hidden": true,
+    "kind": "Web App",
+    "role": "Full-Stack Engineer",
+    "url": null,
+    "status": "Confidential",
+    "thumb": "/work/worldline.webp",
+    "thumbAlt": "Mock-up of the MQTT tool: a console to publish a message on a topic and trigger quick actions",
+    "description": "Web tool for an R&D team to create, store and replay payment test sets over MQTT, with message visualization, payload publishing and logging.",
+    "media": [
+      {
+        "label": "MQTT debugger",
+        "src": "/portfolio/worldline-devices.webp"
+      },
+      {
+        "label": "Full app",
+        "src": "/portfolio/worldline-mockup.webp"
+      }
+    ],
+    "tags": [
+      "Vue.js",
+      "Spring Boot",
+      "MQTT"
+    ],
+    "more": [],
+    "note": "Off the site since the 2026-11-26 selection; the kit keeps it."
+  }
+]

@@ -128,7 +128,7 @@ export const harness = {
         'Each task runs with the model that fits it: Sonnet, Haiku, DeepSeek or the local model. Values typed into forms come from the local model first, with Haiku as fallback: same result on the 14 fields I measured.',
       ],
       incident: 'In a batch of searches, up to 90% of the pages came back blank and were counted as read. A page now counts only once its text is on screen, and is reloaded if it stays empty. The rerun had zero blank pages.',
-      visual: { kind: 'image', src: '/harness/browser-profiles.webp', w: 2880, h: 1800, alt: 'browser-agents back office, Profiles page: one card per account, grouped by use, with its state, task count, last activity and purpose. Names, avatars and purposes are placeholders.' },
+      visual: { kind: 'image', src: '/portfolio/browsie-all-agents.webp', w: 2000, h: 1074, alt: 'Browsie, Agents page: six agents, each with its own browser, its state and its task count. Sample data.' },
     },
     {
       id: 'ledger', name: 'Ledger', title: 'Inventory', tag: 'inventory', icon: icons.ledger, layout: 'flip',
@@ -172,7 +172,7 @@ export const harness = {
       { name: 'Claude Code', icon: icons.type, role: 'Main engineering agent, three or four sessions in parallel.', brains: 'Haiku, Sonnet or Opus, picked per prompt by a router', rules: 'Rules, hooks, skills, memory' },
       { name: 'opencode', icon: icons.route, role: 'Second coding agent, on the local model.', brains: 'Local 95B by default, 35B and 30B on demand', rules: 'Same instruction files; same hooks through a plugin' },
       { name: 'pi', icon: icons.shield, role: 'Small fixes delegated when code must stay on the machine, in a copy of the repository.', brains: 'Local model', rules: 'A short set of rules that protect the machine; Claude reviews the diff before anything is applied' },
-      { name: 'browser-agents', icon: icons.hands, role: 'Web work with no API, one dedicated browser per account.', brains: 'Sonnet, Haiku, DeepSeek or the local model', rules: 'Human hand-off for passwords; every task closed with its result' },
+      { name: 'Browsie', icon: icons.hands, role: 'Web work with no API, one dedicated browser per account.', brains: 'Sonnet, Haiku, DeepSeek or the local model', rules: 'Human hand-off for passwords; every task closed with its result' },
       { name: 'Hermes gateway', icon: icons.brains, role: 'An agent gateway that lets routines and bots run on the local model instead of my Claude plan.', brains: 'The local model', rules: 'Runs as a service with a restart limit and a failure alert' },
       { name: 'Routines', icon: icons.clock, role: 'Scheduled jobs on the mini PC, each with its run history.', brains: 'Script, local model or Antigravity CLI', rules: 'Outside-facing text waits in “To review”' },
     ],
@@ -261,7 +261,7 @@ export const harness = {
   openSource: [
     { name: 'claude-skill-router', url: 'https://github.com/mahdidaemon/skill-router', text: 'Helps Claude Code load the skills a prompt needs, with a bench that replays your own sessions to measure it.', stack: 'Python · Claude Code hooks' },
     { name: 'account-state-check', url: 'https://github.com/mahdidaemon/account-state-check', text: 'A browser agent tests your staging app as each kind of user, then reads the database to check the state of each account.', stack: 'Python · CDP · agent skill' },
-    { name: 'strata-flash-next-rtx3080-20gb', url: 'https://github.com/mahdidaemon/strata-flash-next-rtx3080-20gb', text: 'Settings and benchmark scripts for a 180B model on a mini PC with an RTX 3080 20 GB over OCuLink.', proof: '≈2,000 tok/s read, 110-204 tok/s write', stack: 'Strata · llama-swap · benchmarks' },
+    { name: 'strata-flash-next-egpu', url: 'https://github.com/mahdidaemon/strata-flash-next-egpu', text: 'Settings and benchmark scripts for a 180B model on a mini PC with an RTX 3080 20 GB over OCuLink.', proof: '≈2,000 tok/s read, 110-204 tok/s write', stack: 'Strata · llama-swap · benchmarks' },
     { name: 'sunshine-gnome-virtual-display', url: 'https://github.com/mahdidaemon/sunshine-gnome-virtual-display', text: 'Streams a GNOME desktop to Moonlight on a virtual monitor at the client\'s exact resolution, then puts the desktop back.', proof: 'Network latency 42 ms → 5-9 ms', stack: 'Bash · Python · Mutter' },
     { name: 'llm-bot', url: 'https://github.com/mahdidaemon/llm-bot', text: 'An LLM bot for Signal groups, with WhatsApp deploy notes: summaries, voice-note transcripts, images, reminders. OpenRouter or a local model.', proof: 'Used by 7 people since October 2026', stack: 'Python · SQLite · Docker' },
     { name: 'polymarket-updown-lab', url: 'https://github.com/mahdidaemon/polymarket-updown-lab', text: 'Trading research with out-of-sample backtests. Result: no tradable edge after fees.', proof: '≈12,000 paper trades, 75 strategy configurations', stack: 'Python · Go' },

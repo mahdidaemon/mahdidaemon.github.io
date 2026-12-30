@@ -1,0 +1,62 @@
+---
+// One page per project, generated from src/data/projects.json.
+import Layout from '../../layouts/Layout.astro';
+import Icon from '../../components/Icon.astro';
+import { existsSync } from 'node:fs';
+import { projects, linkLabel } from '../../data/projects.js';
+
+export function getStaticPaths() {
+  return projects.map((project, i) => ({ params: { slug: project.slug }, props: { project, next: projects[(i + 1) % projects.length] } }));
+}
+const { project: p, next } = Astro.props;
+const media = p.media.length ? p.media : [{ label: p.thumbAlt, src: p.thumb }];
+// built by scripts/og.py; until then the page shares the home card
+const og = existsSync(`public/og/work/${p.slug}.png`) ? `/og/work/${p.slug}.png` : undefined;
+const external = (h: string) => /^https?:/.test(h);
+---
+
+<Layout title={`${p.title} - El Mahdi Moubarak`} description={p.line} ogImage={og}>
+  <article class="wrap project">
+    <header class="project__head">
+      <a href="/#work" class="link-arrow project__back"><Icon name="back" /> All work</a>
+      <h1 class="t-page">{p.title}</h1>
+      <p class="t-lede">{p.line}</p>
+      <div class="show__links">
+        {p.url ? <a href={p.url} target="_blank" rel="noopener noreferrer" class="btn btn--solid">{linkLabel(p.url)} <Icon name="out" /></a> : <span class="t-meta">{p.status}</span>}
+        {p.more.map((m) => <a href={m.href} class="link-arrow" target={external(m.href) ? '_blank' : undefined} rel={external(m.href) ? 'noopener noreferrer' : undefined}>{m.label} <Icon name="arrow" /></a>)}
+      </div>
+    </header>
+
+    <div class="project__facts">
+      <dl>
+        <div><dt>Role</dt><dd>{p.role}</dd></div>
+        <div><dt>Type</dt><dd>{p.kind}</dd></div>
+        <div><dt>Made with</dt><dd>{p.tags.join(', ')}</dd></div>
+      </dl>
+      <div class="project__text">
+        {p.problem && (
+          <>
+            <h2 class="t-h4">The problem</h2>
+            <p>{p.problem}</p>
+            <h2 class="t-h4">What I built</h2>
+            <ul class="bullet-list">{p.built.map((b) => <li>{b}</li>)}</ul>
+          </>
+        )}
+        <p>{p.description}</p>
+      </div>
+    </div>
+
+    <div class="project__media">
+      {media.map((m, i) => (
+        <figure>
+          {/\.mp4$/.test(m.src)
+            ? <video src={m.src} poster={m.poster} controls muted loop playsinline preload="none" aria-label={m.label}></video>
+            : <img src={m.src} alt={p.media.length ? `${p.title}: ${m.label}` : m.label} loading={i ? 'lazy' : 'eager'} decoding="async" />}
+          {p.media.length > 0 && <figcaption class="t-meta">{m.label}</figcaption>}
+        </figure>
+      ))}
+    </div>
+
+    <a href={`/work/${next.slug}`} class="project__next"><span class="t-meta">Next</span><span class="t-h2">{next.title} <Icon name="arrow" /></span></a>
+  </article>
+</Layout>

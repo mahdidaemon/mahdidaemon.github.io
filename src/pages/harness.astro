@@ -44,9 +44,9 @@ const benchMax = 10;
 <Layout
   title="The harness - El Mahdi Moubarak"
   description="How one person runs AI agents on a handful of machines: skills, hooks, routines, browser agents, memory and local models on one GPU, with what each part checks and what broke."
-  ogImage="/og/harness.png?v=3"
+  ogImage="/og/harness.png?v=4"
 >
-  <PageHero eyebrow="Behind the work">
+  <PageHero eyebrow="Behind the work" field="lamp">
     <h1 class="t-page">
       <span class="rise"><span style="--i:0">The</span></span>
       <span class="rise"><span style="--i:1">harness</span></span>
@@ -508,18 +508,18 @@ const benchMax = 10;
   .city-wrap { height: 100%; display: flex; align-items: center; justify-content: flex-end; padding-top: var(--header-h); padding-bottom: 2rem; }
   .city { width: 100%; max-width: 40rem; height: auto; overflow: visible; }
   .city__roads line { stroke: rgb(20 22 26 / 0.28); stroke-width: 3; stroke-dasharray: 10 9; }
-  .city__car { fill: #14161a; offset-rotate: 0deg; animation: drive var(--d) linear infinite; animation-delay: var(--delay); }
+  .city__car { fill: #1d1712; offset-rotate: 0deg; animation: drive var(--d) linear infinite; animation-delay: var(--delay); }
   @keyframes drive { from { offset-distance: 0%; } to { offset-distance: 100%; } }
-  .city__block rect { fill: #fff; stroke: #14161a; stroke-width: 2.2; transition: fill 0.25s, transform 0.35s var(--ease-out); transform-box: fill-box; transform-origin: center; }
+  .city__block rect { fill: #fff; stroke: #1d1712; stroke-width: 2.2; transition: fill 0.25s, transform 0.35s var(--ease-out); transform-box: fill-box; transform-origin: center; }
   .city__block { cursor: pointer; outline: none; }
-  .city__block:hover rect, .city__block:focus-visible rect { fill: #14161a; }
+  .city__block:hover rect, .city__block:focus-visible rect { fill: #1d1712; }
   .city__block:hover text, .city__block:focus-visible text { fill: #fff; }
-  .city__block:hover .city__icon, .city__block:focus-visible .city__icon { color: #fc7b42; }
+  .city__block:hover .city__icon, .city__block:focus-visible .city__icon { color: #f6b04a; }
   .city__block:focus-visible rect { stroke: #fff; stroke-width: 3; }
-  .city__icon { color: #14161a; transition: color 0.25s; }
-  .city__name { font-family: var(--font-display); font-weight: 700; font-size: 19px; letter-spacing: -0.02em; fill: #14161a; }
+  .city__icon { color: #1d1712; transition: color 0.25s; }
+  .city__name { font-family: var(--font-display); font-weight: 700; font-size: 19px; letter-spacing: -0.02em; fill: #1d1712; }
   .city__tag { font-family: var(--font-mono); font-size: 11.5px; fill: #4a2a1a; }
-  .city__flag line { stroke: #14161a; stroke-width: 2; }
+  .city__flag line { stroke: #1d1712; stroke-width: 2; }
   .city__flag path { fill: #d92d20; animation: flag 8s steps(1) infinite; }
   @keyframes flag { 0%, 55% { fill: #d92d20; } 56%, 100% { fill: #16a34a; } }
   @media (max-width: 640px) { .city__tag { display: none; } .city__name { font-size: 22px; } }
@@ -544,7 +544,7 @@ const benchMax = 10;
   .journey { position: relative; list-style: none; margin: clamp(2.5rem, 5vw, 4rem) 0 0; padding: 0; display: grid; gap: 1.75rem; }
   .journey__track { display: none; }
   .journey__stop { position: relative; padding-left: 3.6rem; }
-  .journey__icon { position: absolute; left: 0; top: 0; width: 2.6rem; height: 2.6rem; border-radius: 999px; display: grid; place-content: center; background: var(--orange); color: #14161a; }
+  .journey__icon { position: absolute; left: 0; top: 0; width: 2.6rem; height: 2.6rem; border-radius: 999px; display: grid; place-content: center; background: var(--orange); color: #1d1712; }
   .journey__icon :global(svg) { width: 1.25rem; height: 1.25rem; }
   .journey__title { font-family: var(--font-display); font-weight: 700; font-size: 1.15rem; letter-spacing: -0.015em; line-height: 1.2; }
   .journey__text { margin-top: 0.45rem; color: var(--text-2); font-size: 0.95rem; line-height: 1.5; }
@@ -570,7 +570,7 @@ const benchMax = 10;
     .district--wide { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); }
   }
   .district__kicker { display: flex; align-items: center; gap: 0.6rem; font-family: var(--font-mono); font-size: 0.82rem; color: var(--accent); margin-bottom: 0.9rem; }
-  .district__icon { width: 2rem; height: 2rem; border-radius: 10px; display: grid; place-content: center; background: var(--orange); color: #14161a; }
+  .district__icon { width: 2rem; height: 2rem; border-radius: 10px; display: grid; place-content: center; background: var(--orange); color: #1d1712; }
   .district__icon :global(svg) { width: 1.1rem; height: 1.1rem; }
   .district__list { margin-top: 1.1rem; display: grid; gap: 0.55rem; padding: 0; list-style: none; }
   .district__list li { position: relative; padding-left: 1.2rem; color: var(--text-2); line-height: 1.55; }
@@ -583,7 +583,7 @@ const benchMax = 10;
   .shot:hover { translate: 0 -4px; }
   .shot img { display: block; width: 100%; height: auto; }
 
-  .rulefile { border-radius: var(--radius); overflow: hidden; background: #14161a; color: #e9e7e2; box-shadow: var(--shadow-lg); font-family: var(--font-mono); font-size: 0.86rem; }
+  .rulefile { border-radius: var(--radius); overflow: hidden; background: #1d1712; color: #e9e7e2; box-shadow: var(--shadow-lg); font-family: var(--font-mono); font-size: 0.86rem; }
   .rulefile__bar { display: flex; justify-content: space-between; padding: 0.8rem 1.1rem; background: #1f2227; color: #a9adb4; }
   .rulefile ol { margin: 0; padding: 1rem 1.1rem 1.2rem 3.3rem; display: grid; gap: 0.5rem; counter-reset: l 114; list-style: none; }
   .rulefile li { position: relative; line-height: 1.45; counter-increment: l; }
@@ -695,7 +695,7 @@ const benchMax = 10;
   @media (min-width: 1200px) { .workshop { grid-template-columns: 1fr 1fr 1fr; } }
   .tool { display: flex; gap: 1rem; padding: 1.25rem 0; border-top: 1px solid var(--line); height: 100%; }
   a.tool:hover .tool__name { color: var(--accent); }
-  .tool__icon { flex: none; width: 2.4rem; height: 2.4rem; border-radius: 10px; display: grid; place-content: center; background: var(--orange); color: #14161a; }
+  .tool__icon { flex: none; width: 2.4rem; height: 2.4rem; border-radius: 10px; display: grid; place-content: center; background: var(--orange); color: #1d1712; }
   .tool__icon :global(svg) { width: 1.2rem; height: 1.2rem; }
   .tool__body { display: grid; gap: 0.35rem; }
   .tool__name { font-family: var(--font-display); font-weight: 700; font-size: 1.1rem; letter-spacing: -0.01em; transition: color 0.2s; }
@@ -728,7 +728,7 @@ const benchMax = 10;
   .crew { margin-top: clamp(2.5rem, 5vw, 3.5rem); display: grid; gap: 1rem; }
   @media (min-width: 760px) { .crew { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   @media (min-width: 1150px) { .crew { grid-template-columns: repeat(4, minmax(0, 1fr)); } .crew__hub { grid-row: span 2; } }
-  .crew__hub { background: var(--orange); color: #14161a; border-radius: var(--radius); padding: 1.6rem; display: flex; flex-direction: column; justify-content: center; }
+  .crew__hub { background: var(--orange); color: #1d1712; border-radius: var(--radius); padding: 1.6rem; display: flex; flex-direction: column; justify-content: center; }
   .crew__hub-title { font-family: var(--font-display); font-weight: 800; font-size: 1.7rem; letter-spacing: -0.03em; line-height: 1.05; }
   .crew__hub ul { list-style: none; margin: 1.1rem 0 0; padding: 0; display: grid; gap: 0.5rem; }
   .crew__hub li { font-family: var(--font-mono); font-size: 0.85rem; padding: 0.45rem 0.7rem; background: rgb(255 255 255 / 0.55); border-radius: 8px; }
@@ -746,7 +746,7 @@ const benchMax = 10;
   /* ── clock screenshot and project card ── */
   .dial__shot { grid-column: 1 / -1; margin-top: 0.5rem; }
   .proj { position: relative; display: grid; gap: 1.25rem; padding: clamp(1.5rem, 3vw, 2.5rem); border-radius: var(--radius); background: var(--bg-2); }
-  .proj__core { justify-self: center; display: grid; justify-items: center; gap: 0.2rem; padding: 1.2rem 2rem; border-radius: var(--radius-sm); background: #14161a; color: #f3f2ee; text-align: center; }
+  .proj__core { justify-self: center; display: grid; justify-items: center; gap: 0.2rem; padding: 1.2rem 2rem; border-radius: var(--radius-sm); background: #1d1712; color: #f3f2ee; text-align: center; }
   .proj__core b { font-family: var(--font-display); font-size: 1.9rem; letter-spacing: -0.03em; line-height: 1.05; }
   .proj__core .t-meta { color: #a9adb4; }
   .proj__parts { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.6rem; position: relative; }

@@ -1,16 +1,16 @@
 ---
-// The one hero structure used by every page: an orange field, text on the left, a real artefact on the right.
-// `full` is the home hero (100svh, portrait standing on the bottom edge, page slides over it).
+// The one hero structure used by every page: a field of dark wood, text on the left, a real artefact on the right.
 interface Props {
-  size?: 'full' | 'page';
   eyebrow?: string;
   as?: 'section' | 'header';
   class?: string;
+  /** 'lamp' = amber field with ink on it, for drawings made in ink (harness). Default: dark wood. */
+  field?: 'wood' | 'lamp';
 }
-const { size = 'page', eyebrow, as: Tag = 'section', class: extra } = Astro.props;
+const { eyebrow, as: Tag = 'section', class: extra, field = 'wood' } = Astro.props;
 ---
 
-<Tag class:list={['hero on-orange', `hero--${size}`, { 'hero--sticky': size === 'full' }, extra]} data-hero>
+<Tag class:list={['hero', field === 'lamp' ? 'on-orange' : 'on-wood', 'hero--page', extra]} data-hero>
   <div class="wrap hero__inner">
     <div class="hero__text">
       {eyebrow && <p class="t-eyebrow hero__eyebrow fade-up" style="--i:0">{eyebrow}</p>}

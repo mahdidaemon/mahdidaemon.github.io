@@ -1,20 +1,20 @@
 # Design du site
 
-Refonte du 2026-10-04. Ce fichier dit ce qui est voulu, pour qu'une retouche reste dans le ton.
+Refonte « atelier » du 2026-12-30. Ce fichier dit ce qui est voulu, pour qu'une retouche reste dans le ton.
 
 ## Direction
 
-- **Un champ orange** (`--orange: #fc7b42`) porte le haut de chaque page : même structure partout (`PageHero.astro`),
-  texte à gauche, un vrai objet à droite. Encre `#14161a` sur l'orange (contraste 7:1), jamais de blanc.
-- Accueil : hero `100svh` collant, la page glisse par-dessus (son « parallax »). À droite, l'animation des trois
-  services (`ServicesMotion.astro`) ; pas de photo de lui dans le hero (demande du 2026-10-04).
-- Pages intérieures : à droite, un objet réel qui sert à quelque chose. Portfolio : les captures Piktechs, KSUR et
-  Altao, chacune ouvre l'aperçu du projet. CV : les deux pages du PDF, chacune le télécharge. Blog : une carte cliquable
-  du dernier article, couverture et titre seulement. Article : sa couverture, moitié-moitié avec le titre, ouvre
-  l'image en grand. Règle : rien qui soit trop petit pour être lu sans rien faire au clic.
-- Tous les heros font 100svh. Sur mobile l'objet passe sous le texte ; le hero d'un article s'arrête alors à la
-  couverture au lieu de remplir l'écran (page plus courte, demande du 2026-10-04).
-- Corps de page sur papier `#fafaf8`, mode sombre complet (`.dark` sur `<html>`, tokens dans `global.css`).
+- **La cabane** : son illustration (atelier en bois, nuit, champignons, eGPU) ouvre l'accueil sur toute la largeur. Rien d'autre
+  n'est illustré : le reste du site est sobre et laisse la place aux projets. `public/cabin/`, agrandie ×4 en local
+  (`comfy-gen`, Kandinsky, gratuit) depuis l'original de 1500×500.
+- **Les étagères** : les projets sont posés sur des planches (`.shelf`), rangés en trois groupes. Deux seulement sont en
+  grand : Piktechs et Browsie (demande du 2026-12-30).
+- **La lanterne** : celle de l'image et celle du menu passent de la nuit au jour. Le site s'ouvre de nuit.
+- **Peu de texte** : une phrase par projet sur l'accueil, le détail sur sa page. Pas de sur-titres, pas de section services.
+- Pages intérieures (CV, études de cas) : un champ de bois sombre en haut (`.on-wood`). `/harness` garde un champ couleur de
+  lampe (`field="lamp"`), parce que son plan est dessiné à l'encre.
+- Mouvement : lucioles, lanterne qui vacille, démo de Browsie en boucle avec bouton pause. Sur téléphone, la vue
+  glisse une fois de la porte à l'établi. Tout s'arrête avec `prefers-reduced-motion`.
 
 ## Typographie
 
@@ -25,19 +25,16 @@ Refonte du 2026-10-04. Ce fichier dit ce qui est voulu, pour qu'une retouche res
 ## Mise en page
 
 - Conteneur `--wrap: 1320px`, marges `--gutter`, sections espacées par `--section` (80 à 150 px).
-- Jamais deux sections au même traitement d'affilée : manifeste, liste de services, rangées projet alternées,
-  bandeau encre (confiance), liste d'articles, bandeau orange (contact).
-- Grille portfolio : si le nombre de cartes visibles est impair, la première passe en large (pas d'orpheline).
-- Mobile : burger sous 860 px, filtres du portfolio sur une ligne défilante, sommaires latéraux masqués.
+- Étagères : trois colonnes, deux sur téléphone ; les places vides gardent la planche entière.
+- Mobile : burger sous 860 px, sommaires latéraux masqués.
 
 ## Animation
 
 - Apparitions au scroll : `data-reveal` (+ `--i` pour décaler). Animations à remplissage `backwards` : une fois
   jouées elles ne laissent aucun style, donc les survols marchent. Déclenchées par l'événement scroll (pas
   `requestAnimationFrame`, suspendu dans les onglets en arrière-plan).
-- Manifeste de l'accueil : les mots s'allument au fil du défilement (`.scrub`).
 - Transitions entre pages : View Transitions natives (`@view-transition`), fondu court.
-- `prefers-reduced-motion` : tout s'affiche directement, l'animation des services ne défile plus seule.
+- `prefers-reduced-motion` : tout s'affiche directement.
 
 ## Images
 
@@ -52,7 +49,7 @@ Refonte du 2026-10-04. Ce fichier dit ce qui est voulu, pour qu'une retouche res
 - Captures sources (`public/portfolio/*-home.webp`, `ai-visibility-store.webp`) : prises en Chrome headless à
   1440×900 @2x, bandeaux cookies retirés du DOM avant la capture.
 - Logos clients : `public/logos/*.png`, silhouettes en alpha affichées en `mask-image` (une seule couleur, suit le thème).
-- Images de partage (Open Graph 1200×630) : `./scripts/og.py` génère `public/og/portfolio.png`, `cv.png`, `blog.png`
+- Images de partage (Open Graph 1200×630) : `./scripts/og.py` génère `public/og/work/<slug>.png` pour chaque projet, `cv.png`, `blog.png`
   et `public/og/blog/<slug>.png` pour chaque article (titre, temps de lecture, sa couverture) à partir de
   `scripts/og-card.html`. À relancer après un nouvel article. La carte de l'accueil (`public/og/home.png`) vient de
   `scripts/og.html`. Une image modifiée prend une nouvelle URL (nouveau nom de fichier, ou le `?v=` des pages blog incrémenté) : les plateformes la gardent en cache par URL. Chaque page passe la sienne au layout (`ogImage`). LinkedIn garde l'ancienne en cache :

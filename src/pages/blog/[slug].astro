@@ -24,12 +24,12 @@ const others = (await getCollection('blog', ({ data }) => !data.draft))
   .slice(0, 2);
 ---
 
-<Layout title={`${post.data.title} - El Mahdi Moubarak`} description={post.data.description} ogImage={`/og/blog/${post.id}.png?v=4`} published={post.data.pubDate}>
+<Layout title={`${post.data.title} - El Mahdi Moubarak`} description={post.data.description} ogImage={`/og/blog/${post.id}.png?v=5`} published={post.data.pubDate}>
   <div class="progress" aria-hidden="true" data-progress></div>
   <article>
     <!-- the shared hero: title on the left, the cover on the right (under the title on phones) -->
     <PageHero as="header" class="hero--post">
-      <a href={`${base}/blog`} class="link-arrow text-[0.95rem] fade-up" style="--i:0"><Icon name="back" /> Blog</a>
+      <a href={`${base}/blog`} class="link-arrow text-[0.95rem] fade-up" style="--i:0"><Icon name="back" /> Case studies and notes</a>
       <h1 class="post-title mt-7 fade-up" style="--i:1">{post.data.title}</h1>
       <div class="mt-7 flex flex-wrap items-center gap-x-5 gap-y-3 fade-up" style="--i:2">
         <time class="t-meta" datetime={post.data.pubDate.toISOString()}>
@@ -38,7 +38,7 @@ const others = (await getCollection('blog', ({ data }) => !data.draft))
         <span class="t-meta">{minutes} min read</span>
         {post.data.tags.length > 0 && (
           <div class="flex flex-wrap gap-1.5">
-            {post.data.tags.map((tag: string) => <span class="chip !bg-white/40 !border-black/10 !text-[#14161a]">{tag}</span>)}
+            {post.data.tags.map((tag: string) => <span class="chip">{tag}</span>)}
           </div>
         )}
       </div>

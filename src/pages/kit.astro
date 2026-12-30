@@ -394,21 +394,38 @@ Stack : extension Chrome, Python, Claude, jev-ultrafast (Browser Use), Deepgram
 Compétences : AI Agents · Browser Automation · Speech Recognition · Large Language Models (LLM) · Python · Open-Source Software`,
   },
   {
-    label: 'browser-agents',
+    label: 'Browsie',
     project: 'jev',
-    link: '',
-    en: `browser-agents (private project)
-Task runner for AI browser agents operating on persistent signed-in profiles from plain-English instructions. When a site requires a login, captcha or 2FA, the agent pauses, streams the live browser over WebRTC for human takeover, and resumes once solved.
+    link: 'https://github.com/mahdidaemon/browsie',
+    en: `Browsie - https://github.com/mahdidaemon/browsie
+Your AI agent, on your logged-in accounts. You ask in one sentence. When a site wants a login, a code or a captcha, the agent alerts your phone, you do that one step, and it carries on. Open source (MIT).
 
 Stack: Python · Chromium · WebRTC · SQLite · Docker
 
 Skills: AI Agents · Browser Automation · Large Language Models (LLM) · Software Architecture · Python · Docker`,
-    fr: `browser-agents (projet privé)
-Fait tourner des agents navigateur IA sur des comptes qui restent connectés. Les tâches s'écrivent en langage courant. Quand un site demande une connexion, un captcha ou un code 2FA, l'agent se met en pause, je termine l'étape depuis mon téléphone, et il reprend.
+    fr: `Browsie - https://github.com/mahdidaemon/browsie
+Open source (MIT). Fait tourner des agents navigateur IA sur des comptes qui restent connectés. Les tâches s'écrivent en langage courant. Quand un site demande une connexion, un captcha ou un code 2FA, l'agent se met en pause, je termine l'étape depuis mon téléphone, et il reprend.
 
 Stack : Python, Chromium, WebRTC, SQLite, Docker
 
 Compétences : AI Agents · Browser Automation · Large Language Models (LLM) · Software Architecture · Python · Docker`,
+  },
+  {
+    label: 'HeadCoin',
+    project: 'headcoin',
+    link: 'https://headcoin.io',
+    en: `HeadCoin - https://headcoin.io
+One-minute 1v1 football duels in pixel art, free in the browser. Client project: I built the whole game, from the engine to the back-office. The server runs every match and players only send key presses, so a modified client cannot run faster or teleport.
+
+Stack: TypeScript, Canvas, Cloudflare Workers, Durable Objects, D1
+
+Skills: Game Development · TypeScript · Real-Time Systems · WebSocket · Cloudflare Workers`,
+    fr: `HeadCoin - https://headcoin.io
+Duels de foot en 1 contre 1 d'une minute, en pixel art, gratuits dans le navigateur. Projet client : j'ai construit tout le jeu, du moteur au back-office. Le serveur fait tourner chaque match et les joueurs n'envoient que des touches : un client modifié ne peut ni accélérer ni se téléporter.
+
+Stack : TypeScript, Canvas, Cloudflare Workers, Durable Objects, D1
+
+Compétences : Game Development · TypeScript · Real-Time Systems · WebSocket · Cloudflare Workers`,
   },
   {
     label: 'Local AI Harness',
@@ -1098,23 +1115,6 @@ Stack : Python
 Compétences : Market Research · Data Analysis · Python`,
   },
   {
-    label: 'Real-time browser game (client)',
-    project: 'confidential',
-    link: '',
-    en: `Real-time 1v1 browser game with on-chain stakes (client project, confidential)
-Short 1v1 matches simulated deterministically on the server at 60 Hz, with client-side prediction and replays; stakes are held in escrow and paid out by smart contracts. Running on a testnet; mainnet waits for an external audit.
-
-Stack: TypeScript, Preact, Vite, Cloudflare Workers, Durable Objects, D1, viem, Solidity, Foundry
-
-Skills: Game Development · Smart Contracts · Solidity · TypeScript · Real-Time Systems`,
-    fr: `Jeu en ligne 1 contre 1 en temps réel avec mises on-chain (projet client, confidentiel)
-Matchs courts en 1 contre 1 simulés de façon déterministe côté serveur à 60 Hz, avec prédiction côté client et replays ; les mises sont placées sous séquestre et payées par des contrats. En ligne sur testnet ; le mainnet attend un audit externe.
-
-Stack : TypeScript, Preact, Vite, Cloudflare Workers, Durable Objects, D1, viem, Solidity, Foundry
-
-Compétences : Game Development · Smart Contracts · Solidity · TypeScript · Real-Time Systems`,
-  },
-  {
     label: 'Mon Jouet Montessori (Shopify)',
     project: 'montessori',
     link: 'https://mon-jouet-montessori.com/',
@@ -1249,7 +1249,6 @@ const assetGroups = [
       { label: 'OG image · site (1200×630)', file: 'og/home.png', type: 'OG image' },
       { label: 'LinkedIn cover (3168×792, 2× of 1584×396)', file: 'linkedin-banner.png', type: 'OG image' },
       { label: 'App icon (180×180)', file: 'apple-touch-icon.png', type: 'Logo' },
-      { label: 'Share image · portfolio page', file: 'og/portfolio.png', type: 'OG image' },
       { label: 'Share image · CV page', file: 'og/cv.png', type: 'OG image' },
       { label: 'Share image · blog page', file: 'og/blog.png', type: 'OG image' },
       { label: 'CV · first page, English', file: 'cv-en-page.webp', type: 'Screenshot' },
@@ -1277,16 +1276,27 @@ const assetGroups = [
     ],
   },
   {
+    key: 'headcoin',
+    name: 'HeadCoin',
+    link: 'https://headcoin.io',
+    assets: [
+      { label: 'Card thumbnail', file: 'work/headcoin.webp', type: 'Thumbnail' },
+      { label: 'A training match, played by the computer', file: 'portfolio/headcoin-match.webp', type: 'Screenshot' },
+    ],
+  },
+  {
     key: 'jev',
-    name: 'jev · browser agents',
+    name: 'Browsie · jev',
     link: 'https://github.com/mahdidaemon/account-state-check',
     assets: [
       { label: 'account-state-check · the agent says done, the database says no', file: 'blog/case-study-jev-check.webp', type: 'Illustration' },
       { label: 'account-state-check · repository', file: 'portfolio/jev-check.webp', type: 'Screenshot' },
       { label: 'account-state-check · the audit, raster (2400px)', file: 'portfolio/jev-check-audit.webp', type: 'Diagram' },
       { label: 'Task runner · architecture', file: 'blog/jev-administrator-architecture.webp', type: 'Diagram' },
-      { label: 'browser-agents · how it works (example data)', file: 'portfolio/jev-administrator-illustration.webp', type: 'Diagram' },
-      { label: 'browser-agents · card thumbnail (portfolio)', file: 'work/jev-administrator.webp', type: 'Thumbnail' },
+      { label: 'Browsie · how it works, earlier version (example data)', file: 'portfolio/jev-administrator-illustration.webp', type: 'Diagram' },
+      { label: 'Browsie · card thumbnail', file: 'work/browsie.webp', type: 'Thumbnail' },
+      { label: 'Browsie · agents, each with its own browser (sample data)', file: 'portfolio/browsie-all-agents.webp', type: 'Screenshot' },
+      { label: 'Browsie · receipt of a task (sample data)', file: 'portfolio/browsie-receipt.webp', type: 'Screenshot' },
       { label: 'Voice Browser · how it works, with the real side panel', file: 'portfolio/jev-voice-illustration.webp', type: 'Diagram' },
       { label: 'Voice Browser · architecture', file: 'portfolio/jev-voice-arch.webp', type: 'Diagram' },
       { label: 'Voice Browser · side panel', file: 'portfolio/jev-voice-panel.webp', type: 'Screenshot' },
@@ -1613,7 +1623,7 @@ const projectFilterGroups = [
     { key: 'montessori', label: 'Montessori' },
   ] },
   { label: 'Open source', filters: [
-    { key: 'jev', label: 'jev · browser agents' },
+    { key: 'jev', label: 'Browsie · jev' },
     { key: 'hindsight', label: 'Hindsight' },
     { key: 'skill-router', label: 'Skill Router' },
     { key: 'strata', label: 'Local harness' },
@@ -1622,6 +1632,7 @@ const projectFilterGroups = [
     { key: 'text-to-video', label: 'Text-to-Video' },
   ] },
   { label: 'Client work', filters: [
+    { key: 'headcoin', label: 'HeadCoin' },
     { key: 'the-icon', label: 'THE ICON' },
     { key: 'vyrion', label: 'Vyrion' },
     { key: 'atandem', label: 'Atandem' },
@@ -1646,7 +1657,7 @@ const linkBlocks = [
   {
     label: 'Projects & profiles',
     text: `Website: https://moubarak.dev/
-Portfolio: https://moubarak.dev/portfolio/
+Portfolio: https://moubarak.dev/
 CV (EN): https://moubarak.dev/cv-en.pdf
 CV (FR): https://moubarak.dev/cv-fr.pdf
 LinkedIn: https://linkedin.com/in/el-mahdi-moubarak
@@ -1660,7 +1671,7 @@ Hindsight (open source): https://github.com/mahdidaemon/hindsight
 Claude Skill Router (open source): https://github.com/mahdidaemon/skill-router
 Voice Browser (open source): https://github.com/mahdidaemon/voice-browser
 Local AI Harness: https://moubarak.dev/harness
-Local model benchmarks: https://github.com/mahdidaemon/strata-flash-next-rtx3080-20gb
+Local model benchmarks: https://github.com/mahdidaemon/strata-flash-next-egpu
 LLM Bot: https://github.com/mahdidaemon/llm-bot
 Case studies: https://moubarak.dev/blog#case-studies
 Mon Jouet Montessori: https://mon-jouet-montessori.com/
@@ -1860,7 +1871,7 @@ const eduBlocks = pair(education);
                     MP4 ↓
                   </a>
                 ) : (
-                  <div class="flex gap-1 shrink-0">
+                  <div class="flex flex-wrap gap-1">
                     {['webp', 'png'].map((fmt) => (
                       <button
                         type="button"
@@ -2112,9 +2123,9 @@ const eduBlocks = pair(education);
 
   <style>
     .filter-active {
-      background: var(--color-accent);
-      color: #fff;
-      border-color: var(--color-accent);
+      background: var(--orange);
+      color: var(--on-orange);
+      border-color: var(--orange);
     }
     .filter-empty {
       opacity: 0.35;

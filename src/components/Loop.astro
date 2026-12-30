@@ -1,0 +1,22 @@
+---
+// A short silent video that plays while it is on screen. The button pauses it; reduced motion leaves the picture.
+interface Props { src: string; poster: string; label: string }
+const { src, poster, label } = Astro.props;
+---
+<div class="loop" data-loop>
+  <video src={src} poster={poster} muted loop playsinline preload="none" aria-label={label}></video>
+  <button type="button" class="loop__btn" aria-label="Play the video" data-play>
+    <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path class="i-play" d="M6 4l10 6-10 6z"/><path class="i-pause" d="M5 4h3.5v12H5zM11.5 4H15v12h-3.5z"/></svg>
+  </button>
+</div>
+<script>
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll<HTMLElement>('[data-loop]').forEach((el) => {
+    const v = el.querySelector('video')!, b = el.querySelector('button')!;
+    let stopped = calm;
+    const sync = () => { el.classList.toggle('is-playing', !v.paused); b.setAttribute('aria-label', v.paused ? 'Play the video' : 'Pause the video'); };
+    v.addEventListener('play', sync); v.addEventListener('pause', sync);
+    b.addEventListener('click', () => { stopped = !v.paused; if (stopped) v.pause(); else v.play(); });
+    new IntersectionObserver(([e]) => { if (!e.isIntersecting) v.pause(); else if (!stopped) v.play().catch(() => {}); }, { threshold: 0.4 }).observe(el);
+  });
+</script>

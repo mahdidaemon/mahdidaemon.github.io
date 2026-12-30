@@ -5,13 +5,13 @@
 # ///
 """Share images (Open Graph, 1200×630) for every page and article.
 
-    ./scripts/og.py            # rebuilds public/og/home.png, public/og/*.png and public/og/blog/<slug>.png
-    ./scripts/og.py home cv    # rebuilds only the cards named (home, cv, portfolio, harness, blog, blog/<slug>)
+    ./scripts/og.py            # rebuilds public/og/home.png, public/og/*.png, og/work/<slug>.png and og/blog/<slug>.png
+    ./scripts/og.py home cv    # rebuilds only the cards named (home, cv, harness, blog, blog/<slug>, work/<slug>)
 
 Each card is scripts/og-card.html filled with the page's title and its real images (captures, CV pages, the
 article's cover), rendered in headless Chrome. The home card (public/og/home.png) comes from scripts/og.html.
 A changed image needs a new URL (the page bumps its ?v=): platforms cache share images by URL.
-Run it again after adding or renaming an article.
+Run it again after adding or renaming a project or an article.
 """
 import json, re, sys
 from pathlib import Path
@@ -45,16 +45,12 @@ def frontmatter(md):
 
 def cards():
     p = "/public"
-    yield "portfolio", {
-        "eyebrow": "moubarak.dev/portfolio", "title": "Built and shipped",
-        "sub": "SaaS products, open-source tools for Claude Code and browser agents, research write-ups and client websites.",
-        "foot": "El Mahdi Moubarak",
-        "images": [
-            {"src": f"{p}/portfolio/ksur-home.webp", "w": 400, "x": 760, "y": 70, "r": 5},
-            {"src": f"{p}/portfolio/altao-og.webp", "w": 410, "x": 655, "y": 160, "r": -5},
-            {"src": f"{p}/portfolio/piktechs-og.webp", "w": 430, "x": 725, "y": 330, "r": 2},
-        ],
-    }
+    for pr in json.loads((ROOT / "src/data/projects.json").read_text()):
+        if not pr.get("hidden"):
+            yield f"work/{pr['slug']}", {
+                "eyebrow": "moubarak.dev", "title": pr["title"], "sub": pr["line"], "foot": "El Mahdi Moubarak", "textWidth": 520,
+                "images": [{"src": p + pr["thumb"], "w": 540, "x": 624, "y": 146, "r": 2}],
+            }
     yield "cv", {
         "eyebrow": "moubarak.dev/cv", "title": "Curriculum vitae",
         "sub": "Software & AI Engineer · Full\u2011Stack, LLM\u00a0Systems, Agents. PDF in English and French.",
@@ -74,7 +70,7 @@ def cards():
         ],
     }
     yield "blog", {
-        "eyebrow": "moubarak.dev/blog", "title": "Notes from the work",
+        "eyebrow": "Case studies · moubarak.dev", "title": "Notes from the work",
         "sub": "Case studies from Piktechs and my open-source tools, and articles on working with AI agents every day.",
         "foot": "El Mahdi Moubarak",
         "images": [
@@ -105,7 +101,7 @@ def cards():
 def render(items, home=True):
     jobs = [(f"/scripts/og-card.html#" + quote(json.dumps(card)), OUT / f"{name}.png", "fit()") for name, card in items]
     if home:
-        # the home card has its own layout (name, headline, the services illustration)
+        # the home card has its own layout (the cabin, name, headline)
         jobs.append(("/scripts/og.html", OUT / "home.png", None))
         items = items + [("home", None)]
     for (name, _), size in zip(items, shoot(jobs, 1200, 630)):

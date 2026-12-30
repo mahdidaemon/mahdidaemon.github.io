@@ -1,6 +1,43 @@
-# `profile.js`, la source mère
+# Ajouter ou modifier un projet
 
-Toute surface publique est une **projection** de ce fichier : ce site (`/`, `/cv`, `/portfolio`),
+Tout se passe dans **`projects.json`**. Une entrée = une place sur l'étagère de l'accueil, une page `/work/<slug>`, une ligne
+dans le CV et dans `llms.txt`. L'ordre du fichier est l'ordre du site. Un champ ou une image qui manque arrête la
+construction avec un message clair.
+
+```json
+{
+  "slug": "mon-projet",
+  "title": "Mon projet",
+  "line": "One sentence: what it does, for whom.",
+  "group": "product",
+  "kind": "SaaS",
+  "role": "Author",
+  "url": "https://example.com",
+  "thumb": "/work/mon-projet.webp",
+  "thumbAlt": "What the picture shows",
+  "description": "Two or three sentences for the project page.",
+  "media": [{ "label": "Caption", "src": "/portfolio/capture.webp" }],
+  "tags": ["TypeScript"],
+  "more": [{ "label": "Case study", "href": "/blog/case-study-x" }]
+}
+```
+
+| Champ facultatif | Effet |
+|---|---|
+| `showcase: true` | en grand, en haut de l'accueil (aujourd'hui Piktechs et Browsie) |
+| `hidden: true` | retiré du site, gardé dans le fichier |
+| `video` + `poster` | la vidéo muette qui tourne dans le grand format |
+| `problem` + `built` | toujours ensemble : les blocs « The problem » et « What I built » de la page |
+| `status` | remplace `url` quand rien n'est public (`Confidential`) |
+| `media`, `tags`, `more` | captures légendées, outils, liens de la page |
+| `note` | jamais affiché sur le site, mais **le dépôt est public** : rien de confidentiel |
+
+`group` : `product`, `open` ou `client` (libellés dans `projects.js`). `thumb` : 1600×1000.
+Ensuite `./scripts/og.py work/<slug>` fait l'image de partage, et la fiche EN/FR de `/kit` suit dans le même commit.
+
+# `profile.js`, la source mère du reste
+
+Toute surface publique est une **projection** de ce fichier : ce site (`/`, `/cv`),
 les blocs copiables de `/kit`, puis LinkedIn, Malt, Upwork et Fiverr.
 
 **Règle : on modifie un fait ici, puis on propage. Jamais l'inverse.**
@@ -9,9 +46,9 @@ les blocs copiables de `/kit`, puis LinkedIn, Malt, Upwork et Fiverr.
 
 | Page | Importe |
 |---|---|
-| `pages/index.astro` | `identity`, `services` (les 3 lignes phares), `projects` (4 en vedette), `testimonials` |
-| `pages/cv.astro` | `experiences`, `education`, `techGroups`, `interests`, `projects` |
-| `pages/portfolio.astro` | `projects` (`thumb` pour la carte, `previews` pour la modale), `projectCategories` |
+| `pages/index.astro` | `identity`, `testimonials`, et `projects.js` |
+| `pages/cv.astro` | `experiences`, `education`, `techGroups`, `interests`, et `projects.js` |
+| `pages/work/[slug].astro` | `projects.js` |
 | `pages/kit.astro` | `identity`, `education`, `certifications`, et garde sa prose EN/FR propre |
 
 **Le kit est la base de toutes ses réalisations**, les siennes comme celles faites pour un client, publiées ou non
