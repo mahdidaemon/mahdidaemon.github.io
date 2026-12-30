@@ -1,31 +1,19 @@
 ---
 import Layout from '../layouts/Plain.astro';
+import Projects from '../components/Projects.astro';
 import { identity } from '../data/profile.js';
-import { projects, groups } from '../data/projects.js';
-
-const lists = groups.map((g) => ({ ...g, items: projects.filter((p) => p.group === g.key) })).filter((g) => g.items.length);
 ---
 
 <Layout title="El Mahdi Moubarak - Software & AI Engineer" home>
   <h1>{identity.name}</h1>
-  <p>Software and AI engineer in France. I co-founded <a href="/work/piktechs">Piktechs</a>, I run <a href="/work/ksur">KSUR</a>, a web agency, and I make <a href="/work/browsie">Browsie</a>, an open-source tool for AI agents.</p>
-  <dl class="list list--facts">
-    <div><dt>Projects</dt><dd class="links">{lists.map((l) => <><a href={`#${l.key}`}>{l.label}</a>{' '}</>)}</dd></div>
-    <div><dt>About me</dt><dd class="links"><a href="/cv">CV</a> <a href="/blog">Case studies</a> <a href={identity.github}>GitHub</a> <a href={identity.linkedin}>LinkedIn</a></dd></div>
-    <div><dt>Contact</dt><dd><a href={`mailto:${identity.email}`}>{identity.email}</a></dd></div>
-  </dl>
-
-  <div id="work">
-    {lists.map((l) => (
-      <section class="category" id={l.key}>
-        <h2>{l.label}</h2>
-        <dl class="list list--lines">
-          {l.items.map((p) => (
-            <div><dt><a href={`/work/${p.slug}`}>{p.title}</a></dt><dd>{p.line}</dd></div>
-          ))}
-        </dl>
-        {l.more && <p><a href={l.more.href}>{l.more.label}</a></p>}
-      </section>
-    ))}
-  </div>
+  <p>Software and AI engineer in France. I co-founded Piktechs and run the web agency KSUR.</p>
+  <p class="links">
+    <a href={`mailto:${identity.email}`}>Email</a>
+    <a href="/cv">CV</a>
+    <a href={identity.github}>GitHub</a>
+    <a href={identity.linkedin}>LinkedIn</a>
+    <a href="/blog">Case studies</a>
+  </p>
+  <Projects />
+  <p class="links"><a href="/work">All projects</a></p>
 </Layout>

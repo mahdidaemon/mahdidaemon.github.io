@@ -3,7 +3,7 @@
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
 body {
-  max-width: 49rem;
+  max-width: 52rem;
   margin: 0 auto;
   padding: 3.5rem 1.25rem 5rem;
   font: 1.0625rem/1.6 system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
@@ -35,22 +35,28 @@ figcaption { margin-top: 0.5rem; }
 .list > div { display: grid; grid-template-columns: 12.5rem 1fr; gap: 0 1.5rem; margin-bottom: 0.7rem; }
 .list dt { font-weight: 600; }
 .list dd { margin: 0; }
-/* a thin line between two projects */
-.list--lines { border-bottom: 1px solid var(--line); }
-.list--lines > div { margin: 0; padding: 0.65rem 0; border-top: 1px solid var(--line); }
 .list--facts dt { font-weight: 400; color: var(--soft); }
 .list--facts > div { grid-template-columns: 6.5rem 1fr; margin-bottom: 0.25rem; }
 @media (max-width: 600px) {
   body { padding-top: 2rem; }
   .list > div { grid-template-columns: 1fr; margin-bottom: 1rem; }
   .list--facts > div { grid-template-columns: 6.5rem 1fr; margin-bottom: 0.25rem; }
-  .list--lines > div { margin: 0; }
 }
 
-/* home: the categories */
-.category { margin-top: 3.25rem; scroll-margin-top: 1.5rem; }
-.category h2 { margin: 0 0 0.9rem; font-size: 1.375rem; }
-.category > p { margin-top: 0.8rem; }
+/* projects: category | name | one line */
+.top a, .links a, .projects a { text-decoration: none; }
+.top a:hover, .links a:hover, .projects a:hover { text-decoration: underline; }
+.projects a:visited { color: var(--link); }
+.projects { margin: 3.5rem 0 0; }
+.category { display: grid; grid-template-columns: 9rem 1fr; gap: 0 1.5rem; margin-bottom: 2.5rem; }
+.category h2 { margin: 0; padding: 0.55rem 0; font-size: 1.0625rem; line-height: 1.6; }
+.category dl { margin: 0; }
+.category dl > div { display: grid; grid-template-columns: 11.5rem 1fr; gap: 0 1rem; padding: 0.55rem 0; }
+.category dl > div + div { border-top: 1px solid var(--line); }
+.category dd { margin: 0; color: var(--soft); }
+@media (max-width: 700px) {
+  .category, .category dl > div { grid-template-columns: 1fr; }
+}
 
 /* articles */
 code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.9em; }

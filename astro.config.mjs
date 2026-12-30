@@ -12,9 +12,9 @@ export default defineConfig({
     '/my-cv': '/',
     '/my-cv/cv': '/cv',
     '/my-cv/kit': '/kit',
-    '/my-cv/portfolio': '/#work',
+    '/my-cv/portfolio': '/work',
     // one page for all the work since the December 2026 redesign; the old address is on Malt, Upwork and LinkedIn
-    '/portfolio': '/#work',
+    '/portfolio': '/work',
     '/my-cv/blog': '/blog',
     '/my-cv/blog/[slug]': '/blog/[slug]',
   },

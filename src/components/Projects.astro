@@ -1,0 +1,24 @@
+---
+// The projects, by category: the first three of each on the home page, all of them on /work.
+import { projects, groups } from '../data/projects.js';
+interface Props { all?: boolean }
+const { all = false } = Astro.props;
+const lists = groups
+  .filter((g) => all || g.home !== false)
+  .map((g) => ({ ...g, items: projects.filter((p) => p.group === g.key).slice(0, all ? undefined : 3) }))
+  .filter((g) => g.items.length);
+---
+
+<div class="projects" id="work">
+  {lists.map((g) => (
+    <section class="category">
+      <h2>{g.label}</h2>
+      <dl>
+        {g.items.map((p) => (
+          <div><dt><a href={`/work/${p.slug}`}>{p.title}</a></dt><dd>{p.line}</dd></div>
+        ))}
+        {all && g.more && <div><dt><a href={g.more.href}>{g.more.label}</a></dt></div>}
+      </dl>
+    </section>
+  ))}
+</div>

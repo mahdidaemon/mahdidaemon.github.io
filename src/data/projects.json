@@ -2,7 +2,7 @@
   {
     "slug": "piktechs",
     "title": "Piktechs",
-    "line": "Digital business cards and lead capture for field sales teams.",
+    "line": "Digital business cards for field sales teams.",
     "group": "mine",
     "kind": "SaaS",
     "role": "Co-Founder & CTO",
@@ -44,7 +44,7 @@
   {
     "slug": "ksur",
     "title": "KSUR",
-    "line": "The web agency I run: websites, web apps and SEO for small businesses.",
+    "line": "The web agency I run.",
     "group": "mine",
     "kind": "Agency",
     "role": "CTO",
@@ -74,7 +74,7 @@
   {
     "slug": "browsie",
     "title": "Browsie",
-    "line": "Your AI agent, on your logged-in accounts. It asks your phone when it needs you.",
+    "line": "Runs AI agents on your logged-in accounts.",
     "group": "open",
     "kind": "Open source",
     "role": "Author · MIT",
@@ -122,7 +122,7 @@
   {
     "slug": "headcoin",
     "title": "HeadCoin",
-    "line": "One-minute 1v1 football duels in pixel art, free in the browser.",
+    "line": "One-minute 1v1 football duels in the browser.",
     "group": "client",
     "kind": "Online game",
     "role": "Client project",
@@ -157,7 +157,7 @@
   {
     "slug": "amazzool",
     "title": "Amazzool",
-    "line": "Marketplace app for Sudan and its diaspora, Arabic first.",
+    "line": "Marketplace app for Sudan and its diaspora.",
     "group": "mine",
     "kind": "Mobile App",
     "role": "Co-Founder & CTO",
@@ -190,7 +190,7 @@
   {
     "slug": "account-state-check",
     "title": "account-state-check",
-    "line": "An AI agent uses your app as each kind of account, then a SQL query decides pass or fail.",
+    "line": "AI agents test your app, a SQL query decides.",
     "group": "open",
     "kind": "Open source",
     "role": "Author · MIT",
@@ -224,7 +224,7 @@
   {
     "slug": "claude-skill-router",
     "title": "Claude Skill Router",
-    "line": "Loads the skills a prompt needs, by rules in your own words.",
+    "line": "Loads the right skills for each prompt.",
     "group": "open",
     "kind": "Open source",
     "role": "Author · MIT",
@@ -257,7 +257,7 @@
   {
     "slug": "workshop-assistant",
     "title": "Workshop Assistant",
-    "line": "Reads a garage's diagnostic scans and names the test that confirms each fault.",
+    "line": "Helps a garage find the cause of a fault.",
     "group": "client",
     "kind": "Client AI tool",
     "role": "Client work · KSUR",
@@ -288,9 +288,29 @@
     "more": []
   },
   {
+    "slug": "atandem-agency",
+    "title": "Atandem Agency",
+    "line": "A scroll-driven site with a 3D tandem bike.",
+    "group": "client",
+    "kind": "Website",
+    "role": "Client work",
+    "url": "https://atandemagency.com",
+    "thumb": "/work/atandem.webp",
+    "thumbAlt": "Atandem home page: a dark scene with a tandem bike and the question: transformation or empathy?",
+    "description": "Website for T&EM, an integrated agency in Vienna: a scroll-driven horizontal journey on the home page, an interactive 3D tandem bike on the contact page, and a small admin to add, hide or back up languages.",
+    "media": [],
+    "tags": [
+      "Astro",
+      "Three.js",
+      "Scroll-driven",
+      "i18n"
+    ],
+    "more": []
+  },
+  {
     "slug": "vyrion-international-consulting",
     "title": "Vyrion International Consulting",
-    "line": "Trilingual site and client acquisition for a consultancy in China.",
+    "line": "Trilingual site for a consultancy in China.",
     "group": "client",
     "kind": "Website",
     "role": "Client work · KSUR",
@@ -323,7 +343,7 @@
   {
     "slug": "mon-jouet-montessori",
     "title": "Mon Jouet Montessori",
-    "line": "My own Shopify store: 1,000+ orders in its first year, then sold.",
+    "line": "My Shopify store: 1,000+ orders, then sold.",
     "group": "mine",
     "kind": "E-commerce",
     "role": "Founder · sold",
@@ -348,7 +368,7 @@
   {
     "slug": "the-icon",
     "title": "THE ICON",
-    "line": "Website for a Belgian sales and marketing agency, with two calculators.",
+    "line": "Website for a Belgian marketing agency.",
     "group": "client",
     "kind": "Website",
     "role": "Client work",
@@ -370,26 +390,6 @@
       "HTML / CSS / JS",
       "Lead generation",
       "Calculators"
-    ],
-    "more": []
-  },
-  {
-    "slug": "atandem-agency",
-    "title": "Atandem Agency",
-    "line": "A scroll-driven site with a 3D tandem bike, for an agency in Vienna.",
-    "group": "client",
-    "kind": "Website",
-    "role": "Client work",
-    "url": "https://atandemagency.com",
-    "thumb": "/work/atandem.webp",
-    "thumbAlt": "Atandem home page: a dark scene with a tandem bike and the question: transformation or empathy?",
-    "description": "Website for T&EM, an integrated agency in Vienna: a scroll-driven horizontal journey on the home page, an interactive 3D tandem bike on the contact page, and a small admin to add, hide or back up languages.",
-    "media": [],
-    "tags": [
-      "Astro",
-      "Three.js",
-      "Scroll-driven",
-      "i18n"
     ],
     "more": []
   },
@@ -550,7 +550,7 @@
   {
     "slug": "polymarket-up-down-lab",
     "title": "Polymarket Up/Down Lab",
-    "line": "I looked for a trading edge on paper. There is none after fees, and the repo shows why.",
+    "line": "A trading edge, tested on paper: there is none.",
     "group": "open",
     "kind": "Research",
     "role": "Solo",
@@ -580,7 +580,7 @@
   {
     "slug": "local-ai-harness",
     "title": "Local AI Harness",
-    "line": "The mini PC, GPU and local models my agents run on.",
+    "line": "The mini PC, GPU and models my agents run on.",
     "group": "open",
     "kind": "Internal tool",
     "role": "Author",
@@ -615,7 +615,7 @@
   {
     "slug": "llm-bot",
     "title": "LLM Bot",
-    "line": "A bot for Signal groups: summaries, voice notes, images, reminders.",
+    "line": "Summaries and voice notes for Signal groups.",
     "group": "open",
     "kind": "Open source",
     "role": "Author",
@@ -644,7 +644,7 @@
   {
     "slug": "altao-discharge-summary-tool",
     "title": "Altao Discharge Summary Tool",
-    "line": "Corrects discharge summaries for French hospitals. Built solo, 5,000+ documents processed.",
+    "line": "Corrects discharge summaries for hospitals.",
     "group": "job",
     "kind": "Web App",
     "role": "Full-Stack Engineer",
@@ -674,7 +674,7 @@
   {
     "slug": "deuspi",
     "title": "Deuspi",
-    "line": "Grocery delivery app with live geolocation, first version built as the only mobile engineer.",
+    "line": "Grocery delivery app with live geolocation.",
     "group": "job",
     "kind": "Mobile App",
     "role": "Mobile Software Engineer",

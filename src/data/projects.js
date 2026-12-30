@@ -5,12 +5,12 @@ import raw from './projects.json';
 
 const list = raw.map((p) => ({ media: [], tags: [], more: [], ...p }));
 
-// The categories of the home page, in order.
+// The categories, in order. The home page shows the first three projects of each one; /work shows them all.
 export const groups = [
   { key: 'mine', label: 'My companies' },
-  { key: 'open', label: 'Open source and research', more: { label: 'Everything on GitHub', href: 'https://github.com/mahdidaemon?tab=repositories' } },
-  { key: 'client', label: 'Client work', more: { label: 'More client websites on agence-ksur.com', href: 'https://www.agence-ksur.com/realisations' } },
-  { key: 'job', label: 'Previous jobs' },
+  { key: 'open', label: 'Open source', more: { label: 'More on GitHub', href: 'https://github.com/mahdidaemon?tab=repositories' } },
+  { key: 'client', label: 'Client work', more: { label: 'More client sites', href: 'https://www.agence-ksur.com/realisations' } },
+  { key: 'job', label: 'Previous jobs', home: false },
 ];
 
 const errors = [];
