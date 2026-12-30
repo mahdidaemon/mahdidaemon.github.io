@@ -1,7 +1,7 @@
 # Ajouter ou modifier un projet
 
-Tout se passe dans **`projects.json`**. Une entrée = une ligne sur `/work`, une page `/work/<slug>`, une ligne
-dans le CV et dans `llms.txt`. L'ordre du fichier est l'ordre du site. Un champ ou une image qui manque arrête la
+Tout se passe dans **`projects.json`**. Une entrée = une ligne sur l'accueil, une page `/work/<slug>`, une ligne
+dans le CV et dans `llms.txt`. Le site range les projets par `date`, du plus récent au plus ancien. Un champ ou une image qui manque arrête la
 construction avec un message clair.
 
 ```json
@@ -9,6 +9,7 @@ construction avec un message clair.
   "slug": "mon-projet",
   "title": "Mon projet",
   "line": "One sentence: what it does, for whom.",
+  "date": "2026-03",
   "group": "mine",
   "kind": "SaaS",
   "role": "Author",
@@ -31,7 +32,7 @@ construction avec un message clair.
 | `note` | jamais affiché sur le site, mais **le dépôt est public** : rien de confidentiel |
 
 `group` : `mine` (mes sociétés et produits), `open`, `client` ou `job` (anciens postes) ; libellés dans `projects.js`.
-L'accueil montre les **trois premiers** de `mine`, `open` et `client`, dans l'ordre du fichier ; `/work` les montre tous.
+`date` : le mois du début ou de la sortie. `pinned: true` : en haut de l'accueil, sous « Pinned ».
 `line` : 48 caractères au plus, pour tenir sur une ligne. `thumb` : 1600×1000.
 Ensuite `./scripts/og.py work/<slug>` fait l'image de partage, et la fiche EN/FR de `/kit` suit dans le même commit.
 

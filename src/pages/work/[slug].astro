@@ -1,6 +1,7 @@
 ---
 // One page per project, generated from src/data/projects.json.
 import Layout from '../../layouts/Plain.astro';
+import Rows from '../../components/Rows.astro';
 import { existsSync } from 'node:fs';
 import { projects, linkLabel } from '../../data/projects.js';
 
@@ -8,41 +9,45 @@ export function getStaticPaths() {
   return projects.map((project) => ({ params: { slug: project.slug }, props: { project } }));
 }
 const { project: p } = Astro.props;
-const media = p.media.length ? p.media : [{ label: p.thumbAlt, src: p.thumb }];
 // built by scripts/og.py; until then the page shares the home card
 const og = existsSync(`public/og/work/${p.slug}.png`) ? `/og/work/${p.slug}.png` : undefined;
+const month = new Date(`${p.date}-15`).toLocaleDateString('en-US', { year: 'numeric', month: 'long' });
+const related = projects.filter((o) => o.group === p.group && o !== p).slice(0, 4);
 ---
 
 <Layout title={`${p.title} - El Mahdi Moubarak`} description={p.line} ogImage={og}>
-  <h1>{p.title}</h1>
-  <p>{p.line}</p>
-  <p class="links">
-    {p.url ? <a href={p.url}>{linkLabel(p.url)}</a> : <span class="small">{p.status}</span>}
-    {p.more.map((m) => <a href={m.href}>{m.label}</a>)}
-  </p>
-  <dl class="list list--facts">
-    <div><dt>Role</dt><dd>{p.role}</dd></div>
-    <div><dt>Type</dt><dd>{p.kind}</dd></div>
-    {p.tags.length > 0 && <div><dt>Made with</dt><dd>{p.tags.join(', ')}</dd></div>}
-  </dl>
-
-  {p.problem && (
+  <p class="back"><a href="/#projects">← all projects</a></p>
+  <article>
+    <h1>{p.title}</h1>
+    <p class="small">{month} · {p.role} · {p.kind}</p>
+    {p.tags.length > 0 && <ul class="tags">{p.tags.map((t) => <li>{t}</li>)}</ul>}
+    <img src={p.thumb} alt={p.thumbAlt} width="1600" height="1000" />
+    <p style="margin-top: 1.5rem"><strong>{p.line}</strong> {p.description}</p>
+    {p.problem && (
+      <>
+        <h2>The problem</h2>
+        <p>{p.problem}</p>
+        <h2>What I built</h2>
+        <ul>{p.built.map((b) => <li>{b}</li>)}</ul>
+      </>
+    )}
+    <p class="links">
+      {p.url ? <a href={p.url}>{linkLabel(p.url)} →</a> : <span class="small">{p.status}</span>}
+      {p.more.map((m) => <a href={m.href}>{m.label} →</a>)}
+    </p>
+    {p.media.map((m) => (
+      <figure>
+        {/\.mp4$/.test(m.src)
+          ? <video src={m.src} poster={m.poster} controls muted loop playsinline preload="none" aria-label={m.label}></video>
+          : <a href={m.src}><img src={m.src} alt={`${p.title}: ${m.label}`} loading="lazy" decoding="async" /></a>}
+        <figcaption>{m.label}</figcaption>
+      </figure>
+    ))}
+  </article>
+  {related.length > 0 && (
     <>
-      <h2>The problem</h2>
-      <p>{p.problem}</p>
-      <h2>What I built</h2>
-      <ul>{p.built.map((b) => <li>{b}</li>)}</ul>
+      <h2 class="title">Related projects</h2>
+      <Rows items={related.map((r) => ({ href: `/work/${r.slug}`, title: r.title, line: r.line, date: r.date, img: r.thumb }))} />
     </>
   )}
-  {!p.problem && <h2>About</h2>}
-  <p>{p.description}</p>
-
-  {media.map((m, i) => (
-    <figure>
-      {/\.mp4$/.test(m.src)
-        ? <video src={m.src} poster={m.poster} controls muted loop playsinline preload="none" aria-label={m.label}></video>
-        : <a href={m.src}><img src={m.src} alt={p.media.length ? `${p.title}: ${m.label}` : m.label} loading={i ? 'lazy' : 'eager'} decoding="async" /></a>}
-      {p.media.length > 0 && <figcaption>{m.label}</figcaption>}
-    </figure>
-  ))}
 </Layout>

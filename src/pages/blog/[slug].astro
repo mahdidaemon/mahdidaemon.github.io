@@ -1,5 +1,6 @@
 ---
 import Layout from '../../layouts/Plain.astro';
+import Posts from '../../components/Posts.astro';
 import { getCollection, render } from 'astro:content';
 
 export async function getStaticPaths() {
@@ -8,12 +9,15 @@ export async function getStaticPaths() {
 }
 const { post } = Astro.props;
 const { Content } = await render(post);
+const others = (await getCollection('blog', ({ data }) => !data.draft)).filter((p) => p.id !== post.id).sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()).slice(0, 4);
 ---
 
 <Layout title={`${post.data.title} - El Mahdi Moubarak`} description={post.data.description} ogImage={`/og/blog/${post.id}.png?v=5`} published={post.data.pubDate}>
+  <p class="back"><a href="/blog">← all posts</a></p>
   <article>
     <h1>{post.data.title}</h1>
     <p class="small"><time datetime={post.data.pubDate.toISOString()}>{post.data.pubDate.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}</time></p>
+    {post.data.tags.length > 0 && <ul class="tags">{post.data.tags.map((t) => <li>{t}</li>)}</ul>}
     {post.data.tldr.length > 0 && (
       <>
         <h2>Summary</h2>
@@ -23,6 +27,6 @@ const { Content } = await render(post);
     )}
     <Content />
   </article>
-  <hr />
-  <p><a href="/blog">All case studies and notes</a></p>
+  <h2 class="title">More posts</h2>
+  <Posts posts={others} />
 </Layout>

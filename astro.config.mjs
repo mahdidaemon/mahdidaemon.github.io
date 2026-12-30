@@ -12,15 +12,15 @@ export default defineConfig({
     '/my-cv': '/',
     '/my-cv/cv': '/cv',
     '/my-cv/kit': '/kit',
-    '/my-cv/portfolio': '/work',
+    '/my-cv/portfolio': '/#projects',
     // one page for all the work since the December 2026 redesign; the old address is on Malt, Upwork and LinkedIn
-    '/portfolio': '/work',
+    '/portfolio': '/#projects',
     '/my-cv/blog': '/blog',
     '/my-cv/blog/[slug]': '/blog/[slug]',
   },
   // /kit and /404 are noindex; /my-cv/* are redirects
   integrations: [sitemap({ filter: (page) => !/\/(kit|404|portfolio)\/?$/.test(page) && !page.includes('/my-cv') })],
-  markdown: { shikiConfig: { theme: 'github-light' } },
+  markdown: { shikiConfig: { themes: { light: 'github-light', dark: 'github-dark' } } },
   vite: {
     plugins: [tailwindcss()]
   }

@@ -5,12 +5,12 @@ import { identity } from '../data/profile.js';
 
 type Props = HeadProps;
 const nav = [
-  { label: 'home', href: '/' },
-  { label: 'projects', href: '/work' },
+  { label: 'home', href: '/#projects' },
   { label: 'posts', href: '/blog' },
   { label: 'cv', href: '/cv' },
   { label: 'github', href: identity.github },
   { label: 'linkedin', href: identity.linkedin },
+  { label: 'llms', href: '/llms.txt' },
   { label: 'contact', href: `mailto:${identity.email}` },
 ];
 ---
@@ -19,11 +19,37 @@ const nav = [
 <html lang="en">
 <head>
   <Head {...Astro.props} />
+  <script is:inline>
+    (function (d) {
+      d.classList.add('js');
+      try {
+        if (localStorage.getItem('look') === 'dark') d.dataset.theme = 'dark';
+        // the welcome screen shows once per visit
+        if (sessionStorage.getItem('seen') || location.hash || location.search) d.classList.add('seen');
+      } catch (e) {}
+    })(document.documentElement);
+  </script>
 </head>
 <body>
-  <nav class="nav" aria-label="Main">{nav.map((n, i) => <>{i > 0 && ' · '}<a href={n.href}>{n.label}</a></>)}</nav>
-  <main id="main">
-    <slot />
-  </main>
+  <div class="corner">
+    <a href={`mailto:${identity.email}`}>Email me</a>
+    <button type="button" id="theme" aria-label="Dark mode">☾</button>
+  </div>
+  <slot name="intro" />
+  <div class="wrap" id="projects">
+    <nav class="nav" aria-label="Main">Nav: {nav.map((n, i) => <>{i > 0 && ' · '}<a href={n.href}>{n.label}</a></>)}</nav>
+    <main><slot /></main>
+  </div>
+  <script is:inline>
+    (function (d) {
+      var b = document.getElementById('theme');
+      function show() { b.textContent = d.dataset.theme === 'dark' ? '☀' : '☾'; b.setAttribute('aria-pressed', d.dataset.theme === 'dark'); }
+      show();
+      b.addEventListener('click', function () {
+        d.dataset.theme = d.dataset.theme === 'dark' ? 'light' : 'dark'; show();
+        try { localStorage.setItem('look', d.dataset.theme); } catch (e) {}
+      });
+    })(document.documentElement);
+  </script>
 </body>
 </html>

@@ -8,6 +8,7 @@ const md = (t: string) => esc(t).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>'
 ---
 
 <Layout title="CV - El Mahdi Moubarak" description="CV of El Mahdi Moubarak, software and AI engineer: SaaS products, LLM features and browser agents in production. PDF in English and French." ogImage="/og/cv.png?v=6">
+  <article>
   <h1>CV</h1>
   <p>{identity.cvTitle.en}</p>
   <p class="links"><a href="/cv-en.pdf">PDF in English</a> <a href="/cv-fr.pdf" lang="fr">PDF en français</a></p>
@@ -38,11 +39,12 @@ const md = (t: string) => esc(t).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>'
   <ul>{education.map((e) => <li>{e.degree}, {e.school} ({e.detail.replace(/\.$/, '')}), {e.period}</li>)}</ul>
 
   <h2 id="skills">Skills</h2>
-  <dl class="list">{techGroups.map((g) => <div><dt>{g.label}</dt><dd>{g.items.join(', ')}</dd></div>)}</dl>
+  <ul>{techGroups.map((g) => <li><strong>{g.label}:</strong> {g.items.join(', ')}</li>)}</ul>
 
   <h2 id="interests">Beyond code</h2>
-  <dl class="list">{interests.map((i) => <div><dt>{i.title}</dt><dd>{i.detail}</dd></div>)}</dl>
+  <ul>{interests.map((i) => <li><strong>{i.title}:</strong> {i.detail}</li>)}</ul>
 
   <h2 id="projects">Projects</h2>
-  <p><a href="/work">All projects</a></p>
+  <p><a href="/#projects">All projects</a></p>
+</article>
 </Layout>

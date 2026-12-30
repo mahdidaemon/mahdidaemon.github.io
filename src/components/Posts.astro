@@ -1,15 +1,10 @@
 ---
 import type { CollectionEntry } from 'astro:content';
+import Rows from './Rows.astro';
 interface Props { posts: CollectionEntry<'blog'>[] }
-const { posts } = Astro.props;
-const date = (d: Date) => d.toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' });
+const items = Astro.props.posts.map(({ id, data }) => ({
+  href: `/blog/${id}`, title: data.title.replace(/^Case Study:\s*/, ''), date: data.pubDate.toISOString().slice(0, 10), img: data.cover,
+}));
 ---
 
-<ul class="rows">
-  {posts.map(({ id, data }) => (
-    <li>
-      {data.cover && <img src={data.cover} alt="" width="1536" height="864" loading="lazy" decoding="async" />}
-      <div><a href={`/blog/${id}`}>{data.title.replace(/^Case Study:\s*/, '')}</a><span><time datetime={data.pubDate.toISOString()}>{date(data.pubDate)}</time></span></div>
-    </li>
-  ))}
-</ul>
+<Rows items={items} />

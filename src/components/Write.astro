@@ -1,0 +1,6 @@
+---
+import { identity } from '../data/profile.js';
+---
+
+<div class="write"><a href={`mailto:${identity.email}`} tabindex="-1">{identity.email}</a><a href={`mailto:${identity.email}`}>Email me</a></div>
+<p class="call"><a href={identity.calendly}>Or book a call →</a></p>

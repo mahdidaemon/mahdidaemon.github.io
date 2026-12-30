@@ -1,27 +1,109 @@
 ---
 import Layout from '../layouts/Plain.astro';
-import Projects from '../components/Projects.astro';
-import Posts from '../components/Posts.astro';
-import { getCollection } from 'astro:content';
+import Rows from '../components/Rows.astro';
+import Write from '../components/Write.astro';
 import { identity } from '../data/profile.js';
+import { projects, groups } from '../data/projects.js';
 
-const posts = (await getCollection('blog', ({ data }) => !data.draft)).sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+const row = (p) => ({
+  href: `/work/${p.slug}`, title: p.title, line: p.line, date: p.date, img: p.thumb, group: p.group, pinned: p.pinned,
+  kind: groups.find((g) => g.key === p.group).label,
+});
+const pinned = projects.filter((p) => p.pinned);
+const years = [...new Set(projects.map((p) => p.date.slice(0, 4)))];
 ---
 
 <Layout title="El Mahdi Moubarak - Software & AI Engineer">
-  <div class="hi">
-    <img src="/profile-picture.webp" alt="El Mahdi Moubarak" width="400" height="400" />
+  <section class="intro" slot="intro">
     <div>
-      <h1>Hi, I'm {identity.name}</h1>
-      <p>I'm a software and AI engineer in France. I co-founded <a href="/work/piktechs">Piktechs</a>, I run the web agency <a href="/work/ksur">KSUR</a>, and I make <a href="/work/browsie">Browsie</a>, an open-source tool for AI agents.</p>
-      <p><a class="button" href={`mailto:${identity.email}`}>Email me</a> <a href={identity.calendly}>or book a call →</a></p>
+      <img src="/profile-picture.webp" alt="El Mahdi Moubarak" width="400" height="400" fetchpriority="high" />
+      <div>
+        <h1>Hi. I'm {identity.name} and I build software.</h1>
+        <p>I'm a software and AI engineer in France. I co-founded Piktechs, run the web agency KSUR, and make Browsie, an open-source tool for AI agents.</p>
+        <p>Engineering and philosophy taught me the same habit: find the real problem first, then keep the answer simple.</p>
+        <Write />
+      </div>
     </div>
+    <p><a href="#projects" id="enter">See my projects ↓</a></p>
+  </section>
+
+  <div class="opts" id="opts">
+    <p>Sort: <a href="?sort=latest" data-sort="latest">latest</a> · <a href="?sort=oldest" data-sort="oldest">oldest</a></p>
+    <p>Filter: <a href="?filter=all" data-filter="all">all</a>{groups.map((g) => <> · <a href={`?filter=${g.key}`} data-filter={g.key}>{g.label.toLowerCase()}</a></>)}</p>
+    <p>Layout: <a href="?layout=list" data-layout="list">list</a> · <a href="?layout=cards" data-layout="cards">cards</a></p>
+    <input class="search" id="search" type="search" placeholder="Search all projects…" aria-label="Search all projects" autocomplete="off" />
   </div>
 
-  <Projects />
-  <p class="more"><a href="/work">All projects →</a></p>
+  <div id="list">
+    <section id="pinned">
+      <h2 class="title">Pinned</h2>
+      <Rows items={pinned.map(row)} />
+      <div class="box">
+        <p>Need something built? Tell me in a few lines, or show me what you have.</p>
+        <Write />
+      </div>
+    </section>
+    {years.map((y) => (
+      <section data-year={y}>
+        <h2 class="sep">{y}</h2>
+        <Rows items={projects.filter((p) => p.date.startsWith(y)).map(row)} />
+      </section>
+    ))}
+    <p class="none" id="none" hidden>Nothing found.</p>
+  </div>
 
-  <h2 class="sep">Latest posts</h2>
-  <Posts posts={posts.slice(0, 3)} />
-  <p class="more"><a href="/blog">All posts →</a></p>
+  <script is:inline>
+    (function () {
+      var $ = function (s) { return Array.prototype.slice.call(document.querySelectorAll(s)); };
+      var list = document.getElementById('list'), pinned = document.getElementById('pinned');
+      var search = document.getElementById('search'), none = document.getElementById('none');
+      var years = $('[data-year]'), q = new URLSearchParams(location.search);
+      var state = { sort: q.get('sort') || 'latest', filter: q.get('filter') || 'all', layout: q.get('layout') || 'list' };
+
+      function draw() {
+        var words = search.value.trim().toLowerCase(), plain = state.filter === 'all' && !words && state.sort === 'latest', shown = 0;
+        pinned.hidden = !plain;
+        years.forEach(function (y) {
+          var rows = Array.prototype.slice.call(y.querySelectorAll('li')), any = false;
+          rows.forEach(function (r) {
+            r.hidden = (plain && 'pinned' in r.dataset) || !((state.filter === 'all' || r.dataset.group === state.filter) && r.textContent.toLowerCase().indexOf(words) > -1);
+            if (!r.hidden) { any = true; shown++; }
+          });
+          y.hidden = !any;
+        });
+        none.hidden = shown > 0;
+        list.classList.toggle('cards', state.layout === 'cards');
+        $('#opts a').forEach(function (a) {
+          var on = ['sort', 'filter', 'layout'].some(function (k) { return a.dataset[k] === state[k]; });
+          if (on) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
+        });
+      }
+      function order(sort) {
+        if (order.now === sort) return;
+        order.now = sort; years.reverse();
+        years.forEach(function (y) { list.insertBefore(y, none); var ul = y.querySelector('ul'); Array.prototype.slice.call(ul.children).reverse().forEach(function (r) { ul.appendChild(r); }); });
+      }
+      order.now = 'latest';
+      document.getElementById('opts').addEventListener('click', function (e) {
+        var a = e.target.closest('a'); if (!a) return;
+        e.preventDefault();
+        ['sort', 'filter', 'layout'].forEach(function (k) { if (a.dataset[k]) state[k] = a.dataset[k]; });
+        var p = new URLSearchParams();
+        if (state.sort !== 'latest') p.set('sort', state.sort);
+        if (state.filter !== 'all') p.set('filter', state.filter);
+        if (state.layout !== 'list') p.set('layout', state.layout);
+        history.replaceState(null, '', location.pathname + (p.toString() ? '?' + p : ''));
+        order(state.sort); draw();
+      });
+      search.addEventListener('input', draw);
+      order(state.sort); draw();
+
+      // leaving the welcome screen: it does not come back during this visit
+      function seen() { try { sessionStorage.setItem('seen', '1'); } catch (e) {} }
+      document.getElementById('enter').addEventListener('click', function (e) {
+        e.preventDefault(); seen(); document.documentElement.classList.add('seen'); window.scrollTo(0, 0);
+      });
+      window.addEventListener('pagehide', seen);
+    })();
+  </script>
 </Layout>

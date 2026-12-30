@@ -23,7 +23,7 @@ const { title, description, noindex = false, contained = false, ogImage, ogAlt, 
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const path = Astro.url.pathname.replace(/\/$/, '') || '/';
 const navLinks = [
-  { href: `${base}/work`, label: 'Work' },
+  { href: `${base}/#projects`, label: 'Work' },
   { href: `${base}/blog`, label: 'Case studies' },
   { href: `${base}/cv`, label: 'CV' },
 ];
@@ -108,7 +108,7 @@ const arrow = '<svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="
         <span>&copy; {new Date().getFullYear()} El Mahdi Moubarak · France</span>
       </div>
       <nav class="flex flex-wrap gap-x-6 gap-y-2" aria-label="Footer">
-        <a href={`${base}/work`}>Work</a>
+        <a href={`${base}/#projects`}>Work</a>
         <a href={`${base}/blog`}>Case studies</a>
         <a href={`${base}/harness`}>Harness</a>
         <a href={`${base}/cv`}>CV</a>
