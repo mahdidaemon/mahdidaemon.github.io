@@ -1,7 +1,7 @@
 # Ajouter ou modifier un projet
 
-Tout se passe dans **`projects.json`**. Une entrée = une ligne sur l'accueil, une page `/work/<slug>`, une ligne
-dans le CV et dans `llms.txt`. Le site range les projets par `date`, du plus récent au plus ancien. Un champ ou une image qui manque arrête la
+Tout se passe dans **`projects.json`**. Une entrée = une ligne sur l'accueil, une page `/work/<slug>` et une ligne
+dans `llms.txt`. Le site range les projets par `date`, du plus récent au plus ancien. Un champ ou une image qui manque arrête la
 construction avec un message clair.
 
 ```json
@@ -32,14 +32,14 @@ construction avec un message clair.
 | `autoplay: true` sur un `media` | la vidéo (sans son) se lance seule |
 | `note` | jamais affiché sur le site, mais **le dépôt est public** : rien de confidentiel |
 
-`group` : `mine` (mes sociétés et produits), `open`, `client` ou `job` (anciens postes) ; libellés dans `projects.js`.
+`group` : `mine` (mes sociétés et produits), `open`, `client` ou `job` (fait dans un poste : absent de la liste, relié depuis « Experience » par `links` dans `profile.js`) ; libellés dans `projects.js`.
 `date` : le mois du début ou de la sortie. `pinned: true` : en haut de l'accueil, sous « Pinned ».
 `line` : 48 caractères au plus, pour tenir sur une ligne. `thumb` : 1600×1000. Sept projets ont leur image composée dans `scripts/project-covers/<nom>.html` : changer le texte, puis `./scripts/project-covers.py <nom>`. Image refaite : lui donner un nouveau nom de fichier, Cloudflare garde l'ancienne 4 heures.
 Ensuite `./scripts/og.py work/<slug>` fait l'image de partage, et la fiche EN/FR de `/kit` suit dans le même commit.
 
 # `profile.js`, la source mère du reste
 
-Toute surface publique est une **projection** de ce fichier : ce site (`/`, `/cv`),
+Toute surface publique est une **projection** de ce fichier : ce site (une seule page, `/`),
 les blocs copiables de `/kit`, puis LinkedIn, Malt, Upwork et Fiverr.
 
 **Règle : on modifie un fait ici, puis on propage. Jamais l'inverse.**
@@ -49,7 +49,7 @@ les blocs copiables de `/kit`, puis LinkedIn, Malt, Upwork et Fiverr.
 | Page | Importe |
 |---|---|
 | `pages/index.astro` | `identity` et `projects.js` |
-| `pages/cv.astro` | `experiences`, `education`, `techGroups`, `interests`, et `projects.js` |
+| `components/Experience.astro` (accueil) | `identity`, `experiences`, `education`, `techGroups`, `interests` |
 | `pages/work/[slug].astro` | `projects.js` |
 | `pages/kit.astro` | `identity`, `education`, `certifications`, et garde sa prose EN/FR propre |
 
@@ -79,6 +79,8 @@ faits structurés ci-dessus. Quand les deux divergent, c'est `profile.js` qui a 
   rémunérateur ($22-32/h de médiane contre $120 pour le SaaS full-stack).
 
 ## Articles et études de cas
+
+Hors du menu depuis le 31/12/2026 : les adresses restent en ligne, reliées depuis les fiches projet et `llms.txt`.
 
 Le blog (`src/content/blog/`) accepte en frontmatter `cover`, `tldr` et `featured` : une couverture qui
 explique (illustration ou vraie capture) et trois lignes « Summary » s'affichent avant le texte. Pas de tuiles de

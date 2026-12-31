@@ -1,6 +1,6 @@
 # moubarak.dev
 
-Source of [moubarak.dev](https://moubarak.dev/), the personal site of El Mahdi Moubarak, founder and full-stack engineer (software, SaaS and AI): the work on the home page with one page per project, [CV](https://moubarak.dev/cv) in English and French with PDFs, [case studies](https://moubarak.dev/blog) and a [profile kit](https://moubarak.dev/kit) of copy-ready bio and project blocks.
+Source of [moubarak.dev](https://moubarak.dev/), the personal site of El Mahdi Moubarak, founder and full-stack engineer (software, SaaS and AI): projects, experience and contact on one page, one page per project, CV PDFs in English and French, [case studies](https://moubarak.dev/blog) and a [profile kit](https://moubarak.dev/kit) of copy-ready bio and project blocks.
 
 ## Stack
 
@@ -11,7 +11,7 @@ Source of [moubarak.dev](https://moubarak.dev/), the personal site of El Mahdi M
 ## Layout
 
 ```text
-src/pages/           home, work/<slug>, harness, cv, blog, kit, 404
+src/pages/           home (projects, experience, contact), work/<slug>, harness, blog, kit, 404
 src/content/blog/    blog posts (Markdown)
 src/data/projects.json  every project, one entry each: edit this file to add, reorder or hide one (see src/data/README.md)
 src/data/profile.js  the single source of the other profile facts, read by every page and the kit

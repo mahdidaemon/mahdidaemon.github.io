@@ -2,8 +2,13 @@
 import Layout from '../layouts/Plain.astro';
 import Rows from '../components/Rows.astro';
 import Write from '../components/Write.astro';
+import Experience from '../components/Experience.astro';
 import { identity } from '../data/profile.js';
-import { projects, groups } from '../data/projects.js';
+import { projects as all, groups } from '../data/projects.js';
+
+// projects made in a job are reached from that job, under Experience
+const projects = all.filter((p) => p.group !== 'job');
+const filters = groups.filter((g) => g.key !== 'job');
 
 const row = (p) => ({
   href: `/work/${p.slug}`, title: p.title, line: p.line, date: p.date, img: p.thumb, group: p.group, pinned: p.pinned,
@@ -28,8 +33,7 @@ const years = [...new Set(projects.map((p) => p.date.slice(0, 4)))];
   </section>
 
   <div class="opts" id="opts">
-    <p>Sort: <a href="?sort=latest" data-sort="latest">latest</a> · <a href="?sort=oldest" data-sort="oldest">oldest</a></p>
-    <p>Filter: <a href="?filter=all" data-filter="all">all</a>{groups.map((g) => <> · <a href={`?filter=${g.key}`} data-filter={g.key}>{g.label.toLowerCase()}</a></>)}</p>
+    <p>Filter: <a href="?filter=all" data-filter="all">all</a>{filters.map((g) => <> · <a href={`?filter=${g.key}`} data-filter={g.key}>{g.label.toLowerCase()}</a></>)}</p>
     <p>Layout: <a href="?layout=list" data-layout="list">list</a> · <a href="?layout=cards" data-layout="cards">cards</a></p>
     <input class="search" id="search" type="search" placeholder="Search all projects…" aria-label="Search all projects" autocomplete="off" />
   </div>
@@ -38,10 +42,6 @@ const years = [...new Set(projects.map((p) => p.date.slice(0, 4)))];
     <section id="pinned">
       <h2 class="title">Pinned</h2>
       <Rows items={pinned.map(row)} />
-      <div class="box">
-        <p>Need something built? Tell me in a few lines, or show me what you have.</p>
-        <Write />
-      </div>
     </section>
     {years.map((y) => (
       <section data-year={y}>
@@ -52,16 +52,24 @@ const years = [...new Set(projects.map((p) => p.date.slice(0, 4)))];
     <p class="none" id="none" hidden>Nothing found.</p>
   </div>
 
+  <Experience />
+
+  <div class="box" id="contact">
+    <p>Need something built? Tell me in a few lines, or show me what you have.</p>
+    <Write />
+  </div>
+
   <script is:inline>
     (function () {
       var $ = function (s) { return Array.prototype.slice.call(document.querySelectorAll(s)); };
       var list = document.getElementById('list'), pinned = document.getElementById('pinned');
       var search = document.getElementById('search'), none = document.getElementById('none');
       var years = $('[data-year]'), q = new URLSearchParams(location.search);
-      var state = { sort: q.get('sort') || 'latest', filter: q.get('filter') || 'all', layout: q.get('layout') || 'list' };
+      var state = { filter: q.get('filter'), layout: q.get('layout') === 'cards' ? 'cards' : 'list' };
+      if (!document.querySelector('#opts [data-filter="' + CSS.escape(state.filter) + '"]')) state.filter = 'all';
 
       function draw() {
-        var words = search.value.trim().toLowerCase(), plain = state.filter === 'all' && !words && state.sort === 'latest', shown = 0;
+        var words = search.value.trim().toLowerCase(), plain = state.filter === 'all' && !words, shown = 0;
         pinned.hidden = !plain;
         years.forEach(function (y) {
           var rows = Array.prototype.slice.call(y.querySelectorAll('li')), any = false;
@@ -74,29 +82,22 @@ const years = [...new Set(projects.map((p) => p.date.slice(0, 4)))];
         none.hidden = shown > 0;
         list.classList.toggle('cards', state.layout === 'cards');
         $('#opts a').forEach(function (a) {
-          var on = ['sort', 'filter', 'layout'].some(function (k) { return a.dataset[k] === state[k]; });
+          var on = ['filter', 'layout'].some(function (k) { return a.dataset[k] === state[k]; });
           if (on) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
         });
       }
-      function order(sort) {
-        if (order.now === sort) return;
-        order.now = sort; years.reverse();
-        years.forEach(function (y) { list.insertBefore(y, none); var ul = y.querySelector('ul'); Array.prototype.slice.call(ul.children).reverse().forEach(function (r) { ul.appendChild(r); }); });
-      }
-      order.now = 'latest';
       document.getElementById('opts').addEventListener('click', function (e) {
         var a = e.target.closest('a'); if (!a) return;
         e.preventDefault();
-        ['sort', 'filter', 'layout'].forEach(function (k) { if (a.dataset[k]) state[k] = a.dataset[k]; });
+        ['filter', 'layout'].forEach(function (k) { if (a.dataset[k]) state[k] = a.dataset[k]; });
         var p = new URLSearchParams();
-        if (state.sort !== 'latest') p.set('sort', state.sort);
         if (state.filter !== 'all') p.set('filter', state.filter);
         if (state.layout !== 'list') p.set('layout', state.layout);
         history.replaceState(null, '', location.pathname + (p.toString() ? '?' + p : ''));
-        order(state.sort); draw();
+        draw();
       });
       search.addEventListener('input', draw);
-      order(state.sort); draw();
+      draw();
 
       // leaving the welcome screen: it does not come back during this visit
       function seen() { try { sessionStorage.setItem('seen', '1'); } catch (e) {} }

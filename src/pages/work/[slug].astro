@@ -16,7 +16,7 @@ const related = projects.filter((o) => o.group === p.group && o !== p).slice(0, 
 ---
 
 <Layout title={`${p.title} - El Mahdi Moubarak`} description={p.line} ogImage={og}>
-  <p class="back"><a href="/#projects">← all projects</a></p>
+  <p class="back">{p.group === 'job' ? <a href="/#experience">← experience</a> : <a href="/#projects">← all projects</a>}</p>
   <article>
     <h1>{p.title}</h1>
     <p class="small">{month} · {p.role} · {p.kind}</p>

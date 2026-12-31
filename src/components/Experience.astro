@@ -1,0 +1,68 @@
+---
+// The CV part of the home page: one line per job, the details open on click. Everything comes from profile.js.
+import { identity, experiences, education, techGroups, interests } from '../data/profile.js';
+
+// the light markup of profile.js: **key phrase** and ==result==, both in bold
+const esc = (t: string) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+const md = (t: string) => esc(t).replace(/(\*\*|==)(.+?)\1/g, '<strong>$2</strong>');
+// "Mar 2023 – Feb 2026" gives "2023 – 2026"; "Mar 2026 – Present" gives "2026 – now"
+const years = (p: string) => [...new Set(p.replace('Present', 'now').match(/\d{4}|now/g))].join(' – ');
+---
+
+<h2 class="title" id="experience">Experience</h2>
+<div class="jobs">
+  {experiences.map((exp) => (
+    <details>
+      <summary>
+        <span class="when">{years(exp.period)}</span>
+        <span><strong>{exp.company}</strong><span class="line">{exp.role}{exp.ventures && `: ${exp.ventures.map((v) => v.name).join(', ')}`}</span></span>
+      </summary>
+      <article>
+        <p class="small">{exp.period} · {exp.location}</p>
+        <p set:html={md(exp.summary)} />
+        {exp.achievements.length > 0 && <ul>{exp.achievements.map((a) => <li set:html={md(a)} />)}</ul>}
+        {exp.ventures?.map((v) => (
+          <>
+            <h3>{v.url ? <a href={v.url}>{v.name}</a> : v.name}, {v.role}</h3>
+            <p set:html={md(v.summary)} />
+            <ul>{v.achievements.map((a) => <li set:html={md(a)} />)}</ul>
+            {v.links && <p class="links">{v.links.map((l) => <a href={l.href}>{l.label} →</a>)}</p>}
+          </>
+        ))}
+        {exp.stack && <p class="small">Stack: {exp.stack.join(', ')}</p>}
+        <p class="links">
+          {exp.links?.map((l) => <a href={l.href}>{l.label} →</a>)}
+          {exp.url && <a href={exp.url}>Company page →</a>}
+        </p>
+      </article>
+    </details>
+  ))}
+  <details>
+    <summary><span class="when">{years(education[0].period)}</span><span><strong>{education[0].school}</strong><span class="line">{education[0].degree}</span></span></summary>
+    <article><ul>{education.map((e) => <li>{e.degree}, {e.school} ({e.detail.replace(/\.$/, '')}), {e.period}</li>)}</ul></article>
+  </details>
+  <details>
+    <summary><span class="when"></span><span><strong>Skills</strong><span class="line">{techGroups.map((g) => g.label).join(', ')}</span></span></summary>
+    <article><ul>{techGroups.map((g) => <li><strong>{g.label}:</strong> {g.items.join(', ')}</li>)}<li><strong>Languages:</strong> {identity.languages.en}</li></ul></article>
+  </details>
+  <details>
+    <summary><span class="when"></span><span><strong>Beyond code</strong><span class="line">{interests.map((i) => i.title).join(', ')}</span></span></summary>
+    <article><ul>{interests.map((i) => <li><strong>{i.title}:</strong> {i.detail}</li>)}</ul></article>
+  </details>
+</div>
+<p class="links">CV as a PDF: <a href="/cv-en.pdf">English</a> <a href="/cv-fr.pdf" lang="fr">Français</a></p>
+
+<style>
+  summary { display: flex; align-items: baseline; gap: 1rem; padding: 0.45rem 0; cursor: pointer; list-style: none; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: '+'; margin-left: auto; color: var(--soft); }
+  [open] > summary::after { content: '−'; }
+  summary strong { color: var(--link); }
+  summary:hover strong { text-decoration: underline; text-underline-offset: 0.15em; }
+  .when { flex: none; width: 5.4rem; color: var(--soft); font-size: 0.85rem; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .line { display: block; color: var(--soft); font-size: 0.85rem; line-height: 1.45; }
+  article { padding: 0.4rem 0 1rem 6.4rem; font-size: 0.95rem; }
+  h3 { margin-top: 1.4rem; font-size: 1rem; }
+  .jobs + .links { margin-top: 1.2rem; }
+  @media (max-width: 640px) { article { padding-left: 0; } }
+</style>

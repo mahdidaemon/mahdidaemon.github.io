@@ -5,9 +5,9 @@ import raw from './projects.json';
 
 const list = raw.map((p) => ({ media: [], tags: [], more: [], ...p }));
 
-// The categories: the "Filter" line of the home page.
+// The categories: the "Filter" line of the home page. "job" is not on it: those projects are linked from their job, under Experience.
 export const groups = [
-  { key: 'mine', label: 'My companies' },
+  { key: 'mine', label: 'My ventures' },
   { key: 'open', label: 'Open source', more: { label: 'More on GitHub', href: 'https://github.com/mahdidaemon?tab=repositories' } },
   { key: 'client', label: 'Client work', more: { label: 'More client sites', href: 'https://www.agence-ksur.com/realisations' } },
   { key: 'job', label: 'Previous jobs' },

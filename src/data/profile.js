@@ -17,7 +17,7 @@ export const identity = {
   // deliberately different on Fiverr and Upwork, where the public first name is "Adam"
   publicNames: { site: 'El Mahdi Moubarak', linkedin: 'El Mahdi MOUBARAK', malt: 'El Mahdi M.', upwork: 'Adam M.', fiverr: 'Adam' },
   title,
-  // same as `title`; kept as its own key because /cv and the knowledge base read it
+  // same as `title`; kept as its own key because the knowledge base reads it
   cvTitle: title,
   // no trailing period: the home hero adds it
   headline: { en: 'I build SaaS products, LLM features and browser agents, and ship them to production', fr: 'Je conçois des SaaS, des fonctionnalités LLM et des agents navigateur, et je les mets en production' },
@@ -149,7 +149,7 @@ export const services = [
   },
 ];
 
-// Experiences, in the CV's order. Light markup, rendered on /cv: **bold** for a key phrase,
+// Experiences, in the CV's order. Light markup, rendered by Experience.astro on the home page: **bold** for a key phrase,
 // ==text== for a result (accent colour). The knowledge base keeps ** and drops ==.
 // `url` links the company name; `links` are the proofs shown under the role (case studies, store, testimonial).
 export const experiences = [
@@ -252,6 +252,7 @@ export const experiences = [
       "Deployed and monitored the AWS infrastructure (EC2, Route53, Amplify).",
     ],
     stack: ["Vue.js", "Django", "Python", "PostgreSQL", "AWS (EC2, Route53, Amplify)"],
+    links: [{ label: "See the project", href: "/work/altao-discharge-summary-tool" }],
   },
   {
     company: "Deuspi",
@@ -265,6 +266,7 @@ export const experiences = [
       "Co-defined API contracts with the backend developer for real-time order tracking and inventory sync.",
     ],
     stack: ["React Native", "JavaScript", "REST APIs"],
+    links: [{ label: "See the project", href: "/work/deuspi" }],
   },
   {
     company: "Worldline",
@@ -305,7 +307,7 @@ export const techGroups = [
   { label: "Web & Mobile Dev", items: ["TypeScript", "JavaScript", "Next.js", "React", "React Native", "Capacitor", "Angular", "Vue.js", "Node.js", "Python", "Django", "PostgreSQL", "Supabase"] },
   { label: "Cloud & DevOps", items: ["AWS (EC2, Route53, Amplify)", "Docker", "CI/CD", "Vercel"] },
   { label: "Payments & SEO", items: ["Stripe", "SEO"] },
-  // spoken languages are in identity.languages, shown once in the /cv header
+  // spoken languages are in identity.languages, shown under Skills on the home page
 ];
 
 export const interests = [
