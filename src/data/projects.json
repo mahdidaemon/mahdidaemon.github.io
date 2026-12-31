@@ -120,10 +120,10 @@
   {
     "slug": "headcoin",
     "title": "HeadCoin",
-    "line": "One-minute 1v1 football duels in the browser.",
+    "line": "One-minute 1v1 football duels, with an onchain mode.",
     "date": "2026-02",
     "group": "client",
-    "kind": "Online game",
+    "kind": "Onchain game",
     "role": "Client project",
     "url": "https://headcoin.io",
     "thumb": "/work/headcoin.webp",
@@ -134,10 +134,10 @@
     "built": [
       "The server runs the match 60 times a second; players only send key presses",
       "Your own moves show at once, then line up with the server",
-      "Every match can be replayed from its inputs, so a score can be checked",
+      "Every match can be replayed from its inputs. In the onchain mode its fingerprint is written on Base, so anyone can check the score",
       "The shop sells looks only: every character plays the same"
     ],
-    "description": "The whole game: engine, online play, friends, crews, cups, shop and back-office. It runs on Cloudflare and is played for training coins.",
+    "description": "The whole game: engine, online play, friends, crews, cups, shop and back-office. It runs on Cloudflare, with an onchain mode on Base. Right now the live game is played for training coins.",
     "media": [
       {
         "label": "A training match, played by the computer",
@@ -149,7 +149,8 @@
       "TypeScript",
       "Canvas",
       "Cloudflare Durable Objects",
-      "Netcode"
+      "Netcode",
+      "Onchain (Base)"
     ],
     "more": []
   },
