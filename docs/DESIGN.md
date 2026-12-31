@@ -1,42 +1,29 @@
 # Design du site
 
-Refonte « atelier » du 2026-12-30. Ce fichier dit ce qui est voulu, pour qu'une retouche reste dans le ton.
+Refonte du 2026-12-31, « à la levels.io ». Ce fichier dit ce qui est voulu, pour qu'une retouche reste dans le ton.
 
 ## Direction
 
-- **La cabane** : son illustration (atelier en bois, nuit, champignons, eGPU) ouvre l'accueil sur toute la largeur. Rien d'autre
-  n'est illustré : le reste du site est sobre et laisse la place aux projets. `public/cabin/`, agrandie ×4 en local
-  (`comfy-gen`, Kandinsky, gratuit) depuis l'original de 1500×500.
-- **Les étagères** : les projets sont posés sur des planches (`.shelf`), rangés en trois groupes. Deux seulement sont en
-  grand : Piktechs et Browsie (demande du 2026-12-30).
-- **La lanterne** : celle de l'image et celle du menu passent de la nuit au jour. Le site s'ouvre de nuit.
-- **Peu de texte** : une phrase par projet sur l'accueil, le détail sur sa page. Pas de sur-titres, pas de section services.
-- Pages intérieures (CV, études de cas) : un champ de bois sombre en haut (`.on-wood`). `/harness` garde un champ couleur de
-  lampe (`field="lamp"`), parce que son plan est dessiné à l'encre.
-- Mouvement : lucioles, lanterne qui vacille, démo de Browsie en boucle avec bouton pause. Sur téléphone, la vue
-  glisse une fois de la porte à l'établi. Tout s'arrête avec `prefers-reduced-motion`.
+- **La même interface que levels.io** : un écran d'intro avec la photo, puis une seule colonne étroite, une liste de
+  projets par année (date, petite image, titre en gras, une phrase), tri, filtre, recherche et vue en cartes.
+- **Peu de texte** : une phrase par projet sur l'accueil, le détail sur sa page. Tout vient de `src/data/projects.json`.
+- Épinglés en haut : Browsie, Piktechs, KSUR. Ils ne sont pas répétés dans la liste par défaut.
+- Fond blanc, un seul bleu (`--link`), mode nuit sur le bouton en haut à droite. Pas de décor.
 
-## Typographie
+## Code
 
-- Titres : **Bricolage Grotesque** 700-800, interlettrage serré. Texte : **Geist** 17-18 px, interligne 1,65-1,75.
-- Métadonnées, dates, étiquettes : **JetBrains Mono** 12-13 px, en casse normale (pas de capitales espacées).
-- Échelle dans `global.css` : `.t-display`, `.t-page`, `.t-h2`, `.t-h3`, `.t-h4`, `.t-lede`, `.t-statement`, `.t-meta`.
-
-## Mise en page
-
-- Conteneur `--wrap: 1320px`, marges `--gutter`, sections espacées par `--section` (80 à 150 px).
-- Étagères : trois colonnes, deux sur téléphone ; les places vides gardent la planche entière.
-- Mobile : burger sous 860 px, sommaires latéraux masqués.
-
-## Animation
-
-- Apparitions au scroll : `data-reveal` (+ `--i` pour décaler). Animations à remplissage `backwards` : une fois
-  jouées elles ne laissent aucun style, donc les survols marchent. Déclenchées par l'événement scroll (pas
-  `requestAnimationFrame`, suspendu dans les onglets en arrière-plan).
-- Transitions entre pages : View Transitions natives (`@view-transition`), fondu court.
-- `prefers-reduced-motion` : tout s'affiche directement.
+- `src/layouts/Plain.astro` + `src/styles/plain.css` (sans Tailwind) : accueil, projets, articles, CV, 404.
+- `src/layouts/Layout.astro` + `src/styles/global.css` (Tailwind) : les deux pages larges, `/harness` et `/kit`. Mêmes couleurs :
+  un changement de teinte se fait dans les deux fichiers.
+- Menu et coin en haut à droite communs : `src/components/Nav.astro` et `Corner.astro`.
+- Police du système partout. `prefers-reduced-motion` : aucune animation, les vidéos ne se lancent pas seules.
 
 ## Images
+
+- Images de présentation des projets : nom, une phrase, le produit en action, d'un coup d'œil. Une page HTML par image dans
+  `scripts/project-covers/`, rendue par `./scripts/project-covers.py [nom]` vers `public/work/<nom>-cover.webp`. Les boules à
+  yeux sont réservées à Browsie.
+- Films de Browsie (`public/portfolio/browsie-demo.mp4`, `browsie-swarm.mp4`) : 60 images par seconde, sur une boutique inventée.
 
 - Vignettes projet : `python3 scripts/thumbs.py` construit `public/work/<slug>.webp` (1600×1000) à partir des
   sources listées dans le script. Capture entière, coins arrondis, ombre, fond teinté tiré du bord de l'image

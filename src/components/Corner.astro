@@ -1,0 +1,27 @@
+---
+// Top right corner of every page: "Email me" and the dark mode button.
+import { identity } from '../data/profile.js';
+---
+<div class="corner">
+  <a href={`mailto:${identity.email}`}>Email me</a>
+  <button type="button" id="theme" aria-label="Dark mode">☾</button>
+</div>
+<script is:inline>
+  (function (d) {
+    var b = document.getElementById('theme');
+    function show() { b.textContent = d.dataset.theme === 'dark' ? '☀' : '☾'; b.setAttribute('aria-pressed', d.dataset.theme === 'dark'); }
+    show();
+    b.addEventListener('click', function () {
+      d.dataset.theme = d.dataset.theme === 'dark' ? 'light' : 'dark'; show();
+      try { localStorage.setItem('look', d.dataset.theme); } catch (e) {}
+    });
+  })(document.documentElement);
+</script>
+<style>
+  .corner { position: absolute; z-index: 1; top: 1rem; right: 1rem; display: flex; align-items: center; gap: 0.5rem; }
+  .corner a { padding: 0.35em 0.85em; border: 1px solid var(--link); border-radius: 6px; background: var(--link); color: #fff; font-size: 0.8rem; font-weight: 600; }
+  .corner a:hover { background: none; color: var(--link); text-decoration: none; }
+  .corner button { padding: 0.35rem; border: 0; background: none; color: var(--soft); font-size: 1.2rem; line-height: 1; cursor: pointer; }
+  :global(html:not(.js)) .corner button { display: none; }
+  @media print { .corner { display: none; } }
+</style>

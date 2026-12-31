@@ -1,6 +1,5 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import PageHero from '../components/PageHero.astro';
 import Icon from '../components/Icon.astro';
 import { identity } from '../data/profile.js';
 import { harness } from '../data/harness.js';
@@ -44,23 +43,22 @@ const benchMax = 10;
 <Layout
   title="The harness - El Mahdi Moubarak"
   description="How one person runs AI agents on a handful of machines: skills, hooks, routines, browser agents, memory and local models on one GPU, with what each part checks and what broke."
-  ogImage="/og/harness.png?v=4"
+  ogImage="/og/harness.png?v=5"
 >
-  <PageHero eyebrow="Behind the work" field="lamp">
-    <h1 class="t-page">
-      <span class="rise"><span style="--i:0">The</span></span>
-      <span class="rise"><span style="--i:1">harness</span></span>
-    </h1>
-    <p class="t-lede hero__lede fade-up" style="--i:1">
-      The setup I built to let AI agents work on my own machines, and the checks that tell me when a task is done.
-    </p>
-    <div class="hero__actions fade-up" style="--i:2">
-      <a href="#journey" class="btn btn--solid">Take the tour <Icon name="arrow" /></a>
-      <a href="#open-source" class="btn btn--line">Open-source parts</a>
+  <section class="wrap hero">
+    <div>
+      <h1 class="t-page">The harness</h1>
+      <p class="t-lede mt-4">
+        The setup I built to let AI agents work on my own machines, and the checks that tell me when a task is done.
+      </p>
+      <div class="flex flex-wrap gap-3 mt-6">
+        <a href="#journey" class="btn btn--solid">Take the tour <Icon name="arrow" /></a>
+        <a href="#open-source" class="btn btn--line">Open-source parts</a>
+      </div>
+      <p class="t-meta mt-6">Click a block of the city to jump to it.</p>
     </div>
-    <p class="t-meta mt-6 fade-up" style="--i:3">Click a block of the city to jump to it.</p>
 
-    <div slot="visual" class="city-wrap">
+    <div class="city-wrap">
       <svg class="city" viewBox={`0 0 ${W} ${H}`} role="group" aria-label="Map of the harness: nine districts joined by roads">
         <g class="city__roads" aria-hidden="true">
           {roadX.map((x) => <line x1={x} y1="0" x2={x} y2={H} />)}
@@ -85,9 +83,9 @@ const benchMax = 10;
         ))}
       </svg>
     </div>
-  </PageHero>
+  </section>
 
-  <div class="after-hero">
+  <div>
     <!-- Numbers -->
     <section class="wrap pt-[clamp(3.5rem,7vw,6.5rem)]">
       <div class="stats">
@@ -103,9 +101,8 @@ const benchMax = 10;
 
     <!-- Life of a prompt -->
     <section id="journey" class="section wrap">
-      <div class="band-ink px-[clamp(1.5rem,5vw,4.5rem)] py-[clamp(3rem,6vw,5.5rem)]">
+      <div class="band p-[clamp(1.5rem,4vw,3rem)]">
         <div class="max-w-[46rem]">
-          <p class="t-eyebrow mb-4">The tour</p>
           <h2 class="t-h2">Life of a prompt</h2>
           <p class="text-2 text-[1.1rem] leading-relaxed mt-5">What happens between my prompt and the moment I accept that something is done.</p>
         </div>
@@ -126,7 +123,6 @@ const benchMax = 10;
     <section class="section wrap">
       <div class="s-head">
         <div>
-          <p class="t-eyebrow">The city</p>
           <h2 class="t-h2">Nine districts</h2>
         </div>
         <a href={`${base}/blog/one-person-it-department`} class="link-arrow shrink-0 mb-2">The long version (22 Nov) <Icon name="arrow" /></a>
@@ -227,7 +223,6 @@ const benchMax = 10;
     <section id="local-model" class="section wrap">
       <div class="grid lg:grid-cols-12 gap-x-16 gap-y-10 items-start">
         <div class="lg:col-span-5">
-          <p class="t-eyebrow mb-4">Local inference</p>
           <h2 class="t-h2">A smaller model, faster on every test</h2>
           <p class="text-2 text-[1.1rem] leading-relaxed mt-5">{localModel.intro}</p>
           <p class="text-2 leading-relaxed mt-4">{localModel.week}</p>
@@ -268,7 +263,6 @@ const benchMax = 10;
     <section id="agents" class="section wrap">
       <div class="grid lg:grid-cols-12 gap-x-16 gap-y-6 items-end">
         <div class="lg:col-span-6">
-          <p class="t-eyebrow mb-4">The staff</p>
           <h2 class="t-h2">The agents and what they share</h2>
         </div>
         <p class="lg:col-span-6 text-2 text-[1.1rem] leading-relaxed">{agents.intro}</p>
@@ -295,7 +289,6 @@ const benchMax = 10;
     <section id="skills" class="section wrap">
       <div class="s-head">
         <div>
-          <p class="t-eyebrow">Training department</p>
           <h2 class="t-h2">My own skills</h2>
         </div>
       </div>
@@ -324,7 +317,6 @@ const benchMax = 10;
     <section id="sourcing" class="section wrap">
       <div class="grid lg:grid-cols-12 gap-x-16 gap-y-6 items-end">
         <div class="lg:col-span-6">
-          <p class="t-eyebrow mb-4">Research and development</p>
           <h2 class="t-h2">Where the skills come from</h2>
         </div>
         <p class="lg:col-span-6 text-2 text-[1.1rem] leading-relaxed">{sourcing.intro}</p>
@@ -352,9 +344,8 @@ const benchMax = 10;
 
     <!-- Hooks -->
     <section id="hooks" class="section wrap">
-      <div class="band-paper px-[clamp(1.5rem,5vw,4.5rem)] py-[clamp(3rem,6vw,5.5rem)]">
+      <div class="band p-[clamp(1.5rem,4vw,3rem)]">
         <div class="max-w-[46rem]">
-          <p class="t-eyebrow mb-4">Policy handbook</p>
           <h2 class="t-h2">Rules that became code</h2>
           <p class="text-2 text-[1.1rem] leading-relaxed mt-5">When the model breaks a rule twice, I turn the rule into a hook: a script that runs before or after the model acts, and can refuse what it is about to do.</p>
         </div>
@@ -374,7 +365,6 @@ const benchMax = 10;
     <section id="bench" class="section wrap">
       <div class="grid lg:grid-cols-12 gap-x-16 gap-y-10 items-start">
         <div class="lg:col-span-5">
-          <p class="t-eyebrow mb-4">Measured</p>
           <h2 class="t-h2">Is the local model worth it?</h2>
           <p class="text-2 text-[1.1rem] leading-relaxed mt-5">{bench.intro}</p>
           <p class="text-2 leading-relaxed mt-4">{bench.verdict}</p>
@@ -407,7 +397,6 @@ const benchMax = 10;
     <section id="open-source" class="section wrap">
       <div class="s-head">
         <div>
-          <p class="t-eyebrow">Take it home</p>
           <h2 class="t-h2">Open-source parts</h2>
         </div>
         <a href={identity.github} target="_blank" rel="noopener noreferrer" class="link-arrow shrink-0 mb-2">GitHub <Icon name="out" /></a>
@@ -426,9 +415,8 @@ const benchMax = 10;
 
     <!-- Workshop -->
     <section id="workshop" class="section wrap">
-      <div class="band-ink px-[clamp(1.5rem,5vw,4.5rem)] py-[clamp(3rem,6vw,5.5rem)]">
+      <div class="band p-[clamp(1.5rem,4vw,3rem)]">
         <div class="max-w-[46rem]">
-          <p class="t-eyebrow mb-4">The workshop</p>
           <h2 class="t-h2">Small tools around the setup</h2>
           <p class="text-2 text-[1.1rem] leading-relaxed mt-5">Each one exists because I hit the same problem twice.</p>
         </div>
@@ -455,7 +443,6 @@ const benchMax = 10;
     <section class="section wrap">
       <div class="grid lg:grid-cols-12 gap-x-16 gap-y-8">
         <div class="lg:col-span-4">
-          <p class="t-eyebrow mb-4">If you run one too</p>
           <h2 class="t-h2">What I'd tell you</h2>
         </div>
         <ul class="lessons lg:col-span-8">
@@ -468,20 +455,12 @@ const benchMax = 10;
 
     <!-- Contact -->
     <section class="wrap pb-[var(--section)]">
-      <div class="band-orange on-orange px-[clamp(1.5rem,5vw,5rem)] py-[clamp(3rem,7vw,6rem)] grid lg:grid-cols-12 gap-10 items-end" data-reveal>
-        <div class="lg:col-span-7">
-          <p class="t-eyebrow mb-6">Contact</p>
-          <h2 class="t-page">Want one for your team?</h2>
-          <p class="t-lede mt-6 max-w-[36ch]">I set up agents on your own servers, with tests, a database query or a second model checking their work.</p>
-        </div>
-        <div class="lg:col-span-5 flex flex-col items-start gap-4 lg:items-end">
-          <a href={identity.calendly} target="_blank" rel="noopener noreferrer" class="btn btn--solid">Book a call <Icon name="arrow" /></a>
-          <a href={`mailto:${identity.email}`} class="btn btn--line">{identity.email}</a>
-          <div class="flex gap-6 mt-2 font-semibold">
-            <a href={`${base}/cv`} class="link">CV</a>
-            <a href={identity.linkedin} target="_blank" rel="noopener noreferrer" class="link">LinkedIn ↗</a>
-            <a href={identity.github} target="_blank" rel="noopener noreferrer" class="link">GitHub ↗</a>
-          </div>
+      <div class="band p-[clamp(1.5rem,4vw,3rem)]" data-reveal>
+        <h2 class="t-h2">Want one for your team?</h2>
+        <p class="t-lede mt-3 max-w-[60ch]">I set up agents on your own servers, with tests, a database query or a second model checking their work.</p>
+        <div class="flex flex-wrap gap-3 mt-6">
+          <a href={`mailto:${identity.email}`} class="btn btn--solid">Email me</a>
+          <a href={identity.calendly} target="_blank" rel="noopener noreferrer" class="btn btn--line">Book a call <Icon name="arrow" /></a>
         </div>
       </div>
     </section>
@@ -504,27 +483,29 @@ const benchMax = 10;
 </script>
 
 <style>
+  .hero { display: grid; gap: 2rem; align-items: center; padding-top: 1rem; }
+  @media (min-width: 900px) { .hero { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
+  .band { background: var(--bg-2); border: 1px solid var(--line); border-radius: var(--radius); }
+
   /* ── hero city ── */
-  .city-wrap { height: 100%; display: flex; align-items: center; justify-content: flex-end; padding-top: var(--header-h); padding-bottom: 2rem; }
   .city { width: 100%; max-width: 40rem; height: auto; overflow: visible; }
-  .city__roads line { stroke: rgb(20 22 26 / 0.28); stroke-width: 3; stroke-dasharray: 10 9; }
-  .city__car { fill: #1d1712; offset-rotate: 0deg; animation: drive var(--d) linear infinite; animation-delay: var(--delay); }
+  .city__roads line { stroke: var(--line-strong); stroke-width: 3; stroke-dasharray: 10 9; }
+  .city__car { fill: var(--fill); offset-rotate: 0deg; animation: drive var(--d) linear infinite; animation-delay: var(--delay); }
   @keyframes drive { from { offset-distance: 0%; } to { offset-distance: 100%; } }
-  .city__block rect { fill: #fff; stroke: #1d1712; stroke-width: 2.2; transition: fill 0.25s, transform 0.35s var(--ease-out); transform-box: fill-box; transform-origin: center; }
+  .city__block rect { fill: var(--bg); stroke: var(--text); stroke-width: 2.2; transition: fill 0.25s, transform 0.35s var(--ease-out); transform-box: fill-box; transform-origin: center; }
   .city__block { cursor: pointer; outline: none; }
-  .city__block:hover rect, .city__block:focus-visible rect { fill: #1d1712; }
-  .city__block:hover text, .city__block:focus-visible text { fill: #fff; }
-  .city__block:hover .city__icon, .city__block:focus-visible .city__icon { color: #f6b04a; }
-  .city__block:focus-visible rect { stroke: #fff; stroke-width: 3; }
-  .city__icon { color: #1d1712; transition: color 0.25s; }
-  .city__name { font-family: var(--font-display); font-weight: 700; font-size: 19px; letter-spacing: -0.02em; fill: #1d1712; }
-  .city__tag { font-family: var(--font-mono); font-size: 11.5px; fill: #4a2a1a; }
-  .city__flag line { stroke: #1d1712; stroke-width: 2; }
+  .city__block:hover rect, .city__block:focus-visible rect { fill: var(--text); }
+  .city__block:hover text, .city__block:focus-visible text { fill: var(--bg); }
+  .city__block:hover .city__icon, .city__block:focus-visible .city__icon { color: var(--fill); }
+  .city__block:focus-visible rect { stroke: var(--fill); stroke-width: 3; }
+  .city__icon { color: var(--text); transition: color 0.25s; }
+  .city__name { font-family: var(--font-display); font-weight: 700; font-size: 19px; letter-spacing: -0.02em; fill: var(--text); }
+  .city__tag { font-family: var(--font-mono); font-size: 11.5px; fill: var(--muted); }
+  .city__flag line { stroke: var(--text); stroke-width: 2; }
   .city__flag path { fill: #d92d20; animation: flag 8s steps(1) infinite; }
   @keyframes flag { 0%, 55% { fill: #d92d20; } 56%, 100% { fill: #16a34a; } }
   @media (max-width: 640px) { .city__tag { display: none; } .city__name { font-size: 22px; } }
   @media (max-width: 1023px) {
-    .city-wrap { padding: 0 0 2rem; justify-content: center; }
     .city { max-width: 30rem; }
   }
   @media (prefers-reduced-motion: reduce) {
@@ -537,14 +518,14 @@ const benchMax = 10;
   @media (min-width: 1000px) { .stats { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
   @media (max-width: 999px) { .stat:last-child:nth-child(odd) { grid-column: span 2; } }
   .stat { background: var(--bg); padding: clamp(1.25rem, 2.4vw, 2rem); }
-  .stat__n { font-family: var(--font-display); font-weight: 800; font-size: clamp(2rem, 1.3rem + 1.5vw, 3rem); line-height: 1; letter-spacing: -0.04em; }
+  .stat__n { font-family: var(--font-display); font-weight: 800; font-size: 1.9rem; line-height: 1.1; letter-spacing: -0.02em; }
   .stat__l { margin-top: 0.6rem; color: var(--text-2); font-size: 0.95rem; line-height: 1.4; }
 
   /* ── journey ── */
   .journey { position: relative; list-style: none; margin: clamp(2.5rem, 5vw, 4rem) 0 0; padding: 0; display: grid; gap: 1.75rem; }
   .journey__track { display: none; }
   .journey__stop { position: relative; padding-left: 3.6rem; }
-  .journey__icon { position: absolute; left: 0; top: 0; width: 2.6rem; height: 2.6rem; border-radius: 999px; display: grid; place-content: center; background: var(--orange); color: #1d1712; }
+  .journey__icon { position: absolute; left: 0; top: 0; width: 2.6rem; height: 2.6rem; border-radius: 999px; display: grid; place-content: center; background: var(--fill); color: var(--on-fill); }
   .journey__icon :global(svg) { width: 1.25rem; height: 1.25rem; }
   .journey__title { font-family: var(--font-display); font-weight: 700; font-size: 1.15rem; letter-spacing: -0.015em; line-height: 1.2; }
   .journey__text { margin-top: 0.45rem; color: var(--text-2); font-size: 0.95rem; line-height: 1.5; }
@@ -555,14 +536,14 @@ const benchMax = 10;
     .journey { grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: 1.25rem; }
     .journey__stop { padding-left: 0; padding-top: 4rem; }
     .journey__track { display: block; position: absolute; left: 1.3rem; right: 1.3rem; top: 1.25rem; height: 2px; background: var(--line); }
-    .journey__dot { position: absolute; top: -5px; left: 0; width: 12px; height: 12px; border-radius: 999px; background: #fff; box-shadow: 0 0 0 4px rgb(252 123 66 / 0.35); animation: travel 9s var(--ease-in-out) infinite; }
+    .journey__dot { position: absolute; top: -5px; left: 0; width: 12px; height: 12px; border-radius: 999px; background: #fff; box-shadow: 0 0 0 4px color-mix(in srgb, var(--fill) 35%, transparent); animation: travel 9s var(--ease-in-out) infinite; }
     @keyframes travel { from { left: 0; } to { left: calc(100% - 12px); } }
   }
   @media (prefers-reduced-motion: reduce) { .journey__dot { animation: none; } }
 
   /* ── districts ── */
-  .districts { display: grid; gap: clamp(4rem, 8vw, 7rem); margin-top: clamp(1rem, 3vw, 2.5rem); }
-  .district { display: grid; gap: clamp(2rem, 4vw, 4rem); align-items: center; scroll-margin-top: calc(var(--header-h) + 2rem); }
+  .districts { display: grid; gap: clamp(3rem, 6vw, 5rem); margin-top: clamp(1rem, 3vw, 2.5rem); }
+  .district { display: grid; gap: clamp(2rem, 4vw, 4rem); align-items: center; scroll-margin-top: 2rem; }
   @media (min-width: 1000px) {
     .district { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
     .district--flip { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
@@ -570,11 +551,11 @@ const benchMax = 10;
     .district--wide { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); }
   }
   .district__kicker { display: flex; align-items: center; gap: 0.6rem; font-family: var(--font-mono); font-size: 0.82rem; color: var(--accent); margin-bottom: 0.9rem; }
-  .district__icon { width: 2rem; height: 2rem; border-radius: 10px; display: grid; place-content: center; background: var(--orange); color: #1d1712; }
+  .district__icon { width: 2rem; height: 2rem; border-radius: 10px; display: grid; place-content: center; background: var(--fill); color: var(--on-fill); }
   .district__icon :global(svg) { width: 1.1rem; height: 1.1rem; }
   .district__list { margin-top: 1.1rem; display: grid; gap: 0.55rem; padding: 0; list-style: none; }
   .district__list li { position: relative; padding-left: 1.2rem; color: var(--text-2); line-height: 1.55; }
-  .district__list li::before { content: ''; position: absolute; left: 0; top: 0.62em; width: 0.45rem; height: 0.45rem; border-radius: 2px; background: var(--orange); }
+  .district__list li::before { content: ''; position: absolute; left: 0; top: 0.62em; width: 0.45rem; height: 0.45rem; border-radius: 2px; background: var(--fill); }
   .district__list :global(b) { color: var(--text); font-weight: 600; }
   .incident { margin-top: 1.5rem; border: 1.5px dashed var(--line-strong); border-radius: var(--radius-sm); padding: 1rem 1.15rem; background: var(--bg-2); font-size: 0.95rem; line-height: 1.55; color: var(--text-2); }
   .incident__head { font-family: var(--font-mono); font-size: 0.78rem; color: var(--accent); margin-bottom: 0.35rem; }
@@ -583,31 +564,31 @@ const benchMax = 10;
   .shot:hover { translate: 0 -4px; }
   .shot img { display: block; width: 100%; height: auto; }
 
-  .rulefile { border-radius: var(--radius); overflow: hidden; background: #1d1712; color: #e9e7e2; box-shadow: var(--shadow-lg); font-family: var(--font-mono); font-size: 0.86rem; }
+  .rulefile { border-radius: var(--radius); overflow: hidden; background: #15171a; color: #e9e7e2; box-shadow: var(--shadow-lg); font-family: var(--font-mono); font-size: 0.86rem; }
   .rulefile__bar { display: flex; justify-content: space-between; padding: 0.8rem 1.1rem; background: #1f2227; color: #a9adb4; }
   .rulefile ol { margin: 0; padding: 1rem 1.1rem 1.2rem 3.3rem; display: grid; gap: 0.5rem; counter-reset: l 114; list-style: none; }
   .rulefile li { position: relative; line-height: 1.45; counter-increment: l; }
   .rulefile li::before { content: counter(l); position: absolute; left: -2.3rem; width: 1.8rem; text-align: right; color: #5d626a; }
-  .rulefile__refused { color: #ff8a55; }
-  .rulefile__refused::before { content: '121' !important; color: #ff8a55 !important; }
+  .rulefile__refused { color: #ffb35c; }
+  .rulefile__refused::before { content: '121' !important; color: #ffb35c !important; }
 
   .dial { display: grid; gap: 1.5rem; align-items: center; margin: 0; }
   @media (min-width: 700px) { .dial { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
   .dial svg { width: 100%; max-width: 24rem; height: auto; margin-inline: auto; }
   .dial__ring { fill: none; stroke: var(--line-strong); stroke-width: 2; }
   .dial__ring--dash { stroke-dasharray: 2 6; transition: stroke 0.2s, stroke-width 0.2s; }
-  .dial__ring--dash.is-on { stroke: var(--orange); stroke-width: 5; }
-  .dial__arc { fill: none; stroke: var(--orange); stroke-width: 9; stroke-linecap: round; opacity: 0.85; }
+  .dial__ring--dash.is-on { stroke: var(--fill); stroke-width: 5; }
+  .dial__arc { fill: none; stroke: var(--fill); stroke-width: 9; stroke-linecap: round; opacity: 0.85; }
   .dial__tick { stroke: var(--muted); stroke-width: 1.4; }
   .dial__tick--major { stroke: var(--text); stroke-width: 2.4; }
   .dial__hour { font-family: var(--font-mono); font-size: 12px; fill: var(--muted); text-anchor: middle; }
   .dial__center { font-family: var(--font-display); font-weight: 800; font-size: 46px; text-anchor: middle; fill: var(--text); }
   .dial__center-l { font-family: var(--font-mono); font-size: 13px; text-anchor: middle; fill: var(--muted); }
   .dial__ev { fill: var(--bg); stroke: var(--text); stroke-width: 2.5; transition: r 0.2s, fill 0.2s; cursor: pointer; }
-  .dial__ev.is-on { fill: var(--orange); r: 11; }
+  .dial__ev.is-on { fill: var(--fill); r: 11; }
   .dial__legend { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.2rem; }
   .dial__legend li { display: grid; grid-template-columns: 6.6rem 1fr; gap: 0.75rem; padding: 0.45rem 0.6rem; border-radius: 8px; color: var(--text-2); font-size: 0.93rem; line-height: 1.4; outline: none; cursor: default; }
-  .dial__legend li.is-on, .dial__legend li:focus-visible { background: color-mix(in srgb, var(--orange) 18%, transparent); color: var(--text); }
+  .dial__legend li.is-on, .dial__legend li:focus-visible { background: color-mix(in srgb, var(--fill) 18%, transparent); color: var(--text); }
 
   .backup { display: grid; gap: 0; position: relative; padding: 0.5rem 0; }
   .backup::before { content: ''; position: absolute; left: 9.55rem; top: 1.2rem; bottom: 1.2rem; width: 2px; background: var(--line-strong); }
@@ -625,13 +606,12 @@ const benchMax = 10;
   .skill { display: flex; flex-direction: column; gap: 0.7rem; padding: 1.3rem 1.3rem 1.2rem; border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--surface); transition: border-color 0.25s, translate 0.35s var(--ease-out); }
   .skill:hover { border-color: var(--line-strong); translate: 0 -3px; }
   .skill__top { display: flex; align-items: center; gap: 0.7rem; }
-  .skill__icon { flex: none; width: 2.2rem; height: 2.2rem; border-radius: 10px; display: grid; place-content: center; background: color-mix(in srgb, var(--orange) 20%, transparent); color: var(--accent); }
+  .skill__icon { flex: none; width: 2.2rem; height: 2.2rem; border-radius: 10px; display: grid; place-content: center; background: color-mix(in srgb, var(--fill) 20%, transparent); color: var(--accent); }
   .skill__icon :global(svg) { width: 1.15rem; height: 1.15rem; }
   .skill__name { font-family: var(--font-mono); font-weight: 700; font-size: 0.95rem; }
   .skill__text { color: var(--text-2); font-size: 0.95rem; line-height: 1.5; flex: 1; }
 
   /* ── hooks ── */
-  .band-paper { background: var(--bg-2); border-radius: clamp(1.25rem, 3vw, 2.25rem); }
   .hooks { margin-top: clamp(2rem, 4vw, 3rem); display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr)); }
   .hook { background: var(--surface); border-radius: var(--radius-sm); padding: 1.3rem; display: grid; gap: 0.85rem; align-content: start; box-shadow: var(--shadow-sm); }
   .hook__when { font-family: var(--font-mono); font-size: 0.8rem; color: var(--accent); }
@@ -649,7 +629,7 @@ const benchMax = 10;
   .duel__v { display: flex; align-items: center; gap: 0.6rem; }
   .duel__v b { font-family: var(--font-mono); font-size: 0.9rem; min-width: 3.2rem; text-align: right; }
   .duel__v small { font-family: var(--font-mono); font-size: 0.72rem; color: var(--muted); width: 2.6rem; }
-  .duel__v.is-now .bench__bar span { background: var(--orange); }
+  .duel__v.is-now .bench__bar span { background: var(--fill); }
   @media (max-width: 640px) {
     .duel__head { display: none; }
     .duel__row { grid-template-columns: 1fr; gap: 0.5rem; }
@@ -662,13 +642,13 @@ const benchMax = 10;
   .bench__head, .bench__row { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1.2fr) 5.5rem; gap: 1rem; align-items: center; padding: 0.95rem 1.2rem; }
   .bench__head { background: var(--bg-2); font-family: var(--font-mono); font-size: 0.78rem; color: var(--muted); }
   .bench__row { border-top: 1px solid var(--line); }
-  .bench__row.is-best { background: color-mix(in srgb, var(--orange) 10%, transparent); }
+  .bench__row.is-best { background: color-mix(in srgb, var(--fill) 10%, transparent); }
   .bench__who { font-size: 0.95rem; line-height: 1.35; }
   .bench__q { display: flex; align-items: center; gap: 0.7rem; }
   .bench__q b { font-family: var(--font-mono); font-size: 0.9rem; width: 2rem; }
   .bench__bar { flex: 1; height: 10px; border-radius: 999px; background: var(--bg-2); overflow: hidden; }
   .bench__bar span { display: block; height: 100%; background: var(--text); border-radius: inherit; }
-  .bench__row.is-best .bench__bar span { background: var(--orange); }
+  .bench__row.is-best .bench__bar span { background: var(--fill); }
   @media (max-width: 560px) {
     .bench__head { display: none; }
     .bench__row { grid-template-columns: 1fr auto; }
@@ -695,7 +675,7 @@ const benchMax = 10;
   @media (min-width: 1200px) { .workshop { grid-template-columns: 1fr 1fr 1fr; } }
   .tool { display: flex; gap: 1rem; padding: 1.25rem 0; border-top: 1px solid var(--line); height: 100%; }
   a.tool:hover .tool__name { color: var(--accent); }
-  .tool__icon { flex: none; width: 2.4rem; height: 2.4rem; border-radius: 10px; display: grid; place-content: center; background: var(--orange); color: #1d1712; }
+  .tool__icon { flex: none; width: 2.4rem; height: 2.4rem; border-radius: 10px; display: grid; place-content: center; background: var(--fill); color: var(--on-fill); }
   .tool__icon :global(svg) { width: 1.2rem; height: 1.2rem; }
   .tool__body { display: grid; gap: 0.35rem; }
   .tool__name { font-family: var(--font-display); font-weight: 700; font-size: 1.1rem; letter-spacing: -0.01em; transition: color 0.2s; }
@@ -712,7 +692,7 @@ const benchMax = 10;
     .pipe__step:last-child { border-radius: 0 var(--radius-sm) var(--radius-sm) 0; border-right-width: 1px; }
     .pipe__step:not(:last-child)::after { content: ''; position: absolute; right: -0.55rem; top: 2.1rem; width: 1.1rem; height: 1.1rem; background: var(--surface); border-top: 1px solid var(--line); border-right: 1px solid var(--line); transform: rotate(45deg); z-index: 1; }
   }
-  .pipe__icon { width: 2.4rem; height: 2.4rem; border-radius: 10px; display: grid; place-content: center; background: color-mix(in srgb, var(--orange) 20%, transparent); color: var(--accent); }
+  .pipe__icon { width: 2.4rem; height: 2.4rem; border-radius: 10px; display: grid; place-content: center; background: color-mix(in srgb, var(--fill) 20%, transparent); color: var(--accent); }
   .pipe__icon :global(svg) { width: 1.2rem; height: 1.2rem; }
   .pipe__title { font-family: var(--font-display); font-weight: 700; font-size: 1.12rem; letter-spacing: -0.015em; }
   .pipe__text { color: var(--text-2); font-size: 0.94rem; line-height: 1.5; flex: 1; }
@@ -728,13 +708,13 @@ const benchMax = 10;
   .crew { margin-top: clamp(2.5rem, 5vw, 3.5rem); display: grid; gap: 1rem; }
   @media (min-width: 760px) { .crew { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   @media (min-width: 1150px) { .crew { grid-template-columns: repeat(4, minmax(0, 1fr)); } .crew__hub { grid-row: span 2; } }
-  .crew__hub { background: var(--orange); color: #1d1712; border-radius: var(--radius); padding: 1.6rem; display: flex; flex-direction: column; justify-content: center; }
-  .crew__hub-title { font-family: var(--font-display); font-weight: 800; font-size: 1.7rem; letter-spacing: -0.03em; line-height: 1.05; }
+  .crew__hub { background: var(--bg-2); border: 1px solid var(--line); border-radius: var(--radius); padding: 1.6rem; display: flex; flex-direction: column; justify-content: center; }
+  .crew__hub-title { font-family: var(--font-display); font-weight: 700; font-size: 1.25rem; letter-spacing: -0.01em; line-height: 1.05; }
   .crew__hub ul { list-style: none; margin: 1.1rem 0 0; padding: 0; display: grid; gap: 0.5rem; }
-  .crew__hub li { font-family: var(--font-mono); font-size: 0.85rem; padding: 0.45rem 0.7rem; background: rgb(255 255 255 / 0.55); border-radius: 8px; }
+  .crew__hub li { font-family: var(--font-mono); font-size: 0.85rem; padding: 0.45rem 0.7rem; background: var(--bg); border: 1px solid var(--line); border-radius: 8px; }
   .agent { border: 1px solid var(--line); background: var(--surface); border-radius: var(--radius-sm); padding: 1.3rem; display: flex; flex-direction: column; gap: 0.65rem; }
   .agent__top { display: flex; align-items: center; gap: 0.65rem; }
-  .agent__icon { width: 2.2rem; height: 2.2rem; border-radius: 10px; display: grid; place-content: center; background: color-mix(in srgb, var(--orange) 20%, transparent); color: var(--accent); flex: none; }
+  .agent__icon { width: 2.2rem; height: 2.2rem; border-radius: 10px; display: grid; place-content: center; background: color-mix(in srgb, var(--fill) 20%, transparent); color: var(--accent); flex: none; }
   .agent__icon :global(svg) { width: 1.15rem; height: 1.15rem; }
   .agent__name { font-family: var(--font-mono); font-weight: 700; font-size: 1rem; }
   .agent__role { color: var(--text-2); font-size: 0.94rem; line-height: 1.5; flex: 1; }
@@ -746,7 +726,7 @@ const benchMax = 10;
   /* ── clock screenshot and project card ── */
   .dial__shot { grid-column: 1 / -1; margin-top: 0.5rem; }
   .proj { position: relative; display: grid; gap: 1.25rem; padding: clamp(1.5rem, 3vw, 2.5rem); border-radius: var(--radius); background: var(--bg-2); }
-  .proj__core { justify-self: center; display: grid; justify-items: center; gap: 0.2rem; padding: 1.2rem 2rem; border-radius: var(--radius-sm); background: #1d1712; color: #f3f2ee; text-align: center; }
+  .proj__core { justify-self: center; display: grid; justify-items: center; gap: 0.2rem; padding: 1.2rem 2rem; border-radius: var(--radius-sm); background: #15171a; color: #f3f2ee; text-align: center; }
   .proj__core b { font-family: var(--font-display); font-size: 1.9rem; letter-spacing: -0.03em; line-height: 1.05; }
   .proj__core .t-meta { color: #a9adb4; }
   .proj__parts { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.6rem; position: relative; }

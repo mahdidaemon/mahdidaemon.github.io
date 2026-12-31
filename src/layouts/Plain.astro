@@ -1,18 +1,10 @@
 ---
 import '../styles/plain.css';
 import Head, { type Props as HeadProps } from '../components/Head.astro';
-import { identity } from '../data/profile.js';
+import Corner from '../components/Corner.astro';
+import Nav from '../components/Nav.astro';
 
 type Props = HeadProps;
-const nav = [
-  { label: 'home', href: '/#projects' },
-  { label: 'posts', href: '/blog' },
-  { label: 'cv', href: '/cv' },
-  { label: 'github', href: identity.github },
-  { label: 'linkedin', href: identity.linkedin },
-  { label: 'llms', href: '/llms.txt' },
-  { label: 'contact', href: `mailto:${identity.email}` },
-];
 ---
 
 <!doctype html>
@@ -31,25 +23,11 @@ const nav = [
   </script>
 </head>
 <body>
-  <div class="corner">
-    <a href={`mailto:${identity.email}`}>Email me</a>
-    <button type="button" id="theme" aria-label="Dark mode">☾</button>
-  </div>
+  <Corner />
   <slot name="intro" />
   <div class="wrap" id="projects">
-    <nav class="nav" aria-label="Main">Nav: {nav.map((n, i) => <>{i > 0 && ' · '}<a href={n.href}>{n.label}</a></>)}</nav>
+    <Nav />
     <main><slot /></main>
   </div>
-  <script is:inline>
-    (function (d) {
-      var b = document.getElementById('theme');
-      function show() { b.textContent = d.dataset.theme === 'dark' ? '☀' : '☾'; b.setAttribute('aria-pressed', d.dataset.theme === 'dark'); }
-      show();
-      b.addEventListener('click', function () {
-        d.dataset.theme = d.dataset.theme === 'dark' ? 'light' : 'dark'; show();
-        try { localStorage.setItem('look', d.dataset.theme); } catch (e) {}
-      });
-    })(document.documentElement);
-  </script>
 </body>
 </html>

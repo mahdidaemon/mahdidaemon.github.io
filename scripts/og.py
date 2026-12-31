@@ -49,15 +49,15 @@ def cards():
         if not pr.get("hidden"):
             yield f"work/{pr['slug']}", {
                 "eyebrow": "moubarak.dev", "title": pr["title"], "sub": pr["line"], "foot": "El Mahdi Moubarak", "textWidth": 520,
-                "images": [{"src": p + pr["thumb"], "w": 540, "x": 624, "y": 146, "r": 2}],
+                "images": [{"src": p + pr["thumb"], "w": 540, "x": 624, "y": 146, "r": 0}],
             }
     yield "cv", {
         "eyebrow": "moubarak.dev/cv", "title": "Curriculum vitae",
         "sub": "Software & AI Engineer · Full\u2011Stack, LLM\u00a0Systems, Agents. PDF in English and French.",
         "foot": "El Mahdi Moubarak",
         "images": [
-            {"src": f"{p}/cv-fr-page.webp", "w": 290, "x": 730, "y": 70, "r": -7},
-            {"src": f"{p}/cv-en-page.webp", "w": 310, "x": 860, "y": 50, "r": 4},
+            {"src": f"{p}/cv-fr-page.webp", "w": 290, "x": 640, "y": 110, "r": 0},
+            {"src": f"{p}/cv-en-page.webp", "w": 290, "x": 850, "y": 70, "r": 0},
         ],
     }
     yield "harness", {
@@ -65,8 +65,8 @@ def cards():
         "sub": "The setup I built to let AI agents work on my own machines, and the checks that tell me when a task is done.",
         "foot": "El Mahdi Moubarak",
         "images": [
-            {"src": f"{p}/harness/local-inference.webp", "w": 400, "x": 700, "y": 60, "r": -5},
-            {"src": f"{p}/harness/overview.webp", "w": 450, "x": 720, "y": 300, "r": 3},
+            {"src": f"{p}/harness/local-inference.webp", "w": 392, "x": 736, "y": 28, "r": 0},
+            {"src": f"{p}/harness/overview.webp", "w": 440, "x": 688, "y": 342, "r": 0},
         ],
     }
     yield "blog", {
@@ -74,8 +74,8 @@ def cards():
         "sub": "Case studies from Piktechs and my open-source tools, and articles on working with AI agents every day.",
         "foot": "El Mahdi Moubarak",
         "images": [
-            {"src": f"{p}/blog/case-study-ai-card-scanner.webp", "w": 480, "x": 670, "y": 70, "r": -5},
-            {"src": f"{p}/blog/lazy-by-design.webp", "w": 480, "x": 700, "y": 290, "r": 4},
+            {"src": f"{p}/blog/case-study-ai-card-scanner.webp", "w": 460, "x": 676, "y": 42, "r": 0},
+            {"src": f"{p}/blog/lazy-by-design.webp", "w": 460, "x": 676, "y": 326, "r": 0},
         ],
     }
     for f in sorted((ROOT / "src/content/blog").glob("*.md")):
@@ -87,21 +87,21 @@ def cards():
             "eyebrow": ("Case study" if case else "Article") + " · moubarak.dev",
             "title": re.sub(r"^Case Study:\s*", "", fm["title"]).replace('\\"', '"'),
             "foot": f"El Mahdi Moubarak · {fm['minutes']} min read",
-            "titleSize": 70,
+            "titleSize": 60,
             "textWidth": 560,
             "images": [],
         }
         if fm["cover"]:
             w = 470
             h = w * aspect(fm["cover"])
-            card["images"].append({"src": p + fm["cover"], "w": w, "x": 680, "y": round((630 - h) / 2), "r": -3})
+            card["images"].append({"src": p + fm["cover"], "w": w, "x": 680, "y": round((630 - h) / 2), "r": 0})
         yield f"blog/{f.stem}", card
 
 
 def render(items, home=True):
     jobs = [(f"/scripts/og-card.html#" + quote(json.dumps(card)), OUT / f"{name}.png", "fit()") for name, card in items]
     if home:
-        # the home card has its own layout (the cabin, name, headline)
+        # the home card has its own layout (photo and first sentence)
         jobs.append(("/scripts/og.html", OUT / "home.png", None))
         items = items + [("home", None)]
     for (name, _), size in zip(items, shoot(jobs, 1200, 630)):

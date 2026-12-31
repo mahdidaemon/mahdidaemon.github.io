@@ -1764,8 +1764,8 @@ const eduBlocks = pair(education);
   title="Profile Kit - El Mahdi Moubarak"
   description="Copy-paste versions of my bio, experience and projects, in English and French."
   noindex
-  contained
 >
+  <div class="wrap kit pb-24">
   <!-- Header -->
   <section class="mb-12">
     <h1 class="text-2xl font-extrabold mb-1">Profile Kit</h1>
@@ -1778,7 +1778,7 @@ const eduBlocks = pair(education);
   </section>
 
   <!-- Filters -->
-  <div class="sticky top-[var(--header-h)] z-40 bg-paper dark:bg-dark-paper py-3 mb-9 border-b-2 border-ink dark:border-dark-border space-y-2">
+  <div class="sticky top-0 z-40 bg-paper dark:bg-dark-paper py-3 mb-9 border-b-2 border-ink dark:border-dark-border space-y-2">
     <div class="flex flex-wrap items-center gap-2">
       <span class="font-mono text-[0.6rem] text-muted uppercase tracking-widest w-14 shrink-0">Section</span>
       {[
@@ -2123,9 +2123,9 @@ const eduBlocks = pair(education);
 
   <style>
     .filter-active {
-      background: var(--orange);
-      color: var(--on-orange);
-      border-color: var(--orange);
+      background: var(--fill);
+      color: var(--on-fill);
+      border-color: var(--fill);
     }
     .filter-empty {
       opacity: 0.35;
@@ -2231,4 +2231,5 @@ const eduBlocks = pair(education);
       });
     });
   </script>
+  </div>
 </Layout>

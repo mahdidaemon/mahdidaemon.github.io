@@ -16,9 +16,9 @@ src/content/blog/    blog posts (Markdown)
 src/data/projects.json  every project, one entry each: edit this file to add, reorder or hide one (see src/data/README.md)
 src/data/profile.js  the single source of the other profile facts, read by every page and the kit
 src/data/harness.js  content and counts of the /harness page (recount them when the setup changes)
-src/components/      shared components; layouts and styles sit next to them
+src/components/      shared components; layouts and styles sit next to them (Plain.astro for every page, Layout.astro for /harness and /kit)
 public/              files served as is: CV PDFs and their LaTeX sources, images, Open Graph cards
-scripts/             build-cv.sh (recompiles the CV PDFs from public/*.tex with pdfLaTeX); submit-sitemap.js (Search Console and IndexNow after a deploy); image tooling: Open Graph cards, blog covers and memes, portfolio illustrations, LinkedIn banner
+scripts/             build-cv.sh (recompiles the CV PDFs from public/*.tex with pdfLaTeX); submit-sitemap.js (Search Console and IndexNow after a deploy); image tooling: Open Graph cards, blog covers and memes, project pictures, LinkedIn banner
 cv-adapt/            the tool that adapts the CV to a job posting, with its own README; its data stays in instance/ (gitignored)
 docs/                design notes and the inputs of the image scripts
 ```

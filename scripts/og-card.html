@@ -4,19 +4,18 @@
 <html>
 <head>
 <meta charset="utf-8">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Geist:wght@400..700&family=JetBrains+Mono:wght@400;500&display=block">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700;800&display=block">
 <style>
   * { margin: 0; box-sizing: border-box; }
   html, body { width: 1200px; height: 630px; overflow: hidden; }
-  body { background: repeating-linear-gradient(180deg, transparent 0 88px, rgb(0 0 0 / .34) 88px 90px, rgb(255 220 170 / .05) 90px 91px), #2a1c13; color: #f3e9dc; font-family: Geist, sans-serif; position: relative; }
+  body { background: #fff; color: #15171a; font-family: 'Open Sans', sans-serif; position: relative; }
   .text { position: absolute; z-index: 2; left: 72px; top: 64px; bottom: 56px; width: 600px; display: flex; flex-direction: column; }
-  .eyebrow { font-family: 'JetBrains Mono'; font-size: 21px; color: #f6b04a; }
+  .eyebrow { font-size: 24px; font-weight: 600; color: #0b78c2; }
   .middle { flex: 1; display: flex; flex-direction: column; justify-content: center; }
-  h1 { font-family: 'Bricolage Grotesque'; font-weight: 800; letter-spacing: -0.035em; line-height: 0.98; font-size: 84px; text-wrap: balance; }
-  .sub { font-size: 27px; line-height: 1.32; color: #d8c9b6; margin-top: 26px; letter-spacing: -0.01em; text-wrap: balance; }
-  .foot { display: flex; align-items: center; gap: 14px; font-family: 'JetBrains Mono'; font-size: 20px; font-weight: 500; }
-  .mark { width: 40px; height: 40px; border-radius: 11px; background: #f6b04a; color: #1d1712; display: grid; place-items: center; font-family: 'Bricolage Grotesque'; font-weight: 800; font-size: 16px; letter-spacing: -0.04em; }
-  .img { position: absolute; z-index: 1; border-radius: 14px; overflow: hidden; background: #fff; box-shadow: 0 30px 60px -18px rgb(0 0 0 / 0.7), 0 0 0 1px rgb(20 22 26 / 0.08); }
+  h1 { font-weight: 700; letter-spacing: -0.025em; line-height: 1.1; font-size: 76px; color: #000; text-wrap: balance; }
+  .sub { font-size: 27px; line-height: 1.32; color: #3c444b; margin-top: 24px; text-wrap: balance; }
+  .foot { font-size: 23px; font-weight: 600; color: #738a94; }
+  .img { position: absolute; z-index: 1; border-radius: 10px; overflow: hidden; background: #fff; box-shadow: 0 0 0 1px #e5eaf0, 0 24px 48px -24px rgb(20 22 26 / 0.35); }
   .img img { display: block; width: 100%; height: auto; }
 </style>
 </head>
@@ -27,7 +26,7 @@
       <h1 id="title"></h1>
       <p class="sub" id="sub"></p>
     </div>
-    <div class="foot"><span class="mark">EM</span><span id="foot"></span></div>
+    <div class="foot"><span id="foot"></span></div>
   </div>
   <script>
     const d = JSON.parse(decodeURIComponent(location.hash.slice(1)));
@@ -44,7 +43,7 @@
     // Fit the title: shrink until title and subline fit the middle area
     const middle = document.querySelector('.middle'), h1 = document.getElementById('title');
     window.fit = () => {
-      let size = d.titleSize || 84;
+      let size = d.titleSize || 76;
       h1.style.fontSize = size + 'px';
       while (middle.scrollHeight > middle.clientHeight + 1 && size > 34) { size -= 2; h1.style.fontSize = size + 'px'; }
       return size;

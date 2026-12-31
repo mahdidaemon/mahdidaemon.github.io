@@ -1,0 +1,20 @@
+---
+// The menu, the same line of links on every page.
+import { identity } from '../data/profile.js';
+const nav = [
+  { label: 'home', href: '/#projects' },
+  { label: 'posts', href: '/blog' },
+  { label: 'cv', href: '/cv' },
+  { label: 'github', href: identity.github },
+  { label: 'linkedin', href: identity.linkedin },
+  { label: 'llms', href: '/llms.txt' },
+  { label: 'contact', href: `mailto:${identity.email}` },
+];
+---
+<nav aria-label="Main">Nav: {nav.map((n, i) => <>{i > 0 && ' · '}<a href={n.href}>{n.label}</a></>)}</nav>
+<style>
+  nav { margin: 0 0 1.6rem; color: var(--soft); font-size: 0.85rem; }
+  a { color: var(--link); }
+  a:hover { text-decoration: underline; text-underline-offset: 0.15em; }
+  @media print { nav { display: none; } }
+</style>
