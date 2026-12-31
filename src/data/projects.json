@@ -51,17 +51,7 @@
     "thumb": "/work/ksur.webp",
     "thumbAlt": "Home page of the KSUR agency site, in French, with its services menu and quote button",
     "description": "Web agency for small businesses, where I am CTO. It builds client websites, mostly in Morocco, plus La Réunion. Through a partnership with THE ICON, a Belgian marketing agency, KSUR also built THE ICON's website and the sites of several of its Belgian clients. I run the technical side, the delivery and the hosting.",
-    "media": [
-      {
-        "label": "Homepage",
-        "src": "/portfolio/ksur-home.webp"
-      },
-      {
-        "label": "Showreel",
-        "src": "/portfolio/ksur-showreel.mp4",
-        "poster": "/portfolio/ksur-showreel-poster.webp"
-      }
-    ],
+    "media": [],
     "tags": [
       "Websites",
       "E-commerce",
