@@ -35,6 +35,7 @@ html:not(.js) .opts { display: none; }
 .seen .intro { display: none; }
 .intro > div { flex: 1; display: flex; align-items: center; justify-content: center; gap: 2.5rem; width: 100%; max-width: 54.5rem; margin: 0 auto; padding: 4rem 1.25rem 0; }
 .intro img { flex: none; width: 38%; height: auto; border-radius: 50%; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .intro h1 { margin: 0 0 1rem; font-size: 1rem; }
 .intro p { margin: 0 0 1rem; }
 .intro > p { margin: 0; padding: 1.5rem 0 2rem; text-align: center; }
@@ -109,6 +110,7 @@ hr { margin: 2.5rem 0; border: 0; border-top: 1px solid var(--line); }
   .intro > div { flex-direction: column; gap: 1.25rem; }
   .intro img { width: 9rem; }
   .rows time { width: 3.1rem; }
+  .rows time.day { width: 4.2rem; }
   .rows .kind { display: none; }
   .cards .rows .kind { display: block; }
   .write a:last-child { padding-inline: 1.1rem; }

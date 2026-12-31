@@ -48,7 +48,7 @@ les blocs copiables de `/kit`, puis LinkedIn, Malt, Upwork et Fiverr.
 
 | Page | Importe |
 |---|---|
-| `pages/index.astro` | `identity`, `testimonials`, et `projects.js` |
+| `pages/index.astro` | `identity` et `projects.js` |
 | `pages/cv.astro` | `experiences`, `education`, `techGroups`, `interests`, et `projects.js` |
 | `pages/work/[slug].astro` | `projects.js` |
 | `pages/kit.astro` | `identity`, `education`, `certifications`, et garde sa prose EN/FR propre |

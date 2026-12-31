@@ -11,7 +11,7 @@ const label = (d: string) => { const [y, m, day] = d.split('-'); return `${day ?
 <ul class="rows">
   {items.map((r) => (
     <li data-group={r.group} data-pinned={r.pinned ? '' : undefined}>
-      <time datetime={r.date}>{label(r.date)}</time>
+      <time datetime={r.date} class:list={{ day: r.date.length > 7 }}>{label(r.date)}</time>
       {r.img && <img src={r.img} alt="" width="72" height="48" loading="lazy" decoding="async" />}
       <span class="text"><a href={r.href}>{r.title}</a>{r.line && <span class="line">{r.line}</span>}</span>
       {r.kind && <span class="kind">{r.kind}</span>}
