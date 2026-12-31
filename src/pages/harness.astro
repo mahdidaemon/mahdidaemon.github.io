@@ -43,7 +43,7 @@ const benchMax = 10;
 <Layout
   title="The harness - El Mahdi Moubarak"
   description="How one person runs AI agents on a handful of machines: skills, hooks, routines, browser agents, memory and local models on one GPU, with what each part checks and what broke."
-  ogImage="/og/harness.png?v=5"
+  ogImage="/og/harness.png?v=6"
 >
   <section class="wrap hero">
     <div>
@@ -564,13 +564,13 @@ const benchMax = 10;
   .shot:hover { translate: 0 -4px; }
   .shot img { display: block; width: 100%; height: auto; }
 
-  .rulefile { border-radius: var(--radius); overflow: hidden; background: #15171a; color: #e9e7e2; box-shadow: var(--shadow-lg); font-family: var(--font-mono); font-size: 0.86rem; }
-  .rulefile__bar { display: flex; justify-content: space-between; padding: 0.8rem 1.1rem; background: #1f2227; color: #a9adb4; }
+  .rulefile { border-radius: var(--radius); overflow: hidden; background: #261d16; color: #ece1d0; box-shadow: var(--shadow-lg); font-family: var(--font-mono); font-size: 0.86rem; }
+  .rulefile__bar { display: flex; justify-content: space-between; padding: 0.8rem 1.1rem; background: #32271e; color: #b5a48e; }
   .rulefile ol { margin: 0; padding: 1rem 1.1rem 1.2rem 3.3rem; display: grid; gap: 0.5rem; counter-reset: l 114; list-style: none; }
   .rulefile li { position: relative; line-height: 1.45; counter-increment: l; }
-  .rulefile li::before { content: counter(l); position: absolute; left: -2.3rem; width: 1.8rem; text-align: right; color: #5d626a; }
-  .rulefile__refused { color: #ffb35c; }
-  .rulefile__refused::before { content: '121' !important; color: #ffb35c !important; }
+  .rulefile li::before { content: counter(l); position: absolute; left: -2.3rem; width: 1.8rem; text-align: right; color: #7d6b58; }
+  .rulefile__refused { color: #f0b060; }
+  .rulefile__refused::before { content: '121' !important; color: #f0b060 !important; }
 
   .dial { display: grid; gap: 1.5rem; align-items: center; margin: 0; }
   @media (min-width: 700px) { .dial { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
@@ -726,9 +726,9 @@ const benchMax = 10;
   /* ── clock screenshot and project card ── */
   .dial__shot { grid-column: 1 / -1; margin-top: 0.5rem; }
   .proj { position: relative; display: grid; gap: 1.25rem; padding: clamp(1.5rem, 3vw, 2.5rem); border-radius: var(--radius); background: var(--bg-2); }
-  .proj__core { justify-self: center; display: grid; justify-items: center; gap: 0.2rem; padding: 1.2rem 2rem; border-radius: var(--radius-sm); background: #15171a; color: #f3f2ee; text-align: center; }
+  .proj__core { justify-self: center; display: grid; justify-items: center; gap: 0.2rem; padding: 1.2rem 2rem; border-radius: var(--radius-sm); background: #261d16; color: #f7f1e5; text-align: center; }
   .proj__core b { font-family: var(--font-display); font-size: 1.9rem; letter-spacing: -0.03em; line-height: 1.05; }
-  .proj__core .t-meta { color: #a9adb4; }
+  .proj__core .t-meta { color: #b5a48e; }
   .proj__parts { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.6rem; position: relative; }
   .proj__parts li { position: relative; text-align: center; padding: 0.8rem 0.6rem; border-radius: 10px; background: var(--surface); border: 1px solid var(--line); font-weight: 600; font-size: 0.95rem; }
   .proj__parts li::before { content: ''; position: absolute; left: 50%; top: -0.7rem; width: 2px; height: 0.7rem; background: var(--line-strong); }

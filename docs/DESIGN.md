@@ -8,7 +8,7 @@ Refonte du 2026-12-31, « à la levels.io ». Ce fichier dit ce qui est voulu, p
   projets par année (date, petite image, titre en gras, une phrase), tri, filtre, recherche et vue en cartes.
 - **Peu de texte** : une phrase par projet sur l'accueil, le détail sur sa page. Tout vient de `src/data/projects.json`.
 - Épinglés en haut : Browsie, Piktechs, KSUR. Ils ne sont pas répétés dans la liste par défaut.
-- Fond blanc, un seul bleu (`--link`), mode nuit sur le bouton en haut à droite. Pas de décor.
+- Couleurs rustiques (2026-12-31) : fond papier crème, encre brune, une seule couleur rouille (`--link`), mode nuit sur le bouton en haut à droite. Pas de décor.
 
 ## Code
 

@@ -1,13 +1,13 @@
 /* The whole look of the site, after levels.io: one narrow column, one blue, lists of small pictures and bold titles. */
 :root {
-  --bg: #fff; --text: #15171a; --heading: #000; --soft: #738a94; --link: #16a2f9;
-  --line: #e5eaf0; --box: #f6f8fa; color-scheme: light;
+  --bg: #f7f1e5; --text: #2e231a; --heading: #1f1610; --soft: #78654f; --link: #a4481f; --on-link: #fffaf0;
+  --line: #e0d3bc; --box: #efe5d2; color-scheme: light;
 }
 [data-theme='dark'] {
-  --bg: #15171a; --text: #e6e9ec; --heading: #fff; --soft: #8a9aa3; --link: #3eb0ef;
-  --line: #2a2f36; --box: #1e2228; color-scheme: dark;
+  --bg: #1f1813; --text: #ece1d0; --heading: #fbf3e4; --soft: #a89680; --link: #e39a5b; --on-link: #1f1813;
+  --line: #3d3126; --box: #2a211a; color-scheme: dark;
 }
-::selection { background: #ffef5b; color: #15171a; }
+::selection { background: #f0c777; color: #2e231a; }
 * { box-sizing: border-box; }
 html { background: var(--bg); -webkit-text-size-adjust: 100%; }
 body {
@@ -44,7 +44,7 @@ html:not(.js) .opts { display: none; }
 .write { display: flex; border: 1px solid var(--link); border-radius: 6px; overflow: hidden; font-size: 0.95rem; }
 .write a { padding: 0.6rem 0.9rem; }
 .write a:first-child { flex: 1; color: var(--text); }
-.write a:last-child { padding-inline: 1.8rem; background: var(--link); color: #fff; font-weight: 600; }
+.write a:last-child { padding-inline: 1.8rem; background: var(--link); color: var(--on-link); font-weight: 600; }
 .write a:last-child:hover { background: none; color: var(--link); text-decoration: none; }
 .call { margin: 0.7rem 0 0 !important; text-align: center; font-size: 0.85rem; }
 .call a { color: var(--soft); }

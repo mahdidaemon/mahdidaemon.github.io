@@ -14,7 +14,7 @@ export interface Props {
   published?: Date;
 }
 
-const HOME_OG = '/og/home.png?v=4';
+const HOME_OG = '/og/home.png?v=5';
 const { title, description = "El Mahdi Moubarak, software and AI engineer in France: SaaS products, LLM features and browser agents in production. Co-founder and CTO of Piktechs.", noindex = false, ogImage: ogPath = HOME_OG, ogAlt, published } = Astro.props;
 // the home card shows the name, the title and the headline (scripts/og.html)
 const ogImageAlt = ogAlt ?? (ogPath === HOME_OG ? `${identity.name}, ${identity.title.en}. ${identity.headline.en}.` : title);

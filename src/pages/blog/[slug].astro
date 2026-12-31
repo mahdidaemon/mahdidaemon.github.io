@@ -12,7 +12,7 @@ const { Content } = await render(post);
 const others = (await getCollection('blog', ({ data }) => !data.draft)).filter((p) => p.id !== post.id).sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()).slice(0, 4);
 ---
 
-<Layout title={`${post.data.title} - El Mahdi Moubarak`} description={post.data.description} ogImage={`/og/blog/${post.id}.png?v=6`} published={post.data.pubDate}>
+<Layout title={`${post.data.title} - El Mahdi Moubarak`} description={post.data.description} ogImage={`/og/blog/${post.id}.png?v=7`} published={post.data.pubDate}>
   <p class="back"><a href="/blog">← all posts</a></p>
   <article>
     <h1>{post.data.title}</h1>
