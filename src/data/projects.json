@@ -596,18 +596,9 @@
     "url": null,
     "status": "The parts are open source",
     "thumb": "/work/agent-harness-cover.webp",
-    "thumbAlt": "My agents work, I see what needs me: the hub screen that lists what is running and what waits for me, and the local models page with the graphics card",
-    "description": "The instructions, tools and checks around my AI agents. One screen shows what is running and what waits for me. Every agent reads the same folder, so I can change agent or model without starting over. In December 2026 I audited it all and deleted most of it: from 52 skills to 10, and from 24 hooks to 7.",
-    "media": [
-      {
-        "label": "The hub, with sample data",
-        "src": "/harness/hub.webp"
-      },
-      {
-        "label": "Local models and the hardware they run on",
-        "src": "/harness/models.webp"
-      }
-    ],
+    "thumbAlt": "My agents work alone, they know when to ask: an agent finds a bug, writes a test, fixes it, gets a review, then a phone asks whether to put the fix online",
+    "description": "The instructions, tools and checks around my AI agents. They fix, test and review alone, then stop and ask before anything I could not undo. Every agent reads the same folder, so I can change agent or model without starting over. In December 2026 I audited it all and deleted most of it: from 52 skills to 10, and from 24 hooks to 7.",
+    "media": [],
     "tags": [
       "AI agents",
       "Automation",

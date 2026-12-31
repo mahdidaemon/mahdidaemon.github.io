@@ -1,9 +1,25 @@
 <!doctype html><meta charset=utf-8><link rel=stylesheet href=base.css><style>
 :root{--bg:#ff9166;--ink:#2a0f04}
-.w{background:#fff;overflow:hidden;box-shadow:0 34px 80px #7a2a0a66;border:1px solid #0002}.w img{display:block;width:100%}
+.run{left:80px;top:452px;width:900px;height:620px;background:#17110d;color:#f6ece2;box-shadow:0 34px 80px #7a2a0a80;padding:34px 44px}
+.ask{font-size:36px;font-weight:600;padding-bottom:26px;border-bottom:2px solid #33271f;display:flex;gap:18px}.ask span{color:#ff9166;font-family:'Geist Mono'}
+.r{display:flex;align-items:center;gap:22px;height:82px;font-size:35px;font-weight:500}
+.r i{flex:none;width:40px;height:40px;border-radius:50%;background:#1f9d5b;color:#fff;font:700 24px/40px Geist;text-align:center}
+.w{color:#ffc36b}.w i{background:#ffb347;color:#2a1600}
+.ph{left:1040px;top:404px;width:480px;height:700px;border-radius:62px;background:#17110d;padding:14px;box-shadow:0 40px 90px #7a2a0a99,0 0 0 2px #0003}
+.sc{height:100%;border-radius:50px;background:#fffaf3;color:#2a1c12;padding:34px 30px;position:relative}
+.sc:before{content:'';position:absolute;left:50%;top:20px;width:110px;height:28px;margin-left:-55px;border-radius:20px;background:#17110d}
+.sc .t{font:700 41px/1.1 'Bricolage Grotesque';letter-spacing:-.02em;margin:52px 0 24px}
+.box{background:#fff;border:2px solid #efe0cf;border-radius:26px;padding:26px 26px 28px;box-shadow:0 14px 34px #7a2a0a1f}
+.box small{font:500 23px 'Geist Mono';color:#94806e}.box b{display:block;font-size:36px;line-height:1.2;margin:10px 0 8px}.box p{font-size:26px;line-height:1.35;color:#6c5847}
+.b{display:flex;gap:14px;margin-top:24px}.b span{flex:1;text-align:center;border-radius:16px;padding:16px 0;font-size:29px;font-weight:650;background:#f2e6d8}.b .y{background:#c4481a;color:#fff}
 </style>
 <div class=name>Agent Harness</div>
-<h1>My agents work.<br>I see what needs me.</h1>
-<p class=sub>One screen for the agents, the scheduled jobs and the local models.</p>
-<div class="card w" style="left:80px;top:452px;width:800px;height:640px"><img src=harness-hub.webp></div>
-<div class="card w" style="left:720px;top:500px;width:800px;height:430px"><img src=harness-models.webp></div>
+<h1>My agents work alone.<br>They know when to ask.</h1>
+<p class=sub>The rules, tools and checks around my AI agents.</p>
+<div class="card run"><div class=ask><span>&gt;</span>Fix the export bug</div>
+<div class=r style="margin-top:16px"><i>✓</i>Find the cause</div>
+<div class=r><i>✓</i>Write a test that fails</div>
+<div class=r><i>✓</i>Fix it, the test passes</div>
+<div class=r><i>✓</i>Second agent reviews</div>
+<div class="r w"><i>?</i>Going live: ask first</div></div>
+<div class="card ph"><div class=sc><div class=t>1 thing needs you</div><div class=box><small>Export bug</small><b>Put the fix online?</b><p>Test passed.<br>Review passed.</p><div class=b><span class=y>Go</span><span>Not yet</span></div></div></div></div>
