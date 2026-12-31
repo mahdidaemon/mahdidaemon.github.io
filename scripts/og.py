@@ -64,7 +64,7 @@ def cards():
         "eyebrow": "Agent harness · moubarak.dev", "title": "I deleted most of my AI agent setup", "titleSize": 54,
         "sub": "What I removed, what I kept, and why.",
         "foot": "El Mahdi Moubarak",
-        "images": [{"src": f"{p}/work/agent-harness-cover.webp", "w": 540, "x": 624, "y": 146, "r": 0}],
+        "images": [{"src": f"{p}/work/harness-ask-cover.webp", "w": 540, "x": 624, "y": 146, "r": 0}],
     }
     yield "blog", {
         "eyebrow": "Case studies · moubarak.dev", "title": "Notes from the work",

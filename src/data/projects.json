@@ -595,7 +595,7 @@
     "role": "Author",
     "url": null,
     "status": "The parts are open source",
-    "thumb": "/work/agent-harness-cover.webp",
+    "thumb": "/work/harness-ask-cover.webp",
     "thumbAlt": "My agents work alone, they know when to ask: an agent finds a bug, writes a test, fixes it, gets a review, then a phone asks whether to put the fix online",
     "description": "The instructions, tools and checks around my AI agents. They fix, test and review alone, then stop and ask before anything I could not undo. Every agent reads the same folder, so I can change agent or model without starting over. In December 2026 I audited it all and deleted most of it: from 52 skills to 10, and from 24 hooks to 7.",
     "media": [],
