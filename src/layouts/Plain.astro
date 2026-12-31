@@ -23,11 +23,13 @@ type Props = HeadProps;
   </script>
 </head>
 <body>
+  <!--email_off-->{/* keeps Cloudflare from rewriting the mail addresses: "Email me" works without JavaScript, and the deploy can compare pages */}
   <Corner />
   <slot name="intro" />
   <div class="wrap" id="projects">
     <Nav />
     <main><slot /></main>
   </div>
+  <!--/email_off-->
 </body>
 </html>
