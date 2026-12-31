@@ -12,8 +12,8 @@ Refonte du 2026-12-31, « à la levels.io ». Ce fichier dit ce qui est voulu, p
 
 ## Code
 
-- `src/layouts/Plain.astro` + `src/styles/plain.css` (sans Tailwind) : accueil, projets, articles, CV, 404.
-- `src/layouts/Layout.astro` + `src/styles/global.css` (Tailwind) : les deux pages larges, `/harness` et `/kit`. Mêmes couleurs :
+- `src/layouts/Plain.astro` + `src/styles/plain.css` (sans Tailwind) : accueil, projets, articles, CV, `/harness`, 404.
+- `src/layouts/Layout.astro` + `src/styles/global.css` (Tailwind) : la page large, `/kit`. Mêmes couleurs :
   un changement de teinte se fait dans les deux fichiers.
 - Menu et coin en haut à droite communs : `src/components/Nav.astro` et `Corner.astro`.
 - Police du système partout. `prefers-reduced-motion` : aucune animation, les vidéos ne se lancent pas seules.
@@ -61,3 +61,4 @@ Refonte du 2026-12-31, « à la levels.io ». Ce fichier dit ce qui est voulu, p
   portrait au mur végétal, fond crème de la bannière Piktechs. Aperçu 400 px : `public/profile-picture.webp`.
   Utilisée seulement dans `/kit`. Les bannières LinkedIn Piktechs crème (FR et EN, 3168×792) viennent de
   `piktechs-site/docs/visuels/linkedin/b-cream{-fr}` et sont listées dans `/kit` sous Piktechs.
+- `/harness` : ce que l'audit du 2026-12-29 a appris (supprimé, gardé, pourquoi), jamais un inventaire de l'installation.

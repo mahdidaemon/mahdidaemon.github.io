@@ -61,13 +61,10 @@ def cards():
         ],
     }
     yield "harness", {
-        "eyebrow": "moubarak.dev/harness", "title": "The harness",
-        "sub": "The setup I built to let AI agents work on my own machines, and the checks that tell me when a task is done.",
+        "eyebrow": "Agent harness · moubarak.dev", "title": "I deleted most of my AI agent setup", "titleSize": 54,
+        "sub": "What I removed, what I kept, and why.",
         "foot": "El Mahdi Moubarak",
-        "images": [
-            {"src": f"{p}/harness/local-inference.webp", "w": 392, "x": 736, "y": 28, "r": 0},
-            {"src": f"{p}/harness/overview.webp", "w": 440, "x": 688, "y": 342, "r": 0},
-        ],
+        "images": [{"src": f"{p}/work/agent-harness-cover.webp", "w": 540, "x": 624, "y": 146, "r": 0}],
     }
     yield "blog", {
         "eyebrow": "Case studies · moubarak.dev", "title": "Notes from the work",

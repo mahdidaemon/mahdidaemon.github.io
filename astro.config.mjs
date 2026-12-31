@@ -15,6 +15,7 @@ export default defineConfig({
     '/my-cv/portfolio': '/#projects',
     // one page for all the work since the December 2026 redesign; the old address is on Malt, Upwork and LinkedIn
     '/portfolio': '/#projects',
+    '/work/local-ai-harness': '/work/agent-harness',
     '/my-cv/blog': '/blog',
     '/my-cv/blog/[slug]': '/blog/[slug]',
   },

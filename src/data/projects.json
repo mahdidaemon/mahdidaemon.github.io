@@ -586,18 +586,18 @@
     ]
   },
   {
-    "slug": "local-ai-harness",
-    "title": "Local AI Harness",
-    "line": "The mini PC, GPU and models my agents run on.",
-    "date": "2026-11",
+    "slug": "agent-harness",
+    "title": "Agent Harness",
+    "line": "What my AI agents run on, cut to what matters.",
+    "date": "2026-12",
     "group": "open",
-    "kind": "Internal tool",
+    "kind": "My setup",
     "role": "Author",
     "url": null,
-    "status": "Internal",
-    "thumb": "/work/local-ai-harness-cover.webp",
-    "thumbAlt": "My own AI setup, on one mini PC: the hub screen that lists what needs me and what is running, and the local models page with the graphics card",
-    "description": "The complete setup my AI agents run on, on my own mini PC and GPU: local models next to Claude, scheduled routines, browser agents, shared memory and a dashboard to watch it all. Every tool calls the same local address, so the model behind it can change without touching them.",
+    "status": "The parts are open source",
+    "thumb": "/work/agent-harness-cover.webp",
+    "thumbAlt": "My agents work, I see what needs me: the hub screen that lists what is running and what waits for me, and the local models page with the graphics card",
+    "description": "The instructions, tools and checks around my AI agents. One screen shows what is running and what waits for me. Every agent reads the same folder, so I can change agent or model without starting over. In December 2026 I audited it all and deleted most of it: from 52 skills to 10, and from 24 hooks to 7.",
     "media": [
       {
         "label": "The hub, with sample data",
@@ -609,15 +609,27 @@
       }
     ],
     "tags": [
-      "Local LLM",
       "AI agents",
       "Automation",
-      "Self-hosted"
+      "Self-hosted",
+      "Local LLM"
     ],
     "more": [
       {
-        "label": "How it works",
+        "label": "What I deleted, what I kept, and why",
         "href": "/harness"
+      },
+      {
+        "label": "hubdeck",
+        "href": "https://github.com/mahdidaemon/hubdeck"
+      },
+      {
+        "label": "local-inference",
+        "href": "https://github.com/mahdidaemon/local-inference"
+      },
+      {
+        "label": "routines",
+        "href": "https://github.com/mahdidaemon/routines"
       }
     ]
   },
