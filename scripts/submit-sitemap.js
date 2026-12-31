@@ -107,8 +107,9 @@ async function loadSitemaps({ remote = REMOTE } = {}) {
   return { files, pages: files.slice(1).flatMap(f => locs(f.xml)) };
 }
 
-/** Astro fingerprints its assets (/_astro/x.<hash>.css): a CSS edit alone is not new content. */
-const normalizePage = html => html.replace(/\/_astro\/[^"'\s)>]+/g, '/_astro/*').replace(/\s+/g, ' ').trim();
+/** Astro fingerprints its assets (/_astro/x.<hash>.css): a CSS edit alone is not new content.
+    Cloudflare swallows the email_off comments of the layouts when it serves a page. */
+const normalizePage = html => html.replace(/<!--\/?email_off-->/g, ' ').replace(/\/_astro\/[^"'\s)>]+/g, '/_astro/*').replace(/\s+/g, ' ').trim();
 const normalizeXml = xml => xml.replace(/\s+/g, ' ').trim();
 
 /* --------------------------------------------- what changed (pre-deploy) --- */
