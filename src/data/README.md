@@ -29,6 +29,7 @@ construction avec un message clair.
 | `problem` + `built` | toujours ensemble : les blocs « The problem » et « What I built » de la page |
 | `status` | remplace `url` quand rien n'est public (`Confidential`) |
 | `media`, `tags`, `more` | captures légendées, outils, liens de la page |
+| `autoplay: true` sur un `media` | la vidéo (sans son) se lance seule |
 | `note` | jamais affiché sur le site, mais **le dépôt est public** : rien de confidentiel |
 
 `group` : `mine` (mes sociétés et produits), `open`, `client` ou `job` (anciens postes) ; libellés dans `projects.js`.

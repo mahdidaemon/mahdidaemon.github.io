@@ -99,9 +99,16 @@
     "description": "You ask in one sentence. The agent works in a copy of its own browser, already signed in to the accounts you chose. Before Post, Send, Buy or Delete, it stops by default and leaves the button to you.",
     "media": [
       {
-        "label": "A run on a public demo shop, waits cut",
+        "label": "One task from start to finish: the agent works, asks your phone for the login, then brings back the prices",
         "src": "/portfolio/browsie-demo.mp4",
-        "poster": "/portfolio/browsie-demo.webp"
+        "poster": "/portfolio/browsie-demo.webp",
+        "autoplay": true
+      },
+      {
+        "label": "A real read of 90 pages, up to 50 at once, on a shop set up for this film. Parts are sped up",
+        "src": "/portfolio/browsie-swarm.mp4",
+        "poster": "/portfolio/browsie-swarm.webp",
+        "autoplay": true
       },
       {
         "label": "Agents, each with its own browser (sample data)",

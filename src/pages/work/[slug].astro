@@ -38,7 +38,7 @@ const related = projects.filter((o) => o.group === p.group && o !== p).slice(0, 
     {p.media.map((m) => (
       <figure>
         {/\.mp4$/.test(m.src)
-          ? <video src={m.src} poster={m.poster} controls muted loop playsinline preload="none" aria-label={m.label}></video>
+          ? <video src={m.src} poster={m.poster} autoplay={m.autoplay} controls muted loop playsinline preload="none" aria-label={m.label}></video>
           : <a href={m.src}><img src={m.src} alt={`${p.title}: ${m.label}`} loading="lazy" decoding="async" /></a>}
         <figcaption>{m.label}</figcaption>
       </figure>
@@ -50,4 +50,7 @@ const related = projects.filter((o) => o.group === p.group && o !== p).slice(0, 
       <Rows items={related.map((r) => ({ href: `/work/${r.slug}`, title: r.title, line: r.line, date: r.date, img: r.thumb }))} />
     </>
   )}
+  <script is:inline>
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) document.querySelectorAll('video[autoplay]').forEach(function (v) { v.autoplay = false; v.pause(); });
+  </script>
 </Layout>
