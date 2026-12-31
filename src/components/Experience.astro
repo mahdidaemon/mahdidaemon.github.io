@@ -1,5 +1,7 @@
 ---
 // The CV part of the home page: one line per job, the details open on click. Everything comes from profile.js.
+import { createHash } from 'node:crypto';
+import { readFileSync } from 'node:fs';
 import { identity, experiences, education, techGroups, interests } from '../data/profile.js';
 
 // the light markup of profile.js: **key phrase** and ==result==, both in bold
@@ -7,6 +9,8 @@ const esc = (t: string) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replac
 const md = (t: string) => esc(t).replace(/(\*\*|==)(.+?)\1/g, '<strong>$2</strong>');
 // "Mar 2023 – Feb 2026" gives "2023 – 2026"; "Mar 2026 – Present" gives "2026 – now"
 const years = (p: string) => [...new Set(p.replace('Present', 'now').match(/\d{4}|now/g))].join(' – ');
+// Cloudflare keeps a PDF for 4 hours: the address changes with the file, so a new CV is served at once
+const pdf = (l: string) => `/cv-${l}.pdf?v=${createHash('md5').update(readFileSync(`public/cv-${l}.pdf`)).digest('hex').slice(0, 8)}`;
 ---
 
 <h2 class="title" id="experience">Experience</h2>
@@ -50,7 +54,7 @@ const years = (p: string) => [...new Set(p.replace('Present', 'now').match(/\d{4
     <article><ul>{interests.map((i) => <li><strong>{i.title}:</strong> {i.detail}</li>)}</ul></article>
   </details>
 </div>
-<p class="links">CV as a PDF: <a href="/cv-en.pdf">English</a> <a href="/cv-fr.pdf" lang="fr">Français</a></p>
+<p class="links">CV as a PDF: <a href={pdf('en')}>English</a> <a href={pdf('fr')} lang="fr">Français</a></p>
 
 <style>
   summary { display: flex; align-items: baseline; gap: 1rem; padding: 0.45rem 0; cursor: pointer; list-style: none; }
