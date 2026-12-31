@@ -42,7 +42,8 @@ export const identity = {
 };
 
 // Read by the knowledge base only. The two pre-rollout estimates (ALTAO savings, Worldline speed) left every public
-// text on 2026-12-12, with most figures: Mehdi explains them in interviews.
+// text on 2026-12-12. Mehdi put the ALTAO one back on LinkedIn on 2026-12-31 (one hospital, past data, per year): always
+// said as an estimate.
 export const proof = [
   { claim: { en: 'Medical platform for hospitals, sole engineer: 5,000+ documents processed.', fr: "Plateforme médicale pour hôpitaux, seul ingénieur : 5 000+ documents traités." }, source: 'ALTAO Santé' },
   { claim: { en: 'Security Rating®, a cyber-rating SaaS used by 200+ organizations.', fr: 'Security Rating®, SaaS de cyber-notation utilisé par 200+ organisations.' }, source: 'Board of Cyber' },
@@ -170,8 +171,9 @@ export const experiences = [
         summary: "B2B SaaS for field sales teams, in production: digital business cards (NFC/QR), lead capture, CRM sync and team workspaces.",
         achievements: [
           "**Designed the architecture and took it to production**: multi-tenant workspaces isolated by **Postgres row-level security**, web app and **Android app on Google Play**.",
-          "**Live Stripe billing** with per-seat team plans: webhooks, plus a **daily reconciliation** that re-reads every live subscription to catch missed events.",
-          "**AI business-card scanner** with a fallback model chosen through **prompt-injection tests**; a **browser agent** signs in to the test app as each kind of account, and a SQL query checks what it was allowed to do.",
+          "**Live Stripe billing** with per-seat team plans and a customer portal: webhooks, plus a **daily reconciliation** that re-reads every live subscription to catch missed events.",
+          "**AI business-card scanner** with per-user quotas, a fallback model chosen through **prompt-injection tests**, then on-device OCR.",
+          "**Automated tests in CI**, a **browser agent** that signs in to the staging app as each kind of account while a SQL query checks what it was allowed to do, and an **agent harness** for routine operations and code maintenance.",
         ],
         links: [
           { label: "Case study: Piktechs", href: "/blog/case-study-piktechs" },
@@ -194,7 +196,8 @@ export const experiences = [
         role: "CTO",
         summary: "Web agency that helps small businesses go digital, in France and Morocco: websites, SEO and AI-search visibility (GEO), web apps and mobile apps.",
         achievements: [
-          "I run the **technical side**: architecture, delivery and hosting of client projects; partner of THE ICON (Belgium).",
+          "I run the **technical side**: architecture, delivery and self-hosted infrastructure of client projects; partner of THE ICON (Belgium).",
+          "Built a reusable **AI agent harness** that handles routine maintenance, operations and delivery.",
         ],
       },
       {
@@ -231,7 +234,7 @@ export const experiences = [
     location: "Paris (Remote)",
     summary: "Mostly front-end, in a **team of 20 developers**, on Security Rating®, a SaaS cyber-rating platform used by ==200+ organizations==: client platform, back office and manager office.",
     achievements: [
-      "Built **Angular components** and worked on the **Angular version upgrades** of a large codebase.",
+      "Built **Angular components** with Spectator tests and worked on the **Angular version upgrades** of a large codebase.",
       "Built a Python **vulnerability-scanning probe** on nmap that automated attack-surface data collection for the ratings.",
     ],
     stack: ["Angular", "TypeScript", "Python", "nmap", "Spectator", "Docker", "CI/CD"],
@@ -242,7 +245,7 @@ export const experiences = [
     role: "Full-Stack & AI Engineer",
     period: "Sep 2021 – Sep 2022",
     location: "Lille (On-site)",
-    summary: "**Sole engineer** on a new medical platform that helps hospitals correct their discharge summaries: ==5,000+ documents processed==.",
+    summary: "**Sole engineer** on a new medical platform that helps hospitals correct their discharge summaries: ==5,000+ documents processed==, and an estimated ==€700k a year== in potential value on one hospital's past data.",
     achievements: [
       "Ran requirement sessions with doctors, wrote the specs and designed the screens.",
       "Integrated the Data Science team's **ML prediction models** and rule engines.",
@@ -298,7 +301,7 @@ export const certifications = [
 
 export const techGroups = [
   // 2026-11-26: only skills that a piece of work on the site or the CV shows (emoubarak.github.io-runs/affirmations-cv.md)
-  { label: "AI & Automation", items: ["AI Agents", "Claude Code (skills, hooks, subagents, MCP)", "Browser agents & agentic QA (Browser Use, TypeSafe Jev)", "LLM APIs (OpenAI, Claude, Gemini, OpenRouter)", "LLM evaluation & prompt-injection testing", "Local LLMs (llama.cpp, GGUF)", "OCR & Vision pipelines"] },
+  { label: "AI & Automation", items: ["AI Agents", "Harness engineering", "Claude Code (skills, hooks, subagents, MCP)", "Browser agents & agentic QA (Browser Use, TypeSafe Jev)", "LLM APIs (OpenAI, Claude, Gemini, OpenRouter)", "LLM evaluation & prompt-injection testing", "Local LLMs (llama.cpp, GGUF)", "OCR & Vision pipelines"] },
   { label: "Web & Mobile Dev", items: ["TypeScript", "JavaScript", "Next.js", "React", "React Native", "Capacitor", "Angular", "Vue.js", "Node.js", "Python", "Django", "PostgreSQL", "Supabase"] },
   { label: "Cloud & DevOps", items: ["AWS (EC2, Route53, Amplify)", "Docker", "CI/CD", "Vercel"] },
   { label: "Payments & SEO", items: ["Stripe", "SEO"] },

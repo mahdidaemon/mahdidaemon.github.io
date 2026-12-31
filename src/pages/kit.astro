@@ -95,27 +95,27 @@ March 2026 – Present · France
 
 B2B SaaS for field sales teams: NFC/QR digital business cards, lead capture and qualification, CRM sync and team workspaces.
 
-• Designed the architecture and took it to production: multi-tenant workspaces isolated by Postgres row-level security, web app and Android app on Google Play.
-• Live Stripe billing with per-seat team plans: webhooks, plus a daily reconciliation that re-reads every live subscription to catch missed events.
-• AI business-card scanner with a fallback model chosen through prompt-injection tests, per-user quotas and on-device OCR.
-• A browser agent signs in to the test app as each kind of account, and a SQL query checks what it was allowed to do.
+• Took the platform to production, including an Android app on Google Play from the same codebase (Capacitor).
+• Implemented live Stripe billing (customer portal, webhooks, per-seat team plans) and multi-tenant workspaces isolated by Postgres row-level security.
+• Built an AI business-card scanner using a vision LLM with per-user quotas, prompt-injection protection, and an on-device OCR fallback.
+• Wired automated CI tests, a browser agent verifying plan permissions on staging, and an AI agent harness driving routine ops and code maintenance.
 
-Stack: React · TypeScript · Supabase (Postgres, RLS, Edge Functions) · Stripe · Capacitor · Playwright · GitHub Actions · Cloudflare Pages
+Stack: React · TypeScript · Supabase (Postgres, RLS, Edge Functions) · Stripe · Capacitor · Playwright · GitHub Actions · AI Agent Harness
 
-Skills: Artificial Intelligence (AI) · Large Language Models (LLM) · Software as a Service (SaaS) · Software Architecture · Full-Stack Development · Supabase · Stripe (Software) · TypeScript · React.js · DevOps`,
+Skills: Software as a Service (SaaS) · Full-Stack Development · Software Architecture · TypeScript · React.js · Supabase · Stripe (Software) · AI Agents · Large Language Models (LLM) · Harness Engineering · Product Development · DevOps · Web Development · Software Development`,
     fr: `Cofondateur & CTO - Piktechs
 Mars 2026 – Aujourd'hui · France
 
 SaaS B2B pour les équipes commerciales terrain : cartes de visite numériques (NFC/QR), capture et qualification de leads, synchronisation CRM et espaces d'équipe.
 
-• Architecture conçue et mise en production : espaces multi-tenant isolés par Postgres RLS, application web et application Android sur Google Play.
-• Facturation Stripe en production avec offres d'équipe par siège : webhooks, et réconciliation quotidienne qui relit chaque abonnement actif pour rattraper les événements manqués.
-• Scanner de cartes de visite par IA dont le modèle de repli a été choisi par des tests d'injection de prompt, avec quotas par utilisateur et OCR embarqué.
-• Un agent navigateur se connecte à l'application de test avec chaque type de compte, et une requête SQL vérifie ce qu'il a pu faire.
+• Mise en production de la plateforme, avec une application Android sur Google Play issue du même code (Capacitor).
+• Facturation Stripe en production (portail client, webhooks, offres d'équipe par siège) et espaces de travail multi-tenant isolés par Postgres RLS.
+• Scanner de cartes de visite par IA : modèle de vision avec quotas par utilisateur, protection contre l'injection de prompt et OCR embarqué en repli.
+• Tests automatisés en CI, agent navigateur qui vérifie les permissions de chaque offre en préproduction, et harness d'agents IA pour l'exploitation courante et la maintenance du code.
 
-Stack : React · TypeScript · Supabase (Postgres, RLS, Edge Functions) · Stripe · Capacitor · Playwright · GitHub Actions · Cloudflare Pages
+Stack : React · TypeScript · Supabase (Postgres, RLS, Edge Functions) · Stripe · Capacitor · Playwright · GitHub Actions · Harness d'agents IA
 
-Compétences : Artificial Intelligence (AI) · Large Language Models (LLM) · Software as a Service (SaaS) · Software Architecture · Full-Stack Development · Supabase · Stripe (Software) · TypeScript · React.js · DevOps`,
+Compétences : Software as a Service (SaaS) · Full-Stack Development · Software Architecture · TypeScript · React.js · Supabase · Stripe (Software) · AI Agents · Large Language Models (LLM) · Harness Engineering · Product Development · DevOps · Web Development · Software Development`,
   },
   {
     label: 'Amazzool - Co-Founder & CTO',
@@ -151,37 +151,51 @@ Compétences : Mobile Application Development · Software Architecture · Full-S
     en: `CTO - KSUR
 March 2026 – Present · France · Morocco
 
-Web agency that helps small businesses go digital (agence-ksur.com): websites, SEO and AI-search visibility (GEO), web apps and mobile apps. I run the technical side: architecture, delivery and hosting. Partner of THE ICON (the-icon.be) in Belgium.
+Technical lead at a digital agency for SMBs (agence-ksur.com), partnering with THE ICON (the-icon.be) in Belgium.
 
-Skills: Web Development · Full-Stack Development · Software Architecture · DevOps · E-Commerce · Odoo · Search Engine Optimization (SEO) · Internationalization`,
+• Lead architecture, delivery, and self-hosted infrastructure across client projects (web apps, mobile apps, CRMs, automations, and technical SEO/GEO).
+• Built a reusable AI agent harness and automation layer to handle routine maintenance, ops, and delivery.
+
+Stack: TypeScript · Capacitor · Supabase · Hetzner · Docker · AI Agent Harness · SEO / GEO
+
+Skills: Full-Stack Development · Web Development · Mobile Application Development · Software Architecture · DevOps · Cloud Computing · AI Agents · Automation · Harness Engineering · Large Language Models (LLM) · Artificial Intelligence (AI) · Search Engine Optimization (SEO) · Software Development`,
     fr: `CTO - KSUR
 Mars 2026 – Aujourd'hui · France · Maroc
 
-Agence web qui aide les PME à se digitaliser (agence-ksur.com) : sites web, SEO et visibilité dans les moteurs IA (GEO), applications web et mobiles. Je dirige la partie technique : architecture, livraison et hébergement. Partenaire de THE ICON (the-icon.be) en Belgique.
+Responsable technique d'une agence digitale pour PME (agence-ksur.com), partenaire de THE ICON (the-icon.be) en Belgique.
 
-Compétences : Web Development · Full-Stack Development · Software Architecture · DevOps · E-Commerce · Odoo · Search Engine Optimization (SEO) · Internationalization`,
+• Architecture, livraison et infrastructure auto-hébergée des projets clients (applications web et mobiles, CRM, automatisations, SEO technique et GEO).
+• Création d'un harness d'agents IA réutilisable et d'une couche d'automatisation pour la maintenance courante, l'exploitation et la livraison.
+
+Stack : TypeScript · Capacitor · Supabase · Hetzner · Docker · Harness d'agents IA · SEO / GEO
+
+Compétences : Full-Stack Development · Web Development · Mobile Application Development · Software Architecture · DevOps · Cloud Computing · AI Agents · Automation · Harness Engineering · Large Language Models (LLM) · Artificial Intelligence (AI) · Search Engine Optimization (SEO) · Software Development`,
   },
   {
     label: 'DRIVECO - AI Trainer',
     project: 'driveco',
     en: `AI Trainer - DRIVECO
-July 2026 · Paris (Hybrid)
+June 2026 – July 2026 · Paris (Hybrid)
 
 Two corporate AI workshops ("Make AI work for you"), in French and English, for DRIVECO's business teams (EV charging operator).
 
 • Built the training material in both languages: presentation and ten practical exercises (sales, HR, finance, supply chain, support) covering ChatGPT connectors (Notion, Outlook, SharePoint, Slack) and custom GPTs.
 • Led both sessions, taking teams from first prompts to automating a complete business process.
 
-Skills: Corporate Training · Employee Training · Prompt Engineering · Generative AI · Large Language Models (LLM) · Public Speaking`,
+Stack: OpenAI ChatGPT · Workspace & collaboration connectors
+
+Skills: Employee Training · Prompt Engineering · Large Language Models (LLM) · Artificial Intelligence (AI) · Automation · AI Agents`,
     fr: `Formateur IA - DRIVECO
-Juillet 2026 · Paris (hybride)
+Juin 2026 – Juillet 2026 · Paris (hybride)
 
 Deux ateliers IA en entreprise (« Make AI work for you »), en français et en anglais, pour les équipes de DRIVECO (opérateur de recharge électrique).
 
 • Conception des supports dans les deux langues : présentation et dix exercices pratiques (ventes, RH, finance, supply chain, support) sur les connecteurs ChatGPT (Notion, Outlook, SharePoint, Slack) et les GPT personnalisés.
 • Animation des deux sessions, du premier prompt à l'automatisation d'un processus métier complet.
 
-Compétences : Corporate Training · Employee Training · Prompt Engineering · Generative AI · Large Language Models (LLM) · Public Speaking`,
+Stack : OpenAI ChatGPT · Connecteurs de collaboration
+
+Compétences : Employee Training · Prompt Engineering · Large Language Models (LLM) · Artificial Intelligence (AI) · Automation · AI Agents`,
   },
   {
     label: 'Board of Cyber - Full-Stack Engineer',
@@ -193,6 +207,7 @@ Mostly front-end, in a 20-engineer team on Security Rating®, a SaaS cyber-ratin
 
 • Built Angular components, handled version upgrades across the shared codebase, and maintained Spectator test coverage.
 • Built a Python vulnerability-scanning probe on nmap to automate attack-surface data collection for cyber ratings.
+• Maintained the company marketing site in collaboration with Customer Success Managers, handling UI updates and SEO optimization.
 
 Stack: Angular · TypeScript · Python · nmap · Spectator · Docker · CI/CD
 
@@ -204,6 +219,7 @@ Principalement front-end, dans une équipe de 20 développeurs sur Security Rati
 
 • Développement de composants Angular, montées de version du framework sur une base de code partagée et écriture des tests Spectator.
 • Conception d'une sonde Python de scan de vulnérabilités (nmap) automatisant la collecte de données de surface d'attaque pour le scoring cyber.
+• Maintenance du site vitrine de l'entreprise avec les Customer Success Managers : évolutions de l'interface et SEO.
 
 Stack : Angular · TypeScript · Python · nmap · Spectator · Docker · CI/CD
 
@@ -215,7 +231,7 @@ Compétences : Front-End Development · TypeScript · Python · Web Development 
     en: `Full-Stack & AI Engineer - ALTAO Santé
 September 2021 – September 2022 · Lille
 
-Sole software engineer on a medical platform helping hospitals correct discharge summaries (5,000+ documents processed).
+Sole software engineer on a medical platform helping hospitals correct discharge summaries (5,000+ documents processed, estimated ~€700k/year potential value on one hospital's historical data).
 
 • Gathered requirements with physicians, wrote technical specs and designed the interface.
 • Integrated ML prediction models and rule engines built by the Data Science team.
@@ -227,7 +243,7 @@ Skills: Vue.js · DevOps · Amazon Web Services (AWS) · PostgreSQL · Python ·
     fr: `Ingénieur Full-Stack & IA - ALTAO Santé
 Septembre 2021 – Septembre 2022 · Lille
 
-Seul ingénieur logiciel sur une plateforme médicale aidant les hôpitaux à corriger leurs comptes rendus d'hospitalisation (plus de 5 000 documents traités).
+Seul ingénieur logiciel sur une plateforme médicale aidant les hôpitaux à corriger leurs comptes rendus d'hospitalisation (plus de 5 000 documents traités, valeur potentielle estimée à environ 700 k€ par an sur les données passées d'un hôpital).
 
 • Recueil des besoins auprès des médecins, rédaction des spécifications et conception des interfaces.
 • Intégration des modèles de prédiction ML et des moteurs de règles de l'équipe Data Science.
@@ -271,7 +287,7 @@ April 2019 – August 2019 · Seclin
 
 Internal R&D tool for interactive MQTT payment demos.
 
-• Built a web dashboard to create, store and replay payment test sets, replacing manual MQTT debugging requests.
+• Built a web application to create, store and replay payment test sets, replacing manual MQTT debugging requests.
 
 Stack: Vue.js · Spring Boot · Java · MQTT · Docker
 
@@ -1233,11 +1249,11 @@ const pair = (item) => [
 const linkedinSkills = [
   {
     label: 'Top Skills',
-    text: `TypeScript · Full-Stack Development · AI Agents · Artificial Intelligence (AI) · Software as a Service (SaaS)`,
+    text: `AI Agents · Large Language Models (LLM) · Full-Stack Development · TypeScript · Python`,
   },
   {
     label: 'Full skills list',
-    text: `AI Agents, Algorithmic Trading, Amazon Web Services (AWS), Angular, Answer Engine Optimization, Artificial Intelligence (AI), Automation, Back-End Web Development, Blockchain, Claude Code, Cloud Computing, Continuous Integration and Continuous Delivery (CI/CD), Cybersecurity, Data Analysis, DevOps, Django, Docker, E-Commerce, Employee Training, Front-End Development, Full-Stack Development, Generative AI, Generative Engine Optimization, Java, JavaScript, Large Language Models (LLM), LLM Integration, Machine Learning, Mobile Application Development, Mobile Applications, Model Context Protocol (MCP), MQTT, Next.js, Node.js, Open-Source Software, PostgreSQL, Postman API, Product Development, Prompt Engineering, Python, Quantitative Analytics, React Native, React.js, REST APIs, Search Engine Optimization (SEO), Software Architecture, Software as a Service (SaaS), Software Infrastructure, Software Testing, Spring Boot, Stripe (Software), Supabase, System Architecture, Test Automation, TypeScript, Vue.js, Web Applications, Web Development, Website Building, WebSocket`,
+    text: `AI Agents, Large Language Models (LLM), Full-Stack Development, TypeScript, Python, Software as a Service (SaaS), Harness Engineering, React.js, Software Architecture, Supabase, Amazon Web Services (AWS), Angular, Answer Engine Optimization, Artificial Intelligence (AI), Automation, Back-End Web Development, Benchmarking, Browser Automation, Claude Code, Cloud Computing, Continuous Integration and Continuous Delivery (CI/CD), Cybersecurity, Developer Tools, DevOps, Django, Docker, E-Commerce, Employee Training, Front-End Development, Generative AI, Generative Engine Optimization, Java, JavaScript, Linux, LLM Integration, Machine Learning, Mobile Application Development, Mobile Applications, Model Context Protocol (MCP), MQTT, Next.js, Node.js, Open-Source Software, PostgreSQL, Postman API, Product Development, Prompt Engineering, React Native, REST APIs, Search Engine Optimization (SEO), Shopify, Software Development, Software Infrastructure, Software Testing, Spring Boot, Stripe (Software), System Architecture, Test Automation, Vue.js, Web Applications, Web Development, Website Building, WebSocket`,
   },
   {
     label: 'LinkedIn Skill Assessments passed',
