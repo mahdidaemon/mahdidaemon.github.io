@@ -1,0 +1,25 @@
+<!doctype html><meta charset=utf-8><link rel=stylesheet href=base.css><style>
+:root{--bg:#cfe0ff;--ink:#0b1c3f}
+.logos{position:absolute;right:80px;top:64px;display:flex;gap:26px}.logos div{width:150px;height:150px;border-radius:36px;display:grid;place-items:center;box-shadow:0 16px 40px #0b1c3f30}.logos img{width:92px}
+.chat{top:452px;height:640px;background:#fff;overflow:hidden;box-shadow:0 30px 70px #0b1c3f33}
+.hd{display:flex;align-items:center;gap:18px;padding:22px 30px;color:#fff;font-size:29px;font-weight:650}.hd img{width:40px}
+.m{border-radius:22px;padding:15px 24px;font-size:27px;line-height:1.32;margin:18px 28px 0;width:fit-content;max-width:600px;background:#eef1f6;color:#14181f}
+.m b{display:block;font-size:21px;color:#5a6780;margin-bottom:2px}.me{margin-left:auto}
+.s{background:#3a76f0}.g{background:#25d366}
+.v{display:flex;align-items:center;gap:7px}.v i{width:6px;border-radius:3px;background:#5a6780}.v span{margin-left:14px;font:500 22px 'Geist Mono';color:#5a6780}
+</style>
+<div class=name>llm-bot</div>
+<div class=logos><div class=s><img src=signal.svg></div><div class=g><img src=whatsapp.svg></div></div>
+<h1>An AI assistant<br>in your group chats.</h1>
+<p class=sub>Call it by name. It catches you up, makes images, sets reminders and files issues.</p>
+<div class="card chat" style="left:80px;width:700px"><div class="hd s"><img src=signal.svg>Weekend in Annecy</div>
+<div class=m><b>Karim</b><div class=v id=v></div></div>
+<div class="m me s" style="color:#fff">Jarvis, what did he say?</div>
+<div class=m><b style="color:#2459c9">Jarvis</b>He’ll drive and pick up Lina at 8:30. He wants the 9:40 back on Sunday.</div>
+<div class="m me s" style="color:#fff">Jarvis remind us to book it Friday at 6</div></div>
+<div class="card chat" style="left:820px;width:700px"><div class="hd" style="background:#128c4b"><img src=whatsapp.svg>Shop project</div>
+<div class=m><b style="color:#128c4b">Jarvis</b>app · prod: new CSV export for invoices</div>
+<div class="m me" style="background:#d9fdd3">Jarvis file an issue, the export misses VAT</div>
+<div class=m><b style="color:#128c4b">Jarvis</b>Opened #42: CSV export misses the VAT column</div>
+<div class="m me" style="background:#d9fdd3">Jarvis what’s blocking?</div></div>
+<script>v.innerHTML=[14,26,38,22,44,30,18,40,26,34,16,28,42,20,30,12,24,36,18].map(h=>`<i style="height:${h}px"></i>`).join('')+'<span>0:42</span>'</script>

@@ -554,15 +554,10 @@
     "kind": "Research",
     "role": "Solo",
     "url": "https://github.com/mahdidaemon/polymarket-updown-lab",
-    "thumb": "/work/polymarket.webp",
-    "thumbAlt": "Polymarket research summary: a Bitcoin up-or-down market and the equity curves of the paper-trading runs",
+    "thumb": "/work/polymarket-cover.webp",
+    "thumbAlt": "12,000 paper trades, no edge found: the curves of 50 real test runs, one that looked like an edge and then fell back",
     "description": "A search for a trading edge on Polymarket's 5 and 15 minute binary crypto markets, in paper trading only: hypothesis, out-of-sample backtest, simulated trades against the live order books, then falsification. ~12,000 simulated trades across 75 strategy configurations (strategy, coin, time frame), settled against the Chainlink oracle. Result: no edge after fees; nearly every apparent edge came from a measurement artifact.",
-    "media": [
-      {
-        "label": "What it found",
-        "src": "/portfolio/polymarket-illustration.webp"
-      }
-    ],
+    "media": [],
     "tags": [
       "Python",
       "Backtesting",
@@ -586,17 +581,17 @@
     "role": "Author",
     "url": null,
     "status": "Internal",
-    "thumb": "/work/local-harness.webp",
-    "thumbAlt": "Dashboard of the harness: what is running now, and every app and agent with its status",
+    "thumb": "/work/local-ai-harness-cover.webp",
+    "thumbAlt": "My own AI setup, on one mini PC: the hub screen that lists what needs me and what is running, and the local models page with the graphics card",
     "description": "The complete setup my AI agents run on, on my own mini PC and GPU: local models next to Claude, scheduled routines, browser agents, shared memory and a dashboard to watch it all. Every tool calls the same local address, so the model behind it can change without touching them.",
     "media": [
       {
-        "label": "Dashboard",
-        "src": "/harness/overview.webp"
+        "label": "The hub, with sample data",
+        "src": "/harness/hub.webp"
       },
       {
-        "label": "Routines",
-        "src": "/harness/routines-schedule.webp"
+        "label": "Local models and the hardware they run on",
+        "src": "/harness/models.webp"
       }
     ],
     "tags": [
@@ -615,25 +610,16 @@
   {
     "slug": "llm-bot",
     "title": "LLM Bot",
-    "line": "Summaries and voice notes for Signal groups.",
+    "line": "An AI assistant for Signal and WhatsApp groups.",
     "date": "2025-08",
     "group": "open",
     "kind": "Open source",
     "role": "Author",
     "url": "https://github.com/mahdidaemon/llm-bot",
-    "thumb": "/work/llm-bot.webp",
-    "thumbAlt": "Signal group chat where the bot answers when called by name, next to the list of what it can do",
-    "description": "Bot for Signal group chats that also posts WhatsApp deploy notes, maintained since April 2026 and used by 7 people in one group since October 2026. Called by name in plain language, it summarizes what was said, transcribes voice notes, makes images, searches the web and posts reminders at the time you set. No message is lost while it restarts, and a reminder that came due meanwhile is posted when it is back. Runs in Docker on OpenRouter models, or on a local model with nothing leaving the machine.",
-    "media": [
-      {
-        "label": "In a group",
-        "src": "/portfolio/llm-bot-illustration.webp"
-      },
-      {
-        "label": "Repository",
-        "src": "/portfolio/llm-bot-repo.webp"
-      }
-    ],
+    "thumb": "/work/llm-bot-cover.webp",
+    "thumbAlt": "An AI assistant in your group chats: in Signal it sums up a voice note, in WhatsApp it opens a GitHub issue",
+    "description": "Bot for Signal and WhatsApp group chats, maintained since April 2026 and used by 7 people in one group since October 2026. Called by name in plain language, it summarizes what was said, transcribes voice notes, makes images, searches the web and posts reminders at the time you set. In a WhatsApp project chat it posts what each deploy changed and files GitHub issues. No message is lost while it restarts, and a reminder that came due meanwhile is posted when it is back. Runs in Docker on OpenRouter models, or on a local model with nothing leaving the machine.",
+    "media": [],
     "tags": [
       "Python",
       "OpenRouter",
