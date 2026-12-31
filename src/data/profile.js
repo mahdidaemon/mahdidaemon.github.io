@@ -154,14 +154,17 @@ export const services = [
 // `url` links the company name; `links` are the proofs shown under the role (case studies, store, testimonial).
 export const experiences = [
   {
-    // 2026-12-19: Piktechs, Amazzool, KSUR and EMM grouped in one block for recruiters (one story since March 2026
+    // 2026-12-19: Piktechs and KSUR grouped in one block for recruiters (one story since March 2026
     // rather than four parallel jobs); each keeps its own title in `ventures`. LinkedIn (kit) keeps separate positions.
+    // 2026-12-31 (Mehdi): EMM is not shown any more, and Amazzool is a project of KSUR.
     company: "Own ventures",
     role: "Founder & CTO",
     period: "Mar 2026 – Present",
     location: "France · Remote",
     summary: "Since March 2026 I build my own products, as co-founder and CTO, and run the technical side of a web agency.",
-    achievements: [],
+    achievements: [
+      "**Browsie**, my open-source task runner: it runs AI browser agents on accounts that stay signed in, and hands over to me for logins and 2FA.",
+    ],
     ventures: [
       {
         name: "Piktechs",
@@ -180,16 +183,6 @@ export const experiences = [
         ],
       },
       {
-        name: "Amazzool",
-        since: "Nov 2026",
-        url: "https://amazzool.com/en/",
-        role: "Co-Founder & CTO",
-        summary: "Mobile marketplace for Sudan and its diaspora (Nile Intelligence), before its public launch.",
-        achievements: [
-          "**Designed and built the product**: access rules enforced in **Postgres row-level security** and tested role by role, **Arabic right-to-left** interface with spelling-tolerant search, automated Android releases and a **tested backup restore**.",
-        ],
-      },
-      {
         name: "KSUR",
         since: "Mar 2026",
         url: "https://www.agence-ksur.com/",
@@ -197,17 +190,10 @@ export const experiences = [
         summary: "Web agency that helps small businesses go digital, in France and Morocco: websites, SEO and AI-search visibility (GEO), web apps and mobile apps.",
         achievements: [
           "I run the **technical side**: architecture, delivery and self-hosted infrastructure of client projects; partner of THE ICON (Belgium).",
+          "Designed and built **Amazzool**, a mobile marketplace for Sudan and its diaspora (Nile Intelligence), before its public launch: access rules enforced in **Postgres row-level security** and tested role by role, **Arabic right-to-left** interface with spelling-tolerant search, automated Android releases and a **tested backup restore**.",
           "Built a reusable **AI agent harness** that handles routine maintenance, operations and delivery.",
         ],
-      },
-      {
-        name: "EMM",
-        since: "Mar 2026",
-        role: "Founder",
-        summary: "My engineering company (SASU): web apps, SaaS and AI automation for founders, SMEs and agencies.",
-        achievements: [
-          "**Browsie**, my open-source task runner: it runs AI browser agents on accounts that stay signed in, and hands over to me for logins and 2FA.",
-        ],
+        links: [{ label: "See Amazzool", href: "/work/amazzool" }],
       },
     ],
     stack: ["React", "TypeScript", "Supabase (Postgres, RLS, Edge Functions)", "Stripe", "Capacitor", "Playwright", "Python", "GitHub Actions", "Cloudflare Pages"],
