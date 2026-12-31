@@ -1,0 +1,28 @@
+<!doctype html><meta charset=utf-8><link rel=stylesheet href=base.css><style>
+:root{--bg:#070b14;--ink:#fff}
+body{background:radial-gradient(800px 520px at 430px 720px,#16233d,#070b14 75%)}
+.sub{color:#b9c3d4}
+.lab{position:absolute;top:436px;font-size:28px;font-weight:550;color:#b9c3d4}
+.n{left:80px;top:510px;width:640px;height:404px;background:#fff;color:#14181f;padding:30px 36px}
+.b1{transform:rotate(3.2deg);background:#8894aa}.b2{transform:rotate(-2.2deg);background:#c5cddb}
+.code{font-size:32px;font-weight:650}.code i,.d i{font:600 30px 'Geist Mono';color:#c9480a;margin-right:14px}
+.row{display:grid;grid-template-columns:176px 1fr;border-top:2px solid #e3e7ee;padding:28px 0;font-size:30px;font-weight:600;line-height:1.25}.code+.row{margin-top:24px}
+.row span{color:#5d687b;font-weight:500;font-size:28px}.row s{color:#5d687b;text-decoration-color:#c9480a;text-decoration-thickness:4px}
+.d{left:900px;top:492px;width:620px;height:438px;background:#141b29;border:2px solid #263145;padding:32px 34px;font-size:31px;font-weight:650}.d i{color:#ff9a5e}
+.hit{background:#ff7a30;color:#1c0b00;border-radius:18px;padding:32px 28px;margin-top:30px;box-shadow:0 0 60px #ff7a3055;font-size:34px}.hit span{display:block;font-size:28px;font-weight:500;color:#4a1f04;margin-top:6px}
+.oth{border:2px solid #2a3750;border-radius:18px;padding:27px 28px;margin-top:20px;font-size:32px}.oth span{display:block;font-size:27px;font-weight:450;color:#a9b5c8;margin-top:5px}
+svg{position:absolute;inset:0}</style>
+<div class=name>Workshop Assistant</div>
+<h1>Every solved fault<br>helps with the next one.</h1>
+<p class=sub>The garage's own cases are read again before each diagnosis.</p>
+<div class=lab style="left:80px">A solved fault, written down</div>
+<div class="card n b1"></div><div class="card n b2"></div>
+<div class="card n"><div class=code><i>P0299</i>Turbo pressure too low</div>
+<div class=row><span>Real cause</span>Boost pressure sensor</div>
+<div class=row><span>Proof</span>Live boost against a gauge</div>
+<div class=row><span>False lead</span><s>Turbo</s></div></div>
+<div class=lab style="left:900px">The next car, same code</div>
+<div class="card d"><i>P0299</i>Turbo pressure too low
+<div class=hit>1. Boost pressure sensor<span>Seen here before: test it first</span></div>
+<div class=oth>2. Turbo<span>Was a false lead last time</span></div></div>
+<svg width=1600 height=1000 fill=none stroke=#ff7a30 stroke-width=6 stroke-linecap=round stroke-linejoin=round><path d="M764 712H872M856 696l17 16-17 16"/></svg>
