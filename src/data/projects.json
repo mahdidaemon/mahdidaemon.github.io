@@ -19,12 +19,7 @@
       "A web app, and an Android app on Google Play from the same code"
     ],
     "description": "NFC and QR cards, lead capture, CRM sync and team workspaces, in one app. Billing and permission changes get a review by a second model and my approval before production.",
-    "media": [
-      {
-        "label": "Dashboard",
-        "src": "/portfolio/piktechs-devices.webp"
-      }
-    ],
+    "media": [],
     "tags": [
       "React",
       "TypeScript",
