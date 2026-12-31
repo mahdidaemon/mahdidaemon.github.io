@@ -49,12 +49,11 @@ const pdf = (l: string) => `/cv-${l}.pdf?v=${createHash('md5').update(readFileSy
     <summary><span class="when"></span><span><strong>Skills</strong><span class="line">{techGroups.map((g) => g.label).join(', ')}</span></span></summary>
     <article><ul>{techGroups.map((g) => <li><strong>{g.label}:</strong> {g.items.join(', ')}</li>)}<li><strong>Languages:</strong> {identity.languages.en}</li></ul></article>
   </details>
-  <details>
-    <summary><span class="when"></span><span><strong>Beyond code</strong><span class="line">{interests.map((i) => i.title).join(', ')}</span></span></summary>
-    <article><ul>{interests.map((i) => <li><strong>{i.title}:</strong> {i.detail}</li>)}</ul></article>
-  </details>
 </div>
 <p class="links">CV as a PDF: <a href={pdf('en')}>English</a> <a href={pdf('fr')} lang="fr">Français</a></p>
+
+<h2 class="title" id="beyond">Beyond code</h2>
+<dl>{interests.map((i) => <><dt>{i.title}</dt><dd>{i.detail}</dd></>)}</dl>
 
 <style>
   summary { display: flex; align-items: baseline; gap: 1rem; padding: 0.45rem 0; cursor: pointer; list-style: none; }
@@ -68,5 +67,8 @@ const pdf = (l: string) => `/cv-${l}.pdf?v=${createHash('md5').update(readFileSy
   article { padding: 0.4rem 0 1rem 6.4rem; font-size: 0.95rem; }
   h3 { margin-top: 1.4rem; font-size: 1rem; }
   .jobs + .links { margin-top: 1.2rem; }
+  dl { display: grid; grid-template-columns: 5.4rem 1fr; gap: 0.8rem 1rem; margin: 0 0 2.5rem; }
+  dt { color: var(--heading); font-weight: 700; }
+  dd { margin: 0; }
   @media (max-width: 640px) { article { padding-left: 0; } }
 </style>

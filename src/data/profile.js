@@ -297,9 +297,8 @@ export const techGroups = [
 ];
 
 export const interests = [
+  { title: "Philosophy", detail: "Back to first principles, then make do with what's at hand: the French call it système D. Jung for what hides under the surface, the doors of perception for what the mind filters out, nature for the simplest answers." },
   { title: "Guitar", detail: "17 years. Former VP of the Music Club at IMT Nord Europe." },
-  { title: "Philosophy", detail: "Perception and the theory of knowledge." },
-  { title: "Strength training", detail: "Weight training on a regular schedule." },
 ];
 
 // Projects live in projects.json (one entry per project), read through projects.js.
