@@ -64,9 +64,8 @@ faits structurés ci-dessus. Quand les deux divergent, c'est `profile.js` qui a 
 
 ## Décisions de positionnement encodées ici
 
-- **Angle IA d'abord.** EMM est « Founder & AI / Full-Stack Engineer » et ALTAO « Full-Stack & AI
-  Engineer » : les deux missions les plus IA du parcours doivent le dire dans leur intitulé, pas
-  seulement dans leur description.
+- **Angle IA d'abord.** ALTAO est « Full-Stack & AI Engineer » : une mission IA doit le dire dans son intitulé, pas
+  seulement dans sa description.
 - **France** est le seul lieu affiché (décision du 26/11/2026) : plus de ville de résidence publique (`identity.city` vaut `null`, `location` dit « France · Remote worldwide, open to hybrid »). Les lieux
   passés restent sur leur ligne : IMT Nord Europe et ALTAO à Lille, Worldline à Seclin.
 - **Un seul intitulé** partout (site, CV, images de partage, bannière LinkedIn) : « Software & AI Engineer ·
