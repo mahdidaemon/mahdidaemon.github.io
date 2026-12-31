@@ -297,6 +297,7 @@
   },
   {
     "slug": "atandem-agency",
+    "unlisted": true,
     "title": "Atandem Agency",
     "line": "A scroll-driven site with a 3D tandem bike.",
     "date": "2026-07",
@@ -318,6 +319,7 @@
   },
   {
     "slug": "vyrion-international-consulting",
+    "unlisted": true,
     "title": "Vyrion International Consulting",
     "line": "Trilingual site for a consultancy in China.",
     "date": "2026-11",
@@ -378,6 +380,7 @@
   },
   {
     "slug": "the-icon",
+    "unlisted": true,
     "title": "THE ICON",
     "line": "Website for a Belgian marketing agency.",
     "date": "2026-09",

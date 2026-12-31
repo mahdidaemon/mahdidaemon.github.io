@@ -26,6 +26,7 @@ construction avec un message clair.
 | Champ facultatif | Effet |
 |---|---|
 | `hidden: true` | retiré du site, gardé dans le fichier |
+| `unlisted: true` | absent de la liste de l'accueil, mais sa page reste en ligne. C'est le cas des sites clients : une seule ligne « Client websites » (`websites` dans `projects.js`) mène aux réalisations de KSUR |
 | `problem` + `built` | toujours ensemble : les blocs « The problem » et « What I built » de la page |
 | `status` | remplace `url` quand rien n'est public (`Confidential`) |
 | `media`, `tags`, `more` | captures légendées, outils, liens de la page |

@@ -8,10 +8,13 @@ const list = raw.map((p) => ({ media: [], tags: [], more: [], ...p }));
 // The categories: the "Filter" line of the home page. "job" is not on it: those projects are linked from their job, under Experience.
 export const groups = [
   { key: 'mine', label: 'My ventures' },
-  { key: 'open', label: 'Open source', more: { label: 'More on GitHub', href: 'https://github.com/mahdidaemon?tab=repositories' } },
-  { key: 'client', label: 'Client work', more: { label: 'More client sites', href: 'https://www.agence-ksur.com/realisations' } },
+  { key: 'open', label: 'Open source' },
+  { key: 'client', label: 'Client work' },
   { key: 'job', label: 'Previous jobs' },
 ];
+
+// One line of the home page for all the client websites: they are shown on the agency's site, not one by one here.
+export const websites = { href: 'https://www.agence-ksur.com/realisations', title: 'Client websites', line: 'Built with KSUR, my agency. Page in French.', date: '2026-11', img: '/work/client-websites-cover.webp', group: 'client' };
 
 const errors = [];
 const seen = new Set();
@@ -32,4 +35,6 @@ if (errors.length) throw new Error(`projects.json:\n  ${errors.join('\n  ')}`);
 
 // newest first; two projects of the same month keep the order of the file
 export const projects = list.filter((p) => !p.hidden).sort((a, b) => b.date.localeCompare(a.date));
+// on the home page: not the projects made in a job (linked from that job, under Experience), nor the "unlisted" ones (their page stays online)
+export const listed = projects.filter((p) => p.group !== 'job' && !p.unlisted);
 export const linkLabel = (url) => (url.includes('github.com') ? 'View on GitHub' : `Open ${new URL(url).hostname.replace(/^www\./, '')}`);

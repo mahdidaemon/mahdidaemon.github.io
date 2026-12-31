@@ -4,16 +4,17 @@ import Rows from '../components/Rows.astro';
 import Write from '../components/Write.astro';
 import Experience from '../components/Experience.astro';
 import { identity } from '../data/profile.js';
-import { projects as all, groups } from '../data/projects.js';
+import { listed as projects, groups, websites } from '../data/projects.js';
 
-// projects made in a job are reached from that job, under Experience
-const projects = all.filter((p) => p.group !== 'job');
 const filters = groups.filter((g) => g.key !== 'job');
 
+const label = (group) => groups.find((g) => g.key === group).label;
 const row = (p) => ({
   href: `/work/${p.slug}`, title: p.title, line: p.line, date: p.date, img: p.thumb, group: p.group, pinned: p.pinned,
-  kind: groups.find((g) => g.key === p.group).label,
+  kind: label(p.group),
 });
+// newest first, with the line of the client websites after the projects of its month
+const rows = [...projects.map(row), { ...websites, kind: label(websites.group) }].sort((a, b) => b.date.localeCompare(a.date));
 const pinned = projects.filter((p) => p.pinned);
 const years = [...new Set(projects.map((p) => p.date.slice(0, 4)))];
 ---
@@ -46,7 +47,7 @@ const years = [...new Set(projects.map((p) => p.date.slice(0, 4)))];
     {years.map((y) => (
       <section data-year={y}>
         <h2 class="sep">{y}</h2>
-        <Rows items={projects.filter((p) => p.date.startsWith(y)).map(row)} />
+        <Rows items={rows.filter((r) => r.date.startsWith(y))} />
       </section>
     ))}
     <p class="none" id="none" hidden>Nothing found.</p>
