@@ -1,0 +1,24 @@
+<!doctype html><meta charset=utf-8><link rel=stylesheet href=base.css><style>
+:root{--bg:#cdd9ff;--ink:#0d1538}
+.s{top:474px;height:420px;background:#fff;box-shadow:0 28px 70px #1a2a6a33;padding:30px 34px;overflow:hidden}
+.k{font:600 24px 'Geist Mono';color:#66709a;display:flex;align-items:center;gap:12px}
+.k i{width:22px;height:22px;border-radius:50%;border:5px solid #1a9c56}
+.s h2{font:700 39px/1.18 'Bricolage Grotesque';letter-spacing:-.02em;margin-top:20px}
+.s p{font-size:26px;line-height:1.4;color:#4c557c;margin-top:16px}
+.d{background:#0d1420;color:#e8edf5;box-shadow:0 34px 80px #1a2a6a66}
+.r{margin-top:22px;border-radius:16px;padding:16px 22px 18px;background:#182234}
+.r span{display:block;font:500 22px 'Geist Mono';color:#93a1b7}.r b{display:flex;justify-content:space-between;font:600 25px 'Geist Mono';margin-top:9px;align-items:center}
+.r em{font:800 32px 'Bricolage Grotesque';border-radius:10px;padding:3px 16px 6px;color:#fff}
+.m{display:inline-flex;gap:12px;margin-top:26px;background:#7a4be0;color:#fff;border-radius:99px;padding:11px 28px;font-size:29px;font-weight:650}
+.a{position:absolute;top:656px;width:56px;height:56px;border-radius:50%;background:var(--ink);color:#fff;font:700 30px/54px Geist;text-align:center;z-index:2}
+</style>
+<div class=name>issue-triage</div>
+<h1>An AI fixes the issue.<br>A test proves it.</h1>
+<p class=sub>No proof, no merge: the new test must fail before the fix and pass after.</p>
+<div class="card s" style="left:80px;width:410px"><div class=k><i></i>Issue #41</div><h2>Logs are lost when the job is stopped</h2><p>Opened by you,<br>labelled “ready”</p></div>
+<div class=a style="left:486px">→</div>
+<div class="card s d" style="left:536px;width:528px"><div class=k style="color:#93a1b7">test_stop_keeps_logs</div>
+<div class=r><span>before the fix</span><b>1 failed<em style="background:#ff4d42">FAIL</em></b></div>
+<div class=r><span>after the fix</span><b>1 passed<em style="background:#1a9c56">PASS</em></b></div></div>
+<div class=a style="left:1060px">→</div>
+<div class="card s" style="left:1110px;width:410px"><div class=k>Pull request #42</div><h2>Keep the logs when the job is stopped</h2><p>Read by a second model</p><div class=m>✓ Merged</div></div>

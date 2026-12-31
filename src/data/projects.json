@@ -189,6 +189,32 @@
     "more": []
   },
   {
+    "slug": "issue-triage",
+    "title": "issue-triage",
+    "line": "Fixes GitHub issues, with a test as proof.",
+    "date": "2026-12",
+    "group": "open",
+    "kind": "Open source",
+    "role": "Author · MIT",
+    "url": "https://github.com/mahdidaemon/issue-triage",
+    "thumb": "/work/issue-triage-cover.webp",
+    "thumbAlt": "An AI fixes the issue, a test proves it: an open issue, a test that fails before the fix and passes after, then a merged pull request",
+    "description": "It sorts the open issues of a GitHub repository, then an AI agent fixes the ones you marked ready inside a sandbox. Each fix needs a new test that fails on the old code and passes on the new one, then a review by another model. Works with the agent or the model you choose, local or in the cloud, and writes nothing to GitHub until you allow it. In December it opened 97 pull requests on my public repositories: 47 were merged, 48 were closed without a merge.",
+    "media": [
+      {
+        "label": "What is running, blocked and merged (demo data)",
+        "src": "/portfolio/issue-triage.webp"
+      }
+    ],
+    "tags": [
+      "Python",
+      "Coding agents",
+      "Sandbox",
+      "GitHub"
+    ],
+    "more": []
+  },
+  {
     "slug": "account-state-check",
     "title": "account-state-check",
     "line": "AI agents test your app, a SQL query decides.",
