@@ -225,12 +225,7 @@
     "thumb": "/work/skill-router-cover.webp",
     "thumbAlt": "Your agent has 100 skills, load the right two: the words search console and ticket in a prompt light up the seo and create-issue skills",
     "description": "A Claude Code hook that names the skills a prompt needs, from rules written in your own words, and a bench that replays your own sessions to measure it. On my setup, the share of needed skills loaded went from 57% to 84% on prompts the rules were never tuned on, for about 150 tokens and 20 ms per prompt.",
-    "media": [
-      {
-        "label": "The write-up",
-        "src": "/blog/claude-skills-that-actually-load.webp"
-      }
-    ],
+    "media": [],
     "tags": [
       "Python",
       "Claude Code hooks",
