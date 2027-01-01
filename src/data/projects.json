@@ -556,7 +556,7 @@
     "built": [
       "The cable: 6.66 GB/s to the card and 6.58 GB/s back, measured on PCIe Gen4 x4. Repairing a faulty 1.1 GB/s link made prompt reading 4.7 times faster, and writing only 7 to 15% faster.",
       "8 GB: prompts read at about 390 tokens per second, 55 in prose, 82 when rewriting a file, with a 64k context.",
-      "20 GB: prompts read at about 2,000 tokens per second, 110 in prose, 166 in new code, 204 when rewriting a file, with a 262k context.",
+      "20 GB: prompts read at about 2,000 tokens per second, 110 in prose, 166 in new code, 187 when rewriting the same file, with a 262k context. The first 700 tokens of a rewrite ran at 204.",
       "On 8 GB, STRATA_PREFILL_CPU_SHARE=1 is required: without it, prompts are read at about 140 tokens per second instead of 390. On 20 GB it is never slower and writes 2 to 8% faster.",
       "On 20 GB, --prefill 16384 reads prompts 28 to 47% faster than the automatic value, and the MTP draft head writes 37 to 51% faster."
     ],
@@ -577,7 +577,7 @@
         "href": "https://github.com/mahdidaemon/strata-flash-next-egpu/blob/main/rtx-3060-ti-8gb/README.md"
       },
       {
-        "label": "Every other model tested on this machine",
+        "label": "Other models tested on this machine",
         "href": "https://github.com/mahdidaemon/local-inference/blob/main/benchmarks/README.md"
       }
     ]
