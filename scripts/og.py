@@ -8,7 +8,9 @@
     ./scripts/og.py            # rebuilds public/og/home.png, public/og/*.png and og/work/<slug>.png
     ./scripts/og.py home cv    # rebuilds only the cards named (home, cv, harness, work/<slug>)
 
-Each card is scripts/og-card.html filled with the page's title and its real images (captures, CV pages), rendered in headless Chrome. The home card (public/og/home.png) comes from scripts/og.html.
+A project's card is its cover, whole, in the middle (1008×630): LinkedIn crops its Projects thumbnails to that 16:10 part. The sides
+take the colours of the cover's edges. The other cards are scripts/og-card.html filled with the page's title and its real
+images (CV pages), rendered in headless Chrome. The home card (public/og/home.png) comes from scripts/og.html.
 A changed image needs a new URL (the page bumps its ?v=): platforms cache share images by URL.
 Run it again after adding or renaming a project.
 """
@@ -16,7 +18,7 @@ import json, sys
 from pathlib import Path
 from urllib.parse import quote
 
-from PIL import Image
+from PIL import Image, ImageFilter, ImageOps
 
 sys.path.insert(0, str(Path(__file__).parent))
 from shoot import shoot
@@ -25,14 +27,26 @@ ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "public" / "og"
 
 
+def projects():
+    return {f"work/{p['slug']}": ROOT / "public" / p["thumb"].lstrip("/")
+            for p in json.loads((ROOT / "src/data/projects.json").read_text()) if not p.get("hidden")}
+
+
+def project_card(name, cover):
+    im = ImageOps.fit(Image.open(cover).convert("RGB"), (1008, 630), Image.LANCZOS)
+    card = Image.new("RGB", (1200, 630))
+    for x, edge in ((0, 0), (1104, 1004)):
+        side = im.crop((edge, 0, edge + 4, 630)).resize((1, 630)).filter(ImageFilter.GaussianBlur(6)).resize((96, 630))
+        card.paste(side, (x, 0))
+    card.paste(im, (96, 0))
+    dst = OUT / f"{name}.png"
+    dst.parent.mkdir(parents=True, exist_ok=True)
+    card.quantize(256, dither=Image.Dither.FLOYDSTEINBERG).save(dst, optimize=True)
+    print(f"{name:42} cover  {dst.stat().st_size // 1024} KB")
+
+
 def cards():
     p = "/public"
-    for pr in json.loads((ROOT / "src/data/projects.json").read_text()):
-        if not pr.get("hidden"):
-            yield f"work/{pr['slug']}", {
-                "eyebrow": "moubarak.dev", "title": pr["title"], "sub": pr["line"], "foot": "El Mahdi Moubarak", "textWidth": 520,
-                "images": [{"src": p + pr["thumb"], "w": 540, "x": 624, "y": 146, "r": 0}],
-            }
     yield "cv", {
         "eyebrow": "moubarak.dev/cv", "title": "Curriculum vitae",
         "sub": "Software & AI Engineer · Full\u2011Stack, LLM\u00a0Systems, Agents. PDF in English and French.",
@@ -63,8 +77,15 @@ def render(items, home=True):
 
 def main():
     names = set(sys.argv[1:])
+    covers = projects()
+    for n in covers:
+        if not names or n in names:
+            project_card(n, covers[n])
     if not names:
         return render(list(cards()))
+    names -= covers.keys()
+    if not names:
+        return
     items = [(n, c) for n, c in cards() if n in names]
     unknown = names - {n for n, _ in items} - {"home"}
     if unknown:
