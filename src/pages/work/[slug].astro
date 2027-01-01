@@ -38,8 +38,10 @@ const related = projects.filter((o) => o.group === p.group && o !== p && !o.unli
     {p.media.map((m) => (
       <figure>
         {/\.mp4$/.test(m.src)
-          ? <video src={m.src} poster={m.poster} autoplay={m.autoplay} controls muted loop playsinline preload="none" aria-label={m.label}></video>
-          : <a href={m.src}><img src={m.src} alt={`${p.title}: ${m.label}`} loading="lazy" decoding="async" /></a>}
+          ? <video src={m.src} poster={m.poster} data-night={m.night} data-night-poster={m.nightPoster} autoplay={m.autoplay} controls muted loop playsinline preload="none" aria-label={m.label}></video>
+          : [m.src, m.night].filter(Boolean).map((src, i) => (
+              <a href={src} class={m.night && (i ? 'night' : 'day')}><img src={src} alt={`${p.title}: ${m.label}`} loading="lazy" decoding="async" /></a>
+            ))}
         <figcaption>{m.label}</figcaption>
       </figure>
     ))}
@@ -51,6 +53,21 @@ const related = projects.filter((o) => o.group === p.group && o !== p && !o.unli
     </>
   )}
   <script is:inline>
+    // a film with a dark version follows the dark mode button, from where it was
+    (function (d) {
+      var films = [].map.call(document.querySelectorAll('video[data-night]'), function (v) { return { v: v, day: [v.getAttribute('src'), v.poster], night: [v.dataset.night, v.dataset.nightPoster] }; });
+      function dress() {
+        films.forEach(function (f) {
+          var v = f.v, to = d.dataset.theme === 'dark' ? f.night : f.day, at = v.currentTime, on = !v.paused;
+          if (v.getAttribute('src') === to[0]) return;
+          v.poster = to[1]; v.src = to[0];
+          if (at) v.currentTime = at;
+          if (on) v.play().catch(function () {});
+        });
+      }
+      dress();
+      if (films.length) new MutationObserver(dress).observe(d, { attributeFilter: ['data-theme'] });
+    })(document.documentElement);
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) document.querySelectorAll('video[autoplay]').forEach(function (v) { v.autoplay = false; v.pause(); });
   </script>
 </Layout>

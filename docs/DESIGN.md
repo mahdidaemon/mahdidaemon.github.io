@@ -23,7 +23,9 @@ Refonte du 2026-12-31, « à la levels.io ». Ce fichier dit ce qui est voulu, p
 - Images de présentation des projets : nom, une phrase, le produit en action, d'un coup d'œil. Une page HTML par image dans
   `scripts/project-covers/`, rendue par `./scripts/project-covers.py [nom]` vers `public/work/<nom>-cover.webp`. Les boules à
   yeux sont réservées à Browsie.
-- Films de Browsie (`public/portfolio/browsie-demo.mp4`, `browsie-swarm.mp4`) : 60 images par seconde, sur une boutique inventée.
+- Films et captures de Browsie (`public/portfolio/browsie-*-day.*` et `-night.*`) : sur des boutiques inventées, l'appli en clair et en sombre.
+  Dans `projects.json`, `night` (et `nightPoster` pour un film) donne la version que la page montre en mode sombre.
+  Image refaite = nouveau nom de fichier (Cloudflare garde l'ancienne 4 h).
 
 - Vignettes projet : `python3 scripts/thumbs.py` construit `public/work/<slug>.webp` (1600×1000) à partir des
   sources listées dans le script. Capture entière, coins arrondis, ombre, fond teinté tiré du bord de l'image

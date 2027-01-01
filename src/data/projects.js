@@ -27,9 +27,11 @@ for (const p of list) {
   if (Boolean(p.problem) !== Boolean(p.built?.length)) say('"problem" and "built" go together');
   if (p.video && !p.poster) say('a "video" needs a "poster"');
   for (const m of p.media) if (!m.src || !m.label) say('each "media" needs a "label" and a "src"');
+  // "night": the same picture or film for the dark mode of the site
+  for (const m of p.media) if (m.poster && Boolean(m.night) !== Boolean(m.nightPoster)) say('a film with a "night" needs a "nightPoster"');
   if (!p.hidden && !/^\d{4}-\d{2}$/.test(p.date ?? '')) say('"date" must look like "2026-03"');
   if (!p.url && !p.status) say('needs a "url", or a "status" such as "Confidential"');
-  for (const f of [p.thumb, p.video, p.poster, ...p.media.flatMap((m) => [m.src, m.poster])]) if (f && !existsSync(`public${f}`)) say(`public${f} does not exist`);
+  for (const f of [p.thumb, p.video, p.poster, ...p.media.flatMap((m) => [m.src, m.poster, m.night, m.nightPoster])]) if (f && !existsSync(`public${f}`)) say(`public${f} does not exist`);
 }
 if (errors.length) throw new Error(`projects.json:\n  ${errors.join('\n  ')}`);
 

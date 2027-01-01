@@ -71,8 +71,8 @@
     "url": "https://github.com/mahdidaemon/browsie",
     "thumb": "/work/browsie-dunes-cover.webp",
     "thumbAlt": "You say it. Browsie does the clicking. Browsie, an orange ball with two eyes, stands on a dune in front of a listing it has filled in",
-    "video": "/portfolio/browsie-phone.mp4",
-    "poster": "/portfolio/browsie-phone.webp",
+    "video": "/portfolio/browsie-login-day.mp4",
+    "poster": "/portfolio/browsie-login-day.webp",
     "problem": "An AI gets stuck where the web wants a human: a login, a code, a captcha, the last click before something is sent.",
     "built": [
       "You sign in once per site, on your own computer. Two accounts of one site never share a browser",
@@ -84,22 +84,28 @@
     "media": [
       {
         "label": "A task at work: the request on the left, the live page on the right (sample data)",
-        "src": "/portfolio/browsie-chat.webp"
+        "src": "/portfolio/browsie-task-day.webp",
+        "night": "/portfolio/browsie-task-night.webp"
       },
       {
         "label": "The linked accounts, grouped by client (sample data)",
-        "src": "/portfolio/browsie-accounts.webp"
+        "src": "/portfolio/browsie-linked-day.webp",
+        "night": "/portfolio/browsie-linked-night.webp"
       },
       {
         "label": "A site wants a login: the page opens on the phone, you sign in, and the task goes on",
-        "src": "/portfolio/browsie-phone.mp4",
-        "poster": "/portfolio/browsie-phone.webp",
+        "src": "/portfolio/browsie-login-day.mp4",
+        "poster": "/portfolio/browsie-login-day.webp",
+        "night": "/portfolio/browsie-login-night.mp4",
+        "nightPoster": "/portfolio/browsie-login-night.webp",
         "autoplay": true
       },
       {
         "label": "A real read of 89 pages, up to 50 at once, on a shop set up for this film. Parts are sped up",
-        "src": "/portfolio/browsie-swarm.mp4",
-        "poster": "/portfolio/browsie-swarm.webp",
+        "src": "/portfolio/browsie-fifty-day.mp4",
+        "poster": "/portfolio/browsie-fifty-day.webp",
+        "night": "/portfolio/browsie-fifty-night.mp4",
+        "nightPoster": "/portfolio/browsie-fifty-night.webp",
         "autoplay": true
       }
     ],
