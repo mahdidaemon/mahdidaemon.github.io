@@ -62,30 +62,38 @@
   {
     "slug": "browsie",
     "title": "Browsie",
-    "line": "Runs AI agents on your logged-in accounts.",
+    "line": "Lets your AI use your logged-in accounts.",
     "date": "2026-12",
     "pinned": true,
     "group": "open",
     "kind": "Open source",
     "role": "Author · MIT",
     "url": "https://github.com/mahdidaemon/browsie",
-    "thumb": "/work/browsie-cover.webp",
-    "thumbAlt": "Browsie: an agent lists the lamps of a demo shop, in front of small coloured balls with eyes and a phone waiting for a tap",
-    "video": "/portfolio/browsie-demo.mp4",
-    "poster": "/portfolio/browsie-demo.webp",
-    "problem": "AI agents get stuck where the web wants a human: a login, a code, a captcha, the last click before something is sent.",
+    "thumb": "/work/browsie-accounts-cover.webp",
+    "thumbAlt": "Browsie, an orange ball with two eyes, above a list of signed-in accounts and the listing it is filling in",
+    "video": "/portfolio/browsie-phone.mp4",
+    "poster": "/portfolio/browsie-phone.webp",
+    "problem": "An AI gets stuck where the web wants a human: a login, a code, a captcha, the last click before something is sent.",
     "built": [
-      "One signed-in browser per agent, on your own computer",
-      "An alert on your phone when a site needs you, then the agent carries on",
+      "You sign in once per site, on your own computer. Two accounts of one site never share a browser",
+      "An alert on your phone when a site needs you, then Browsie carries on",
       "One container per task, and a receipt at the end: answer, files, time and cost",
       "Works with Claude Code, OpenCode, Antigravity, Pi or any OpenAI-compatible API"
     ],
-    "description": "You ask in one sentence. The agent works in a copy of its own browser, already signed in to the accounts you chose. Before Post, Send, Buy or Delete, it stops by default and leaves the button to you.",
+    "description": "You link your accounts once, then ask in one sentence. Browsie picks the right account, or asks which one, and does the task in its own browser. Before Post, Send, Buy or Delete, it stops by default and waits for your OK.",
     "media": [
       {
-        "label": "One task from start to finish: the agent works, asks your phone for the login, then brings back the prices",
-        "src": "/portfolio/browsie-demo.mp4",
-        "poster": "/portfolio/browsie-demo.webp",
+        "label": "A task at work: the request on the left, the live page on the right (sample data)",
+        "src": "/portfolio/browsie-chat.webp"
+      },
+      {
+        "label": "The linked accounts, grouped by client (sample data)",
+        "src": "/portfolio/browsie-accounts.webp"
+      },
+      {
+        "label": "A site wants a login: the page opens on the phone, you sign in, and the task goes on",
+        "src": "/portfolio/browsie-phone.mp4",
+        "poster": "/portfolio/browsie-phone.webp",
         "autoplay": true
       },
       {
@@ -93,14 +101,6 @@
         "src": "/portfolio/browsie-swarm.mp4",
         "poster": "/portfolio/browsie-swarm.webp",
         "autoplay": true
-      },
-      {
-        "label": "Agents, each with its own browser (sample data)",
-        "src": "/portfolio/browsie-all-agents.webp"
-      },
-      {
-        "label": "The receipt of a finished task (sample data)",
-        "src": "/portfolio/browsie-receipt.webp"
       }
     ],
     "tags": [
@@ -114,13 +114,13 @@
   {
     "slug": "headcoin",
     "title": "HeadCoin",
-    "line": "One-minute 1v1 football duels, with an onchain mode.",
+    "line": "An onchain football game: 1v1 duels of one minute.",
     "date": "2026-02",
     "group": "mine",
     "kind": "Onchain game",
     "role": "Creator",
     "url": "https://headcoin.io",
-    "thumb": "/work/headcoin.webp",
+    "thumb": "/work/headcoin-cover.webp",
     "thumbAlt": "A HeadCoin match in pixel art: a goal has just been scored in front of a neon wall",
     "video": "/portfolio/headcoin-match.mp4",
     "poster": "/portfolio/headcoin-match.webp",
@@ -128,10 +128,10 @@
     "built": [
       "The server runs the match 60 times a second; players only send key presses",
       "Your own moves show at once, then line up with the server",
-      "Every match can be replayed from its inputs. In the onchain mode its fingerprint is written on Base, so anyone can check the score",
+      "Every match can be replayed from its inputs: that is what makes the onchain score checkable",
       "The shop sells looks only: every character plays the same"
     ],
-    "description": "The whole game: engine, online play, friends, crews, cups, shop and back-office. It runs on Cloudflare, with an onchain mode on Base. Right now the live game is played for training coins.",
+    "description": "In its onchain mode, a fingerprint of each match is written on Base, so anyone can check the score. I built the whole game: engine, online play, friends, crews, cups, shop and back-office. Right now the live game is played for training coins.",
     "media": [
       {
         "label": "A training match, played by the computer",
@@ -231,7 +231,7 @@
   },
   {
     "slug": "claude-skill-router",
-    "title": "Claude Skill Router",
+    "title": "skill-router",
     "line": "Loads the right skills for each prompt.",
     "date": "2026-11",
     "group": "open",
@@ -548,7 +548,7 @@
   },
   {
     "slug": "strata",
-    "title": "Strata on an OCuLink eGPU",
+    "title": "strata-flash-next-egpu",
     "line": "A 180B model on a mini PC, at 110 to 204 tokens per second.",
     "date": "2026-11",
     "group": "open",
@@ -592,7 +592,7 @@
   },
   {
     "slug": "polymarket-up-down-lab",
-    "title": "Polymarket Up/Down Lab",
+    "title": "polymarket-updown-lab",
     "line": "A trading edge, tested on paper: there is none.",
     "date": "2026-07",
     "group": "open",
@@ -652,7 +652,7 @@
   },
   {
     "slug": "llm-bot",
-    "title": "LLM Bot",
+    "title": "llm-bot",
     "line": "An AI assistant for Signal and WhatsApp groups.",
     "date": "2025-08",
     "group": "open",
@@ -797,7 +797,7 @@
   },
   {
     "slug": "hindsight",
-    "title": "Hindsight",
+    "title": "hindsight",
     "line": "Claude Code plugin that gives the agent a memory of every past session.",
     "group": "open",
     "hidden": true,

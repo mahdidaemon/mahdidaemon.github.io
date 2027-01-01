@@ -81,7 +81,7 @@ export const aiApproach = {
     {
       title: 'Measure before believing',
       text: "Models give different answers to the same prompt, and backtests overstate results. I repeat each test many times, test out of sample and try to break a result before I trust it. My Polymarket research found no tradable edge; the repository publishes the method and the results.",
-      proof: { label: 'Polymarket Up/Down Lab', href: 'https://github.com/mahdidaemon/polymarket-updown-lab' },
+      proof: { label: 'polymarket-updown-lab', href: 'https://github.com/mahdidaemon/polymarket-updown-lab' },
     },
     {
       title: 'Put each correction where the next session reads it',
