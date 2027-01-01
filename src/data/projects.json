@@ -109,7 +109,12 @@
       "Containers",
       "Self-hosted"
     ],
-    "more": []
+    "more": [
+      {
+        "label": "Open browsie.dev",
+        "href": "https://browsie.dev"
+      }
+    ]
   },
   {
     "slug": "headcoin",
