@@ -27,8 +27,6 @@ a:hover, article p a, article li a { text-decoration: underline; text-underline-
 .opts p { margin: 0 0 0.15rem; }
 .opts [aria-current] { color: var(--heading); font-weight: 700; }
 html:not(.js) .opts { display: none; }
-.search { display: block; width: 100%; margin: 1.8rem 0 1.4rem; padding: 1rem 1.2rem; border: 1px solid var(--link); border-radius: 6px; background: var(--bg); color: var(--text); font: inherit; font-size: 0.95rem; }
-[data-theme='dark'] .search { border-color: var(--line); }
 
 /* welcome screen */
 .intro { display: flex; flex-direction: column; min-height: 100vh; min-height: 100svh; }
@@ -67,7 +65,15 @@ html:not(.js) .opts { display: none; }
 .rows .line { display: block; line-height: 1.45; }
 .rows .kind { flex: none; }
 .rows li:hover img { opacity: 0.75; }
-.none { color: var(--soft); }
+
+/* the two main projects, with a large picture */
+.show { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; margin: 0; padding: 0; list-style: none; }
+.show li { position: relative; }
+.show img { display: block; width: 100%; height: auto; margin-bottom: 0.6rem; border-radius: 6px; background: var(--line); }
+.show a { font-size: 1.05rem; font-weight: 700; }
+.show a::after { content: ''; position: absolute; inset: 0; }
+.show .line { display: block; color: var(--soft); font-size: 0.85rem; line-height: 1.45; }
+.show li:hover img { opacity: 0.85; }
 
 /* the same list as cards */
 .cards .rows { border-top: 1px solid var(--line); }
@@ -109,10 +115,11 @@ hr { margin: 2.5rem 0; border: 0; border-top: 1px solid var(--line); }
   .wrap { padding-top: 4.75rem; }
   .intro > div { flex-direction: column; gap: 1.25rem; }
   .intro img { width: 9rem; }
+  .show { grid-template-columns: 1fr; }
   .rows time { width: 3.1rem; }
   .rows .kind { display: none; }
   .cards .rows .kind { display: block; }
   .write a:last-child { padding-inline: 1.1rem; }
 }
 @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
-@media print { .opts, .search { display: none; } }
+@media print { .opts { display: none; } }

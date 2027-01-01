@@ -9,9 +9,9 @@
     "kind": "SaaS",
     "role": "Co-Founder & CTO",
     "url": "https://piktechs.com",
-    "thumb": "/work/piktechs.webp",
-    "thumbAlt": "Piktechs on a laptop and a phone: the web app dashboard and a published digital business card",
-    "problem": "A two-week prototype had to become a product that bills: several teams on one database, paid seats, and no way for one account to read another one's data.",
+    "thumb": "/work/piktechs-cover.webp",
+    "thumbAlt": "Piktechs: the card editor on a computer and the list of contacts on a phone (demo data)",
+    "problem": "Several teams share one database and pay per seat, and no account may ever read another one's data. At a trade show, a paper card has to become a contact in seconds.",
     "built": [
       "Team workspaces kept apart by Postgres row-level security",
       "Per-seat Stripe billing, with webhooks and a scheduled reconciliation",
@@ -19,7 +19,16 @@
       "A web app, and an Android app on Google Play from the same code"
     ],
     "description": "NFC and QR cards, lead capture, CRM sync and team workspaces, in one app. Billing and permission changes get a review by a second model and my approval before production.",
-    "media": [],
+    "media": [
+      {
+        "label": "The AI scanner: a paper card becomes a contact (demo data)",
+        "src": "/work/piktechs-scan-cover.webp"
+      },
+      {
+        "label": "On the phone: the published card and its statistics (demo data)",
+        "src": "/work/piktechs-mobile-cover.webp"
+      }
+    ],
     "tags": [
       "React",
       "TypeScript",
@@ -34,7 +43,6 @@
     "title": "KSUR",
     "line": "The web agency I run.",
     "date": "2026-03",
-    "pinned": true,
     "group": "mine",
     "kind": "Agency",
     "role": "CTO",

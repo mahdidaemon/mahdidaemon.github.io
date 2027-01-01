@@ -34,7 +34,7 @@ construction avec un message clair.
 | `note` | jamais affiché sur le site, mais **le dépôt est public** : rien de confidentiel |
 
 `group` : `mine` (mes sociétés et produits), `open`, `client` ou `job` (fait dans un poste : absent de la liste, relié depuis « Experience » par `links` dans `profile.js`) ; libellés dans `projects.js`.
-`date` : le mois du début ou de la sortie. `pinned: true` : en haut de l'accueil, sous « Pinned ».
+`date` : le mois du début ou de la sortie. `pinned: true` : en haut de l'accueil, sous « Pinned », avec sa grande image (Browsie et Piktechs ; deux, pas plus).
 `line` : 48 caractères au plus, pour tenir sur une ligne. `thumb` : 1600×1000. Sept projets ont leur image composée dans `scripts/project-covers/<nom>.html` : changer le texte, puis `./scripts/project-covers.py <nom>`. Image refaite : lui donner un nouveau nom de fichier, Cloudflare garde l'ancienne 4 heures.
 Ensuite `./scripts/og.py work/<slug>` fait l'image de partage, et la fiche EN/FR de `/kit` suit dans le même commit.
 

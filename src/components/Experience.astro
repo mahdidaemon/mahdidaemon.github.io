@@ -20,7 +20,7 @@ const pdf = (l: string) => `/cv-${l}.pdf?v=${createHash('md5').update(readFileSy
       <summary>
         <span class="when">{years(exp.period)}</span>
         <img class="logo" src={`/logos/square/${exp.logo}.webp`} alt="" width="48" height="48" loading="lazy" decoding="async" />
-        <span><strong>{exp.company}</strong><span class="line">{exp.role}</span></span>
+        <span><strong>{exp.company}</strong><span class="line">{exp.role}</span>{exp.proof && <span class="line proof">{exp.proof}</span>}</span>
       </summary>
       <article>
         <p class="small">{exp.period} · {exp.location}</p>
@@ -58,6 +58,7 @@ const pdf = (l: string) => `/cv-${l}.pdf?v=${createHash('md5').update(readFileSy
   .when { flex: none; width: 5.4rem; color: var(--soft); font-size: 0.85rem; white-space: nowrap; font-variant-numeric: tabular-nums; }
   summary .logo { flex: none; width: 48px; height: 48px; margin: 0; border-radius: 6px; }
   .line { display: block; color: var(--soft); font-size: 0.85rem; line-height: 1.45; }
+  .proof { color: var(--text); }
   article { padding: 0.4rem 0 1rem 6.4rem; font-size: 0.95rem; }
   .jobs + .links { margin-top: 1.2rem; }
   dl { display: grid; grid-template-columns: 5.4rem 1fr; gap: 0.8rem 1rem; margin: 0 0 2.5rem; }

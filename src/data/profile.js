@@ -151,6 +151,7 @@ export const services = [
 
 // Experiences: the English text of his LinkedIn profile (2027-01-01), word for word (minus the web addresses in the KSUR line); a change goes to both. Light markup, rendered by Experience.astro on the home page: **bold** for a key phrase,
 // ==text== for a result (accent colour). The knowledge base keeps ** and drops ==.
+// `proof`: one line seen without opening the job, a fact already in its text (or a quote from `testimonials`).
 // `logo`: square picture in public/logos/square. `url` links the company name; `links` are the proofs shown under the role (case studies, store, testimonial).
 export const experiences = [
   {
@@ -197,6 +198,7 @@ export const experiences = [
     url: "https://www.driveco.com",
     role: "AI Trainer",
     period: "Jun 2026 – Jul 2026",
+    proof: "“Technical depth and a very practical mindset”, says its HR director",
     location: "Paris (Hybrid)",
     summary: "**Two corporate AI workshops** (\"Make AI work for you\"), in French and English, for DRIVECO's business teams (EV charging operator).",
     achievements: [
@@ -214,6 +216,7 @@ export const experiences = [
     url: "https://www.boardofcyber.io",
     role: "Full-Stack Engineer",
     period: "Mar 2023 – Feb 2026",
+    proof: "A cyber-rating SaaS used by 200+ organizations",
     location: "Paris (Remote)",
     summary: "Mostly front-end, in a **20-engineer team** on Security Rating®, a SaaS cyber-rating platform used by ==200+ organizations== (client platform, back office and manager office).",
     achievements: [
@@ -229,6 +232,7 @@ export const experiences = [
     url: "https://www.linkedin.com/company/altao---recherche-developpement-marketing-sante",
     role: "Full-Stack & AI Engineer",
     period: "Sep 2021 – Sep 2022",
+    proof: "Sole engineer, 5,000+ hospital documents processed",
     location: "Lille (On-site)",
     summary: "**Sole software engineer** on a medical platform helping hospitals correct discharge summaries (==5,000+ documents processed==, estimated ==~€700k/year== potential value on one hospital's historical data).",
     achievements: [
