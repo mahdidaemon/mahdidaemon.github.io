@@ -168,9 +168,9 @@
     "kind": "Mobile App",
     "role": "Co-Founder & CTO",
     "url": "https://amazzool.com/en/",
-    "thumb": "/work/amazzool.webp",
-    "thumbAlt": "Amazzool Google Play banner: buy and sell in Sudan, with the app home screen and a Cairo to Port Sudan delivery route",
-    "description": "Marketplace app for Sudan and its diaspora, from Nile Intelligence, which I co-founded and where I built the whole product: listings for goods, homes, vehicles and services, travelers who carry parcels between cities, in-app chat and a moderation back-office. Arabic first (right to left) and English, with search that finds Arabic words however they are spelled. Every access rule sits in Postgres row-level security and is tested per role. The web app is live; the Android app is in Google Play testing before the public launch.",
+    "thumb": "/work/amazzool-cover.webp",
+    "thumbAlt": "Amazzool, a marketplace app for Sudan and its diaspora: its home screen, and a traveler offering to carry parcels from Cairo to Port Sudan",
+    "description": "Marketplace app for Sudan and its diaspora, from Nile Intelligence, which I co-founded and where I built the whole product: listings for goods, homes, vehicles and services, travelers who carry parcels between cities, in-app chat and a moderation back-office. Arabic first (right to left) and English, with search that finds Arabic words however they are spelled. Every access rule sits in Postgres row-level security and is tested per role. The web app is live, and the Android app is on Google Play.",
     "media": [
       {
         "label": "Screens",

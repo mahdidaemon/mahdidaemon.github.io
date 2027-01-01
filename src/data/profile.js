@@ -186,7 +186,7 @@ export const experiences = [
     summary: "Technical lead at a digital agency for SMBs, partnering with THE ICON in Belgium.",
     achievements: [
       "Lead **architecture, delivery, and self-hosted infrastructure** across client projects (web apps, mobile apps, CRMs, automations, and technical SEO/GEO).",
-      "Designed and built **Amazzool**, a mobile marketplace for Sudan and its diaspora, before its public launch.",
+      "Designed and built **Amazzool**, a mobile marketplace for Sudan and its diaspora, live on Google Play.",
       "Built a reusable **AI agent harness** and automation layer to handle routine maintenance, ops, and delivery.",
     ],
     links: [{ label: "See Amazzool", href: "/work/amazzool" }],
