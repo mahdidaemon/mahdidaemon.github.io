@@ -11,7 +11,7 @@
     "url": "https://piktechs.com",
     "thumb": "/work/piktechs-cover.webp",
     "thumbAlt": "Piktechs: the card editor on a computer and the list of contacts on a phone (demo data)",
-    "problem": "Several teams share one database and pay per seat, and no account may ever read another one's data. At a trade show, a paper card has to become a contact in seconds.",
+    "problem": "Teams have to share one database without any account reading another one's data, and billing has to follow the number of seats. At a trade show, a paper card has to become a contact on the spot.",
     "built": [
       "Team workspaces kept apart by Postgres row-level security",
       "Per-seat Stripe billing, with webhooks and a scheduled reconciliation",

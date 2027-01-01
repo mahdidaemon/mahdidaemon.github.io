@@ -198,7 +198,7 @@ export const experiences = [
     url: "https://www.driveco.com",
     role: "AI Trainer",
     period: "Jun 2026 – Jul 2026",
-    proof: "“Technical depth and a very practical mindset”, says its HR director",
+    proof: "“Technical depth and a very practical mindset”, says its Chief People Officer",
     location: "Paris (Hybrid)",
     summary: "**Two corporate AI workshops** (\"Make AI work for you\"), in French and English, for DRIVECO's business teams (EV charging operator).",
     achievements: [
