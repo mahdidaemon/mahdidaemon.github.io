@@ -18,6 +18,8 @@ export default defineConfig({
     // one page for all the work since the December 2026 redesign; the old address is on Malt, Upwork and LinkedIn
     '/portfolio': '/#projects',
     '/work/local-ai-harness': '/work/agent-harness',
+    // the repository took the name of its web page on 2027-01-01
+    '/work/issue-triage': '/work/agent-loop',
     // the blog and the case studies went offline on 2027-01-01 (last version: git tag blog-archive); each address leads to its project
     '/blog': '/#projects',
     '/blog/a-180b-model-in-a-shoebox': '/work/strata',
