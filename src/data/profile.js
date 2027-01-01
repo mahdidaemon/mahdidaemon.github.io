@@ -151,13 +151,14 @@ export const services = [
 
 // Experiences, in the CV's order. Light markup, rendered by Experience.astro on the home page: **bold** for a key phrase,
 // ==text== for a result (accent colour). The knowledge base keeps ** and drops ==.
-// `url` links the company name; `links` are the proofs shown under the role (case studies, store, testimonial).
+// `logos`: square pictures in public/logos/square. `url` links the company name; `links` are the proofs shown under the role (case studies, store, testimonial).
 export const experiences = [
   {
     // 2026-12-19: Piktechs and KSUR grouped in one block for recruiters (one story since March 2026
     // rather than four parallel jobs); each keeps its own title in `ventures`. LinkedIn (kit) keeps separate positions.
     // 2026-12-31 (Mehdi): EMM is not shown any more, and Amazzool is a project of KSUR.
     company: "Own ventures",
+    logos: ["piktechs", "ksur"],
     role: "Founder & CTO",
     period: "Mar 2026 – Present",
     location: "France · Remote",
@@ -200,6 +201,7 @@ export const experiences = [
   },
   {
     company: "DRIVECO",
+    logos: ["driveco"],
     url: "https://www.driveco.com",
     role: "AI Trainer",
     period: "Jun 2026 – Jul 2026",
@@ -214,6 +216,7 @@ export const experiences = [
   },
   {
     company: "Board of Cyber",
+    logos: ["board-of-cyber"],
     url: "https://www.boardofcyber.io",
     role: "Full-Stack Engineer",
     period: "Mar 2023 – Feb 2026",
@@ -227,6 +230,7 @@ export const experiences = [
   },
   {
     company: "ALTAO Santé",
+    logos: ["altao"],
     url: "https://www.linkedin.com/company/altao---recherche-developpement-marketing-sante",
     role: "Full-Stack & AI Engineer",
     period: "Sep 2021 – Sep 2022",
@@ -242,6 +246,7 @@ export const experiences = [
   },
   {
     company: "Deuspi",
+    logos: ["deuspi"],
     url: "https://www.linkedin.com/company/deuspi/",
     role: "Mobile Software Engineer",
     period: "Mar 2021 – Jun 2021",
@@ -256,6 +261,7 @@ export const experiences = [
   },
   {
     company: "Worldline",
+    logos: ["worldline"],
     url: "https://worldline.com",
     role: "Full-Stack Engineer",
     period: "Apr 2019 – Aug 2019",
@@ -272,6 +278,7 @@ export const education = [
   {
     degree: "Engineering Degree (Master's level) in CS, Networks & Telecoms",
     school: "IMT Nord Europe",
+    logos: ["imt-nord-europe"],
     period: "2017 – 2022",
     detail: "Lille, France.",
   },

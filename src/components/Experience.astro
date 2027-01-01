@@ -19,6 +19,7 @@ const pdf = (l: string) => `/cv-${l}.pdf?v=${createHash('md5').update(readFileSy
     <details>
       <summary>
         <span class="when">{years(exp.period)}</span>
+        <span class:list={["logo", { two: exp.logos.length > 1 }]}>{exp.logos.map((l) => <img src={`/logos/square/${l}.webp`} alt="" width="48" height="48" loading="lazy" decoding="async" />)}</span>
         <span><strong>{exp.company}</strong><span class="line">{exp.role}{exp.ventures && `: ${exp.ventures.map((v) => v.name).join(', ')}`}</span></span>
       </summary>
       <article>
@@ -42,11 +43,11 @@ const pdf = (l: string) => `/cv-${l}.pdf?v=${createHash('md5').update(readFileSy
     </details>
   ))}
   <details>
-    <summary><span class="when">{years(education[0].period)}</span><span><strong>{education[0].school}</strong><span class="line">{education[0].degree}</span></span></summary>
+    <summary><span class="when">{years(education[0].period)}</span><span class:list={["logo", { two: education[0].logos.length > 1 }]}>{education[0].logos.map((l) => <img src={`/logos/square/${l}.webp`} alt="" width="48" height="48" loading="lazy" decoding="async" />)}</span><span><strong>{education[0].school}</strong><span class="line">{education[0].degree}</span></span></summary>
     <article><ul>{education.map((e) => <li>{e.degree}, {e.school} ({e.detail.replace(/\.$/, '')}), {e.period}</li>)}</ul></article>
   </details>
   <details>
-    <summary><span class="when"></span><span><strong>Skills</strong><span class="line">{techGroups.map((g) => g.label).join(', ')}</span></span></summary>
+    <summary><span class="when"></span><span class="logo"></span><span><strong>Skills</strong><span class="line">{techGroups.map((g) => g.label).join(', ')}</span></span></summary>
     <article><ul>{techGroups.map((g) => <li><strong>{g.label}:</strong> {g.items.join(', ')}</li>)}<li><strong>Languages:</strong> {identity.languages.en}</li></ul></article>
   </details>
 </div>
@@ -56,13 +57,17 @@ const pdf = (l: string) => `/cv-${l}.pdf?v=${createHash('md5').update(readFileSy
 <dl>{interests.map((i) => <><dt>{i.title}</dt><dd>{i.detail}</dd></>)}</dl>
 
 <style>
-  summary { display: flex; align-items: baseline; gap: 1rem; padding: 0.45rem 0; cursor: pointer; list-style: none; }
+  summary { display: flex; align-items: center; gap: 1rem; padding: 0.45rem 0; cursor: pointer; list-style: none; }
   summary::-webkit-details-marker { display: none; }
   summary::after { content: '+'; margin-left: auto; color: var(--soft); }
   [open] > summary::after { content: '−'; }
   summary strong { color: var(--link); }
   summary:hover strong { text-decoration: underline; text-underline-offset: 0.15em; }
   .when { flex: none; width: 5.4rem; color: var(--soft); font-size: 0.85rem; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .logo { position: relative; flex: none; width: 48px; height: 48px; }
+  .logo img { display: block; width: 100%; height: 100%; border-radius: 6px; }
+  .two img { position: absolute; top: 0; left: 0; width: 32px; height: 32px; }
+  .two img + img { top: auto; left: auto; right: 0; bottom: 0; box-shadow: 0 0 0 2px var(--bg); }
   .line { display: block; color: var(--soft); font-size: 0.85rem; line-height: 1.45; }
   article { padding: 0.4rem 0 1rem 6.4rem; font-size: 0.95rem; }
   h3 { margin-top: 1.4rem; font-size: 1rem; }
@@ -70,5 +75,5 @@ const pdf = (l: string) => `/cv-${l}.pdf?v=${createHash('md5').update(readFileSy
   dl { display: grid; grid-template-columns: 5.4rem 1fr; gap: 0.8rem 1rem; margin: 0 0 2.5rem; }
   dt { color: var(--heading); font-weight: 700; }
   dd { margin: 0; }
-  @media (max-width: 640px) { article { padding-left: 0; } }
+  @media (max-width: 640px) { article { padding-left: 0; } summary { gap: 0.75rem; } .when { width: 4.9rem; } }
 </style>
