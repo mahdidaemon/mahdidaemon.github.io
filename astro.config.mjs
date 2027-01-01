@@ -20,7 +20,7 @@ export default defineConfig({
     '/work/local-ai-harness': '/work/agent-harness',
     // the blog and the case studies went offline on 2027-01-01 (last version: git tag blog-archive); each address leads to its project
     '/blog': '/#projects',
-    '/blog/a-180b-model-in-a-shoebox': '/#projects',
+    '/blog/a-180b-model-in-a-shoebox': '/work/strata',
     '/blog/browser-agents-at-work-jev': '/work/browsie',
     '/blog/case-study-ai-card-scanner': '/work/piktechs',
     '/blog/case-study-jev-check': '/work/account-state-check',
@@ -33,7 +33,7 @@ export default defineConfig({
     '/blog/seven-deadly-sins-of-software': '/#projects',
     '/blog/seven-papers-one-harness': '/harness',
     '/blog/the-great-work-polymarket': '/work/polymarket-up-down-lab',
-    '/blog/then-i-bought-a-gpu': '/#projects',
+    '/blog/then-i-bought-a-gpu': '/work/strata',
     '/blog/the-question-at-the-end': '/#projects',
     '/blog/what-i-kept-telling-claude': '/harness',
   },

@@ -27,7 +27,7 @@ const related = projects.filter((o) => o.group === p.group && o !== p && !o.unli
       <>
         <h2>The problem</h2>
         <p>{p.problem}</p>
-        <h2>What I built</h2>
+        <h2>{p.builtTitle ?? 'What I built'}</h2>
         <ul>{p.built.map((b) => <li>{b}</li>)}</ul>
       </>
     )}

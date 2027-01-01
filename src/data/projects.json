@@ -539,6 +539,50 @@
     "note": "The site keeps three client websites and links to the agency for the rest (2026-12-07); the kit keeps it."
   },
   {
+    "slug": "strata",
+    "title": "Strata on an OCuLink eGPU",
+    "line": "A 180B model on a mini PC, at 110 to 204 tokens per second.",
+    "date": "2026-11",
+    "group": "open",
+    "unlisted": true,
+    "kind": "Benchmark",
+    "role": "Solo · MIT",
+    "url": "https://github.com/mahdidaemon/strata-flash-next-egpu",
+    "thumb": "/work/strata-cover.webp",
+    "thumbAlt": "Tokens per second on the same mini PC: reading a long prompt 390 with an RTX 3060 Ti 8 GB and 1,995 with an RTX 3080 20 GB, rewriting a file 82 and 187, writing prose 55 and 110",
+    "description": "Qwen3.8-Flash-Next has 180 billion parameters, far more than one consumer card can hold. The Strata engine keeps the most used experts on the card and the others in RAM. I ran it on a Ryzen 7 8845HS mini PC with 64 GB of memory and one graphics card in an OCuLink dock, first an RTX 3060 Ti 8 GB, then an RTX 3080 20 GB, and published the settings, the scripts and the raw runs behind the speeds.",
+    "builtTitle": "What I measured",
+    "problem": "I wanted to know what the OCuLink cable and the amount of video memory really change for a large local model, and which settings are worth touching.",
+    "built": [
+      "The cable: 6.66 GB/s to the card and 6.58 GB/s back, measured on PCIe Gen4 x4. Repairing a faulty 1.1 GB/s link made prompt reading 4.7 times faster, and writing only 7 to 15% faster.",
+      "8 GB: prompts read at about 390 tokens per second, 55 in prose, 82 when rewriting a file, with a 64k context.",
+      "20 GB: prompts read at about 2,000 tokens per second, 110 in prose, 166 in new code, 204 when rewriting a file, with a 262k context.",
+      "On 8 GB, STRATA_PREFILL_CPU_SHARE=1 is required: without it, prompts are read at about 140 tokens per second instead of 390. On 20 GB it is never slower and writes 2 to 8% faster.",
+      "On 20 GB, --prefill 16384 reads prompts 28 to 47% faster than the automatic value, and the MTP draft head writes 37 to 51% faster."
+    ],
+    "media": [],
+    "tags": [
+      "Strata",
+      "OCuLink eGPU",
+      "Local LLM",
+      "Benchmark"
+    ],
+    "more": [
+      {
+        "label": "RTX 3080 20 GB: config and results",
+        "href": "https://github.com/mahdidaemon/strata-flash-next-egpu/blob/main/rtx-3080-20gb/README.md"
+      },
+      {
+        "label": "RTX 3060 Ti 8 GB: config and results",
+        "href": "https://github.com/mahdidaemon/strata-flash-next-egpu/blob/main/rtx-3060-ti-8gb/README.md"
+      },
+      {
+        "label": "Every other model tested on this machine",
+        "href": "https://github.com/mahdidaemon/local-inference/blob/main/benchmarks/README.md"
+      }
+    ]
+  },
+  {
     "slug": "polymarket-up-down-lab",
     "title": "Polymarket Up/Down Lab",
     "line": "A trading edge, tested on paper: there is none.",
