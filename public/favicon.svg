@@ -1,4 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
-  <rect width="32" height="32" rx="9" fill="#f6b04a"/>
-  <text x="16" y="17" text-anchor="middle" dominant-baseline="central" font-family="'Arial Black', 'Helvetica Neue', Arial, sans-serif" font-weight="900" font-size="15" letter-spacing="-1" fill="#1d1712">EM</text>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="7" fill="#a4481f"/><path d="M6.5 25V7h5L16 15.2 20.5 7h5v18h-4.8V15.6L17.6 21h-3.2l-3.1-5.4V25z" fill="#fffaf0"/></svg>
