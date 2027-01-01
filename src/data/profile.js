@@ -151,57 +151,49 @@ export const services = [
 
 // Experiences, in the CV's order. Light markup, rendered by Experience.astro on the home page: **bold** for a key phrase,
 // ==text== for a result (accent colour). The knowledge base keeps ** and drops ==.
-// `logos`: square pictures in public/logos/square. `url` links the company name; `links` are the proofs shown under the role (case studies, store, testimonial).
+// `logo`: square picture in public/logos/square. `url` links the company name; `links` are the proofs shown under the role (case studies, store, testimonial).
 export const experiences = [
   {
-    // 2026-12-19: Piktechs and KSUR grouped in one block for recruiters (one story since March 2026
-    // rather than four parallel jobs); each keeps its own title in `ventures`. LinkedIn (kit) keeps separate positions.
-    // 2026-12-31 (Mehdi): EMM is not shown any more, and Amazzool is a project of KSUR.
-    company: "Own ventures",
-    logos: ["piktechs", "ksur"],
-    role: "Founder & CTO",
+    // 2027-01-01 (Mehdi): Piktechs and KSUR each have their line, seen at once (they were grouped under "Own ventures").
+    // The CV PDFs keep the group: both names already show there.
+    company: "Piktechs",
+    logo: "piktechs",
+    url: "https://piktechs.com",
+    role: "Co-Founder & CTO",
     period: "Mar 2026 – Present",
     location: "France · Remote",
-    summary: "Since March 2026 I build my own products, as co-founder and CTO, and run the technical side of a web agency.",
+    summary: "B2B SaaS for field sales teams, in production: digital business cards (NFC/QR), lead capture, CRM sync and team workspaces.",
     achievements: [
-      "**Browsie**, my open-source task runner: it runs AI browser agents on accounts that stay signed in, and hands over to me for logins and 2FA.",
+      "**Designed the architecture and took it to production**: multi-tenant workspaces isolated by **Postgres row-level security**, web app and **Android app on Google Play**.",
+      "**Live Stripe billing** with per-seat team plans and a customer portal: webhooks, plus a **daily reconciliation** that re-reads every live subscription to catch missed events.",
+      "**AI business-card scanner** with per-user quotas, a fallback model chosen through **prompt-injection tests**, then on-device OCR.",
+      "**Automated tests in CI**, a **browser agent** that signs in to the staging app as each kind of account while a SQL query checks what it was allowed to do, and an **agent harness** for routine operations and code maintenance.",
     ],
-    ventures: [
-      {
-        name: "Piktechs",
-        since: "Mar 2026",
-        url: "https://piktechs.com",
-        role: "Co-Founder & CTO",
-        summary: "B2B SaaS for field sales teams, in production: digital business cards (NFC/QR), lead capture, CRM sync and team workspaces.",
-        achievements: [
-          "**Designed the architecture and took it to production**: multi-tenant workspaces isolated by **Postgres row-level security**, web app and **Android app on Google Play**.",
-          "**Live Stripe billing** with per-seat team plans and a customer portal: webhooks, plus a **daily reconciliation** that re-reads every live subscription to catch missed events.",
-          "**AI business-card scanner** with per-user quotas, a fallback model chosen through **prompt-injection tests**, then on-device OCR.",
-          "**Automated tests in CI**, a **browser agent** that signs in to the staging app as each kind of account while a SQL query checks what it was allowed to do, and an **agent harness** for routine operations and code maintenance.",
-        ],
-        links: [
-          { label: "Case study: Piktechs", href: "/blog/case-study-piktechs" },
-        ],
-      },
-      {
-        name: "KSUR",
-        since: "Mar 2026",
-        url: "https://www.agence-ksur.com/",
-        role: "CTO",
-        summary: "Web agency that helps small businesses go digital, in France and Morocco: websites, SEO and AI-search visibility (GEO), web apps and mobile apps.",
-        achievements: [
-          "I run the **technical side**: architecture, delivery and self-hosted infrastructure of client projects; partner of THE ICON (Belgium).",
-          "Designed and built **Amazzool**, a mobile marketplace for Sudan and its diaspora (Nile Intelligence), before its public launch: access rules enforced in **Postgres row-level security** and tested role by role, **Arabic right-to-left** interface with spelling-tolerant search, automated Android releases and a **tested backup restore**.",
-          "Built a reusable **AI agent harness** that handles routine maintenance, operations and delivery.",
-        ],
-        links: [{ label: "See Amazzool", href: "/work/amazzool" }],
-      },
+    links: [
+      { label: "Case study: Piktechs", href: "/blog/case-study-piktechs" },
     ],
-    stack: ["React", "TypeScript", "Supabase (Postgres, RLS, Edge Functions)", "Stripe", "Capacitor", "Playwright", "Python", "GitHub Actions", "Cloudflare Pages"],
+    stack: ["React", "TypeScript", "Supabase (Postgres, RLS, Edge Functions)", "Stripe", "Capacitor", "Playwright", "GitHub Actions"],
+  },
+  {
+    // 2026-12-31 (Mehdi): EMM is not shown any more, and Amazzool is a project of KSUR.
+    company: "KSUR",
+    logo: "ksur",
+    url: "https://www.agence-ksur.com/",
+    role: "CTO",
+    period: "Mar 2026 – Present",
+    location: "France · Remote",
+    summary: "Web agency that helps small businesses go digital, in France and Morocco: websites, SEO and AI-search visibility (GEO), web apps and mobile apps.",
+    achievements: [
+      "I run the **technical side**: architecture, delivery and self-hosted infrastructure of client projects; partner of THE ICON (Belgium).",
+      "Designed and built **Amazzool**, a mobile marketplace for Sudan and its diaspora (Nile Intelligence), before its public launch: access rules enforced in **Postgres row-level security** and tested role by role, **Arabic right-to-left** interface with spelling-tolerant search, automated Android releases and a **tested backup restore**.",
+      "Built a reusable **AI agent harness** that handles routine maintenance, operations and delivery.",
+    ],
+    links: [{ label: "See Amazzool", href: "/work/amazzool" }],
+    stack: ["TypeScript", "Capacitor", "Supabase", "Hetzner", "Docker"],
   },
   {
     company: "DRIVECO",
-    logos: ["driveco"],
+    logo: "driveco",
     url: "https://www.driveco.com",
     role: "AI Trainer",
     period: "Jun 2026 – Jul 2026",
@@ -216,7 +208,7 @@ export const experiences = [
   },
   {
     company: "Board of Cyber",
-    logos: ["board-of-cyber"],
+    logo: "board-of-cyber",
     url: "https://www.boardofcyber.io",
     role: "Full-Stack Engineer",
     period: "Mar 2023 – Feb 2026",
@@ -230,7 +222,7 @@ export const experiences = [
   },
   {
     company: "ALTAO Santé",
-    logos: ["altao"],
+    logo: "altao",
     url: "https://www.linkedin.com/company/altao---recherche-developpement-marketing-sante",
     role: "Full-Stack & AI Engineer",
     period: "Sep 2021 – Sep 2022",
@@ -246,7 +238,7 @@ export const experiences = [
   },
   {
     company: "Deuspi",
-    logos: ["deuspi"],
+    logo: "deuspi",
     url: "https://www.linkedin.com/company/deuspi/",
     role: "Mobile Software Engineer",
     period: "Mar 2021 – Jun 2021",
@@ -261,7 +253,7 @@ export const experiences = [
   },
   {
     company: "Worldline",
-    logos: ["worldline"],
+    logo: "worldline",
     url: "https://worldline.com",
     role: "Full-Stack Engineer",
     period: "Apr 2019 – Aug 2019",
@@ -278,7 +270,7 @@ export const education = [
   {
     degree: "Engineering Degree (Master's level) in CS, Networks & Telecoms",
     school: "IMT Nord Europe",
-    logos: ["imt-nord-europe"],
+    logo: "imt-nord-europe",
     period: "2017 – 2022",
     detail: "Lille, France.",
   },
