@@ -149,7 +149,7 @@ export const services = [
   },
 ];
 
-// Experiences, in the CV's order. Light markup, rendered by Experience.astro on the home page: **bold** for a key phrase,
+// Experiences: the English text of his LinkedIn profile (2027-01-01), word for word (minus the web addresses in the KSUR line); a change goes to both. Light markup, rendered by Experience.astro on the home page: **bold** for a key phrase,
 // ==text== for a result (accent colour). The knowledge base keeps ** and drops ==.
 // `logo`: square picture in public/logos/square. `url` links the company name; `links` are the proofs shown under the role (case studies, store, testimonial).
 export const experiences = [
@@ -162,17 +162,17 @@ export const experiences = [
     role: "Co-Founder & CTO",
     period: "Mar 2026 – Present",
     location: "France · Remote",
-    summary: "B2B SaaS for field sales teams, in production: digital business cards (NFC/QR), lead capture, CRM sync and team workspaces.",
+    summary: "B2B SaaS for field sales teams: NFC/QR digital business cards, lead capture and qualification, CRM sync, and team workspaces.",
     achievements: [
-      "**Designed the architecture and took it to production**: multi-tenant workspaces isolated by **Postgres row-level security**, web app and **Android app on Google Play**.",
-      "**Live Stripe billing** with per-seat team plans and a customer portal: webhooks, plus a **daily reconciliation** that re-reads every live subscription to catch missed events.",
-      "**AI business-card scanner** with per-user quotas, a fallback model chosen through **prompt-injection tests**, then on-device OCR.",
-      "**Automated tests in CI**, a **browser agent** that signs in to the staging app as each kind of account while a SQL query checks what it was allowed to do, and an **agent harness** for routine operations and code maintenance.",
+      "**Took the platform to production**, including an **Android app on Google Play** from the same codebase (Capacitor).",
+      "Implemented **live Stripe billing** (customer portal, webhooks, per-seat team plans) and multi-tenant workspaces isolated by **Postgres row-level security**.",
+      "Built an **AI business-card scanner** using a vision LLM with per-user quotas, prompt-injection protection, and an on-device OCR fallback.",
+      "Wired automated CI tests, a **browser agent** verifying plan permissions on staging, and an **AI agent harness** driving routine ops and code maintenance.",
     ],
     links: [
       { label: "See the project", href: "/work/piktechs" },
     ],
-    stack: ["React", "TypeScript", "Supabase (Postgres, RLS, Edge Functions)", "Stripe", "Capacitor", "Playwright", "GitHub Actions"],
+    stack: ["React", "TypeScript", "Supabase (Postgres, RLS, Edge Functions)", "Stripe", "Capacitor", "Playwright", "GitHub Actions", "AI Harness", "Decision Models"],
   },
   {
     // 2026-12-31 (Mehdi): EMM is not shown any more, and Amazzool is a project of KSUR.
@@ -182,14 +182,14 @@ export const experiences = [
     role: "CTO",
     period: "Mar 2026 – Present",
     location: "France · Remote",
-    summary: "Web agency that helps small businesses go digital, in France and Morocco: websites, SEO and AI-search visibility (GEO), web apps and mobile apps.",
+    summary: "Technical lead at a digital agency for SMBs, partnering with THE ICON in Belgium.",
     achievements: [
-      "I run the **technical side**: architecture, delivery and self-hosted infrastructure of client projects; partner of THE ICON (Belgium).",
-      "Designed and built **Amazzool**, a mobile marketplace for Sudan and its diaspora (Nile Intelligence), before its public launch: access rules enforced in **Postgres row-level security** and tested role by role, **Arabic right-to-left** interface with spelling-tolerant search, automated Android releases and a **tested backup restore**.",
-      "Built a reusable **AI agent harness** that handles routine maintenance, operations and delivery.",
+      "Lead **architecture, delivery, and self-hosted infrastructure** across client projects (web apps, mobile apps, CRMs, automations, and technical SEO/GEO).",
+      "Designed and built **Amazzool**, a mobile marketplace for Sudan and its diaspora, before its public launch.",
+      "Built a reusable **AI agent harness** and automation layer to handle routine maintenance, ops, and delivery.",
     ],
     links: [{ label: "See Amazzool", href: "/work/amazzool" }],
-    stack: ["TypeScript", "Capacitor", "Supabase", "Hetzner", "Docker"],
+    stack: ["TypeScript", "Capacitor", "Supabase", "Hetzner", "Docker", "AI Agent Harness", "SEO / GEO"],
   },
   {
     company: "DRIVECO",
@@ -198,13 +198,15 @@ export const experiences = [
     role: "AI Trainer",
     period: "Jun 2026 – Jul 2026",
     location: "Paris (Hybrid)",
-    summary: "AI training for the teams of DRIVECO, an electric-vehicle charging operator.",
+    summary: "**Two corporate AI workshops** (\"Make AI work for you\"), in French and English, for DRIVECO's business teams (EV charging operator).",
     achievements: [
-      "Designed and led **two ChatGPT workshops**, \"Make AI work for you\", in French and English, with hands-on exercises on connectors (Notion, Outlook, SharePoint, Slack) and custom GPTs.",
+      "Built the training material in both languages: presentation and **ten practical exercises** (sales, HR, finance, supply chain, support) covering ChatGPT connectors (Notion, Outlook, SharePoint, Slack) and custom GPTs.",
+      "Led both sessions, taking teams from first prompts to automating a complete business process.",
     ],
     links: [
       { label: "Public testimonial on LinkedIn", href: "https://www.linkedin.com/posts/el-mahdi-moubarak_merci-%C3%A0-toute-l%C3%A9quipe-driveco-de-mavoir-share-7480266785208926210-AIX7/" },
     ],
+    stack: ["OpenAI ChatGPT", "Workspace & collaboration connectors"],
   },
   {
     company: "Board of Cyber",
@@ -213,12 +215,13 @@ export const experiences = [
     role: "Full-Stack Engineer",
     period: "Mar 2023 – Feb 2026",
     location: "Paris (Remote)",
-    summary: "Mostly front-end, in a **team of 20 developers**, on Security Rating®, a SaaS cyber-rating platform used by ==200+ organizations==: client platform, back office and manager office.",
+    summary: "Mostly front-end, in a **20-engineer team** on Security Rating®, a SaaS cyber-rating platform used by ==200+ organizations== (client platform, back office and manager office).",
     achievements: [
-      "Built **Angular components** with Spectator tests and worked on the **Angular version upgrades** of a large codebase.",
-      "Built a Python **vulnerability-scanning probe** on nmap that automated attack-surface data collection for the ratings.",
+      "Built **Angular components**, handled version upgrades across the shared codebase, and maintained Spectator test coverage.",
+      "Built a Python **vulnerability-scanning probe** on nmap to automate attack-surface data collection for cyber ratings.",
+      "Maintained the company marketing site in collaboration with Customer Success Managers, handling UI updates and SEO optimization.",
     ],
-    stack: ["Angular", "TypeScript", "Python", "nmap", "Spectator", "Docker", "CI/CD"],
+    stack: ["Angular", "AngularJS", "TypeScript", "Python", "nmap", "Spectator", "Docker", "CI/CD"],
   },
   {
     company: "ALTAO Santé",
@@ -227,13 +230,13 @@ export const experiences = [
     role: "Full-Stack & AI Engineer",
     period: "Sep 2021 – Sep 2022",
     location: "Lille (On-site)",
-    summary: "**Sole engineer** on a new medical platform that helps hospitals correct their discharge summaries: ==5,000+ documents processed==, and an estimated ==€700k a year== in potential value on one hospital's past data.",
+    summary: "**Sole software engineer** on a medical platform helping hospitals correct discharge summaries (==5,000+ documents processed==, estimated ==~€700k/year== potential value on one hospital's historical data).",
     achievements: [
-      "Ran requirement sessions with doctors, wrote the specs and designed the screens.",
-      "Integrated the Data Science team's **ML prediction models** and rule engines.",
-      "Deployed and monitored the AWS infrastructure (EC2, Route53, Amplify).",
+      "Gathered requirements with physicians, wrote technical specs and designed the interface.",
+      "Integrated **ML prediction models** and rule engines built by the Data Science team.",
+      "Deployed and monitored the **AWS infrastructure**.",
     ],
-    stack: ["Vue.js", "Django", "Python", "PostgreSQL", "AWS (EC2, Route53, Amplify)"],
+    stack: ["Vue.js", "Django", "Python", "PostgreSQL", "AWS"],
     links: [{ label: "See the project", href: "/work/altao-discharge-summary-tool" }],
   },
   {
@@ -243,10 +246,10 @@ export const experiences = [
     role: "Mobile Software Engineer",
     period: "Mar 2021 – Jun 2021",
     location: "Lille (Remote)",
-    summary: "**Sole mobile engineer** on the first version of a React Native grocery delivery app, transitioning the product from web-only to native mobile.",
+    summary: "**Sole mobile engineer** on the v1 of a React Native gamified grocery delivery app, taking the product from web-only to mobile.",
     achievements: [
-      "Built the whole front end from the designer's wireframes.",
-      "Co-defined API contracts with the backend developer for real-time order tracking and inventory sync.",
+      "Built the mobile frontend from the designer's wireframes to production.",
+      "Co-defined REST API contracts with the backend engineer for real-time order tracking and inventory sync.",
     ],
     stack: ["React Native", "JavaScript", "REST APIs"],
     links: [{ label: "See the project", href: "/work/deuspi" }],
@@ -258,9 +261,9 @@ export const experiences = [
     role: "Full-Stack Engineer",
     period: "Apr 2019 – Aug 2019",
     location: "Seclin (On-site)",
-    summary: "Internal tool for the R&D team to create, store and replay payment test sets over MQTT.",
+    summary: "Internal R&D tool for interactive MQTT payment demos.",
     achievements: [
-      "Designed and built the tool, which replaced test requests written by hand.",
+      "Built a web application to create, store and replay payment test sets, replacing manual MQTT debugging requests.",
     ],
     stack: ["Vue.js", "Spring Boot", "Java", "MQTT", "Docker"],
   },
@@ -286,13 +289,21 @@ export const certifications = [
   { name: 'TOEIC', provider: 'ETS', issued: 'December 2020' },
 ];
 
+// The 15 skills of his LinkedIn profile, in its order (2027-01-01): the tools are in each experience's stack.
+export const skills = [
+  { label: "AI", items: ["AI Agents", "Large Language Models (LLM)", "Harness Engineering", "Model Context Protocol (MCP)", "Browser Automation"] },
+  { label: "Product & architecture", items: ["Full-Stack Development", "Software Architecture", "Software as a Service (SaaS)", "Product Development", "Mobile Application Development", "DevOps"] },
+  { label: "Core stack", items: ["TypeScript", "Python", "React.js", "PostgreSQL"] },
+  // spoken languages are in identity.languages, shown under Skills on the home page
+];
+
+// The detailed list, read by the knowledge base only since 2027-01-01 (the home page shows `skills`).
 export const techGroups = [
   // 2026-11-26: only skills that a piece of work on the site or the CV shows (emoubarak.github.io-runs/affirmations-cv.md)
   { label: "AI & Automation", items: ["AI Agents", "Harness engineering", "Claude Code (skills, hooks, subagents, MCP)", "Browser agents & agentic QA (Browser Use, TypeSafe Jev)", "LLM APIs (OpenAI, Claude, Gemini, OpenRouter)", "LLM evaluation & prompt-injection testing", "Local LLMs (llama.cpp, GGUF)", "OCR & Vision pipelines"] },
   { label: "Web & Mobile Dev", items: ["TypeScript", "JavaScript", "Next.js", "React", "React Native", "Capacitor", "Angular", "Vue.js", "Node.js", "Python", "Django", "PostgreSQL", "Supabase"] },
   { label: "Cloud & DevOps", items: ["AWS (EC2, Route53, Amplify)", "Docker", "CI/CD", "Vercel"] },
   { label: "Payments & SEO", items: ["Stripe", "SEO"] },
-  // spoken languages are in identity.languages, shown under Skills on the home page
 ];
 
 export const interests = [

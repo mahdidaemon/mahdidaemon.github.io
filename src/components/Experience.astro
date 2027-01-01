@@ -2,7 +2,7 @@
 // The CV part of the home page: one line per job, the details open on click. Everything comes from profile.js.
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
-import { identity, experiences, education, techGroups, interests } from '../data/profile.js';
+import { identity, experiences, education, skills, interests } from '../data/profile.js';
 
 // the light markup of profile.js: **key phrase** and ==result==, both in bold
 const esc = (t: string) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
@@ -39,8 +39,8 @@ const pdf = (l: string) => `/cv-${l}.pdf?v=${createHash('md5').update(readFileSy
     <article><ul>{education.map((e) => <li>{e.degree}, {e.school} ({e.detail.replace(/\.$/, '')}), {e.period}</li>)}</ul></article>
   </details>
   <details>
-    <summary><span class="when"></span><span class="logo"></span><span><strong>Skills</strong><span class="line">{techGroups.map((g) => g.label).join(', ')}</span></span></summary>
-    <article><ul>{techGroups.map((g) => <li><strong>{g.label}:</strong> {g.items.join(', ')}</li>)}<li><strong>Languages:</strong> {identity.languages.en}</li></ul></article>
+    <summary><span class="when"></span><span class="logo"></span><span><strong>Skills</strong><span class="line">{skills.map((g) => g.label).join(', ')}</span></span></summary>
+    <article><ul>{skills.map((g) => <li><strong>{g.label}:</strong> {g.items.join(', ')}</li>)}<li><strong>Languages:</strong> {identity.languages.en}</li></ul></article>
   </details>
 </div>
 <p class="links">CV as a PDF: <a href={pdf('en')}>English</a> <a href={pdf('fr')} lang="fr">Français</a></p>
