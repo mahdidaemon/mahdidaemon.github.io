@@ -27,6 +27,9 @@ ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "public" / "og"
 
 
+LAND = {"work/browsie"}  # covers whose lower half is a landscape from edge to edge
+
+
 def projects():
     return {f"work/{p['slug']}": ROOT / "public" / p["thumb"].lstrip("/")
             for p in json.loads((ROOT / "src/data/projects.json").read_text()) if not p.get("hidden")}
@@ -38,6 +41,8 @@ def project_card(name, cover):
     for x, edge in ((0, 0), (1104, 1004)):
         side = im.crop((edge, 0, edge + 4, 630)).resize((1, 630)).filter(ImageFilter.GaussianBlur(6)).resize((96, 630))
         card.paste(side, (x, 0))
+        if name in LAND:  # a mirror of the lower half, where the land is: it goes on past the edge
+            card.paste(ImageOps.mirror(im.crop((0 if x == 0 else 912, 315, 96 if x == 0 else 1008, 630))), (x, 315))
     card.paste(im, (96, 0))
     dst = OUT / f"{name}.png"
     dst.parent.mkdir(parents=True, exist_ok=True)
