@@ -155,7 +155,7 @@ export const services = [
 export const experiences = [
   {
     // 2027-01-01 (Mehdi): Piktechs and KSUR each have their line, seen at once (they were grouped under "Own ventures").
-    // The CV PDFs keep the group: both names already show there.
+    // The CV PDFs follow since the same day; they keep more technical detail and a longer skills list.
     company: "Piktechs",
     logo: "piktechs",
     url: "https://piktechs.com",

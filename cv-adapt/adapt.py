@@ -90,7 +90,7 @@ def question(posting):
 
     def plain(text):
         return re.sub(r"\\(.)", r"\1", text)  # LaTeX \&
-    fixed = {"jobs": {i: [entries[i]["name"], *map(plain, entries[i]["en"]), entries[i]["stack"]] for i in frame["jobs"]},
+    fixed = {"jobs": {i: [entries[i]["name"], *map(plain, entries[i]["en"]), entries[i].get("stack", [])] for i in frame["jobs"]},
              "skills": {i: [plain(x) for x in s["items"]] for i, s in skills.items()}, "education": options.get("education", "")}
     if frame.get("ventures"):
         fixed = {options.get("ventures", "own companies"): {i: [plain(x) for x in entries[i]["en"]] for i in frame["ventures"]},

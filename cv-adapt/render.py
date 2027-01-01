@@ -86,7 +86,7 @@ def document(selection, language):
         return rf"\org{{{entries[entry]['url']}}}{{{entries[entry]['name']}}}"
 
     def stack(items):
-        return r"\stackline{" + r"\sep ".join(items) + "}\n"
+        return r"\stackline{" + r"\sep ".join(items) + "}\n" if items else ""
 
     out = [f"\\section*{{{title['summary']}}}\n{tex(common.facts()['summary'][selection['summary']][language])}\n",
            f"\\section*{{{title['experience']}}}\n"]
@@ -98,7 +98,8 @@ def document(selection, language):
         out.append(stack(frame["stack"]["ventures"]))
     for e in frame["jobs"]:
         role, place, dates = entries[e][language]
-        out.append("\n\\expsep\n" + rf"\role{{{role}}}{{{organization(e)}}}{{{place}}}{{{dates}}}" + "\n" + bullets(e) + stack(entries[e]["stack"]))
+        out.append("\n\\expsep\n" + rf"\role{{{role}}}{{{organization(e)}}}{{{place}}}{{{dates}}}" + "\n" + bullets(e)
+                   + stack(entries[e].get(f"stack_{language}", entries[e].get("stack"))))
     if of("projects"):
         out.append(f"\n\\section*{{{title['projects']}}}\n\\begin{{itemize}}\n")
         for f in of("projects"):
