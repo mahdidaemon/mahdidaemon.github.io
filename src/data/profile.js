@@ -173,7 +173,7 @@ export const experiences = [
     links: [
       { label: "See the project", href: "/work/piktechs" },
     ],
-    stack: ["React", "TypeScript", "Supabase (Postgres, RLS, Edge Functions)", "Stripe", "Capacitor", "Playwright", "GitHub Actions", "AI Harness", "Decision Models"],
+    stack: ["React", "TypeScript", "Supabase (Postgres, RLS, Edge Functions)", "Stripe", "Capacitor", "Vision LLM (OpenRouter)", "Playwright", "GitHub Actions"],
   },
   {
     // 2026-12-31 (Mehdi): EMM is not shown any more, and Amazzool is a project of KSUR.
@@ -190,7 +190,7 @@ export const experiences = [
       "Built a reusable **AI agent harness** and automation layer to handle routine maintenance, ops, and delivery.",
     ],
     links: [{ label: "See Amazzool", href: "/work/amazzool" }],
-    stack: ["TypeScript", "Capacitor", "Supabase", "Hetzner", "Docker", "AI Agent Harness", "SEO / GEO"],
+    stack: ["TypeScript", "React", "Capacitor", "Supabase", "Python", "Claude Code", "Docker", "Hetzner", "SEO / GEO"],
   },
   {
     company: "DRIVECO",
@@ -208,7 +208,7 @@ export const experiences = [
     links: [
       { label: "Public testimonial on LinkedIn", href: "https://www.linkedin.com/posts/el-mahdi-moubarak_merci-%C3%A0-toute-l%C3%A9quipe-driveco-de-mavoir-share-7480266785208926210-AIX7/" },
     ],
-    stack: ["OpenAI ChatGPT", "Workspace & collaboration connectors"],
+    stack: ["ChatGPT", "Custom GPTs", "Connectors (Notion, Outlook, SharePoint, Slack)"],
   },
   {
     company: "Board of Cyber",
