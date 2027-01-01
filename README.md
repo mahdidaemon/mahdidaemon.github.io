@@ -1,6 +1,6 @@
 # moubarak.dev
 
-Source of [moubarak.dev](https://moubarak.dev/), the personal site of El Mahdi Moubarak, founder and full-stack engineer (software, SaaS and AI): projects, experience and contact on one page, one page per project, CV PDFs in English and French, [case studies](https://moubarak.dev/blog) and a [profile kit](https://moubarak.dev/kit) of copy-ready bio and project blocks.
+Source of [moubarak.dev](https://moubarak.dev/), the personal site of El Mahdi Moubarak, founder and full-stack engineer (software, SaaS and AI): projects, experience and contact on one page, one page per project, CV PDFs in English and French, a [profile kit](https://moubarak.dev/kit) of copy-ready bio and project blocks.
 
 ## Stack
 
@@ -11,13 +11,12 @@ Source of [moubarak.dev](https://moubarak.dev/), the personal site of El Mahdi M
 ## Layout
 
 ```text
-src/pages/           home (projects, experience, contact), work/<slug>, harness, blog, kit, 404
-src/content/blog/    blog posts (Markdown)
+src/pages/           home (projects, experience, contact), work/<slug>, harness, kit, 404
 src/data/projects.json  every project, one entry each: edit this file to add, reorder or hide one (see src/data/README.md)
 src/data/profile.js  the single source of the other profile facts, read by every page and the kit
 src/components/      shared components; layouts and styles sit next to them (Plain.astro for every page, Layout.astro for /kit)
 public/              files served as is: CV PDFs and their LaTeX sources, images, Open Graph cards
-scripts/             build-cv.sh (recompiles the CV PDFs from public/*.tex with pdfLaTeX); submit-sitemap.js (Search Console and IndexNow after a deploy); image tooling: Open Graph cards, blog covers and memes, project pictures, LinkedIn banner
+scripts/             build-cv.sh (recompiles the CV PDFs from public/*.tex with pdfLaTeX); submit-sitemap.js (Search Console and IndexNow after a deploy); image tooling: Open Graph cards, project pictures, LinkedIn banner
 cv-adapt/            the tool that adapts the CV to a job posting, with its own README; its data stays in instance/ (gitignored)
 docs/                design notes and the inputs of the image scripts
 ```

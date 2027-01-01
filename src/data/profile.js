@@ -66,17 +66,17 @@ export const aiApproach = {
     {
       title: 'Done means I saw it work',
       text: "Before I call a task done, I check it on the product: screenshots at the screen widths people use, and a browser agent that signs in to the test app as a given kind of user. A query on the database then checks the result.",
-      proof: { label: 'Case study: account-state-check', href: '/blog/case-study-jev-check' },
+      proof: { label: 'account-state-check', href: '/work/account-state-check' },
     },
     {
       title: 'An AI feature starts with its threat model',
       text: "A model can read text written by an attacker: a business card, an email, a web page. Before writing the prompt, I list what the feature must never do, then pick the model that passes those tests.",
-      proof: { label: 'Case study: the AI card scanner', href: '/blog/case-study-ai-card-scanner' },
+      proof: { label: 'Piktechs', href: '/work/piktechs' },
     },
     {
       title: 'Extra checks where a bug would go unnoticed',
       text: "On Piktechs, every code change runs the unit and Playwright tests in CI, and only I approve a release to production. Billing, permissions and anything touching another account's data also get mandatory checks and a review by a different model from the one that wrote the code.",
-      proof: { label: 'Case study: Piktechs', href: '/blog/case-study-piktechs' },
+      proof: { label: 'Piktechs', href: '/work/piktechs' },
     },
     {
       title: 'Measure before believing',
@@ -86,12 +86,12 @@ export const aiApproach = {
     {
       title: 'Put each correction where the next session reads it',
       text: "I write each correction into a file the next agent session reads (a CLAUDE.md rule, a skill or a project memory), the narrowest one that works. If a written rule fails twice, I replace it with a hook that blocks the mistake.",
-      proof: { label: 'Article: what I kept telling Claude', href: '/blog/what-i-kept-telling-claude' },
+      proof: { label: 'Agent Harness', href: '/harness' },
     },
     {
       title: 'Automate what I do twice',
       text: "I automate any task I have done twice. An agent runs alone only with an end condition, a budget, a way to check its own work and a way to reach me, and it stops to ask before spending beyond its budget, and before passwords, publishing, a production release or a deletion that cannot be undone.",
-      proof: { label: 'Article: lazy by design', href: '/blog/lazy-by-design' },
+      proof: { label: 'Agent Harness', href: '/harness' },
     },
   ],
 };
@@ -170,7 +170,7 @@ export const experiences = [
       "**Automated tests in CI**, a **browser agent** that signs in to the staging app as each kind of account while a SQL query checks what it was allowed to do, and an **agent harness** for routine operations and code maintenance.",
     ],
     links: [
-      { label: "Case study: Piktechs", href: "/blog/case-study-piktechs" },
+      { label: "See the project", href: "/work/piktechs" },
     ],
     stack: ["React", "TypeScript", "Supabase (Postgres, RLS, Edge Functions)", "Stripe", "Capacitor", "Playwright", "GitHub Actions"],
   },

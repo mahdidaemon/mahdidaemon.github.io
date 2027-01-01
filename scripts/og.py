@@ -3,17 +3,16 @@
 # requires-python = ">=3.11"
 # dependencies = ["websockets", "pillow"]
 # ///
-"""Share images (Open Graph, 1200×630) for every page and article.
+"""Share images (Open Graph, 1200×630) for every page.
 
-    ./scripts/og.py            # rebuilds public/og/home.png, public/og/*.png, og/work/<slug>.png and og/blog/<slug>.png
-    ./scripts/og.py home cv    # rebuilds only the cards named (home, cv, harness, blog, blog/<slug>, work/<slug>)
+    ./scripts/og.py            # rebuilds public/og/home.png, public/og/*.png and og/work/<slug>.png
+    ./scripts/og.py home cv    # rebuilds only the cards named (home, cv, harness, work/<slug>)
 
-Each card is scripts/og-card.html filled with the page's title and its real images (captures, CV pages, the
-article's cover), rendered in headless Chrome. The home card (public/og/home.png) comes from scripts/og.html.
+Each card is scripts/og-card.html filled with the page's title and its real images (captures, CV pages), rendered in headless Chrome. The home card (public/og/home.png) comes from scripts/og.html.
 A changed image needs a new URL (the page bumps its ?v=): platforms cache share images by URL.
-Run it again after adding or renaming a project or an article.
+Run it again after adding or renaming a project.
 """
-import json, re, sys
+import json, sys
 from pathlib import Path
 from urllib.parse import quote
 
@@ -24,23 +23,6 @@ from shoot import shoot
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "public" / "og"
-
-
-def aspect(public_path):
-    """height / width of an image under public/ (SVG: from its viewBox)."""
-    f = ROOT / "public" / public_path.lstrip("/")
-    if f.suffix == ".svg":
-        w, h = map(float, re.search(r'viewBox="0 0 ([\d.]+) ([\d.]+)"', f.read_text()).groups())
-        return h / w
-    with Image.open(f) as im:
-        return im.height / im.width
-
-
-def frontmatter(md):
-    head, body = md.split("---", 2)[1:]
-    get = lambda k: (m.group(1) if (m := re.search(rf'^{k}:\s*"?(.*?)"?\s*$', head, re.M)) else None)
-    return {"title": get("title"), "cover": get("cover"), "draft": get("draft") == "true",
-            "tags": re.findall(r'"([^"]+)"', get("tags") or ""), "minutes": max(2, round(len(body.split()) / 230))}
 
 
 def cards():
@@ -66,33 +48,6 @@ def cards():
         "foot": "El Mahdi Moubarak",
         "images": [{"src": f"{p}/work/harness-ask-cover.webp", "w": 540, "x": 624, "y": 146, "r": 0}],
     }
-    yield "blog", {
-        "eyebrow": "Case studies · moubarak.dev", "title": "Notes from the work",
-        "sub": "Case studies from Piktechs and my open-source tools, and articles on working with AI agents every day.",
-        "foot": "El Mahdi Moubarak",
-        "images": [
-            {"src": f"{p}/blog/case-study-ai-card-scanner.webp", "w": 460, "x": 676, "y": 42, "r": 0},
-            {"src": f"{p}/blog/lazy-by-design.webp", "w": 460, "x": 676, "y": 326, "r": 0},
-        ],
-    }
-    for f in sorted((ROOT / "src/content/blog").glob("*.md")):
-        fm = frontmatter(f.read_text())
-        if fm["draft"]:
-            continue
-        case = "Case Study" in fm["tags"]
-        card = {
-            "eyebrow": ("Case study" if case else "Article") + " · moubarak.dev",
-            "title": re.sub(r"^Case Study:\s*", "", fm["title"]).replace('\\"', '"'),
-            "foot": f"El Mahdi Moubarak · {fm['minutes']} min read",
-            "titleSize": 60,
-            "textWidth": 560,
-            "images": [],
-        }
-        if fm["cover"]:
-            w = 470
-            h = w * aspect(fm["cover"])
-            card["images"].append({"src": p + fm["cover"], "w": w, "x": 680, "y": round((630 - h) / 2), "r": 0})
-        yield f"blog/{f.stem}", card
 
 
 def render(items, home=True):

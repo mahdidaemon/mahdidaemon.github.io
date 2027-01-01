@@ -19,7 +19,7 @@ construction avec un message clair.
   "description": "Two or three sentences for the project page.",
   "media": [{ "label": "Caption", "src": "/portfolio/capture.webp" }],
   "tags": ["TypeScript"],
-  "more": [{ "label": "Case study", "href": "/blog/case-study-x" }]
+  "more": [{ "label": "Demo", "href": "https://example.com/demo" }]
 }
 ```
 
@@ -80,10 +80,5 @@ faits structurés ci-dessus. Quand les deux divergent, c'est `profile.js` qui a 
 
 ## Articles et études de cas
 
-Hors du menu depuis le 31/12/2026 : les adresses restent en ligne, reliées depuis les fiches projet et `llms.txt`.
-
-Le blog (`src/content/blog/`) accepte en frontmatter `cover`, `tldr` et `featured` : une couverture qui
-explique (illustration ou vraie capture) et trois lignes « Summary » s'affichent avant le texte. Pas de tuiles de
-chiffres : un chiffre n'entre dans le texte que s'il change ce que le lecteur comprend. Le tag `Case Study` range un
-article dans la section « Case studies » de `/blog` ; `featured: true` la met en grand. Les illustrations
-de couverture sont dans `public/blog/<slug>.webp`, générées par `scripts/covers.py` (voir `docs/DESIGN.md`).
+Retirés du site le 01/01/2027. Dernière version : `git show blog-archive:src/content/blog/<article>.md`. Leurs adresses
+redirigent vers le projet correspondant (`astro.config.mjs`).

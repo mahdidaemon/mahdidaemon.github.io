@@ -27,16 +27,7 @@
       "Stripe",
       "Vision LLM"
     ],
-    "more": [
-      {
-        "label": "Case study: from prototype to production",
-        "href": "/blog/case-study-piktechs"
-      },
-      {
-        "label": "Case study: the AI card scanner",
-        "href": "/blog/case-study-ai-card-scanner"
-      }
-    ]
+    "more": []
   },
   {
     "slug": "ksur",
@@ -110,12 +101,7 @@
       "Containers",
       "Self-hosted"
     ],
-    "more": [
-      {
-        "label": "Browser agents at work",
-        "href": "/blog/browser-agents-at-work-jev"
-      }
-    ]
+    "more": []
   },
   {
     "slug": "headcoin",
@@ -233,12 +219,7 @@
       "Agent skill",
       "QA"
     ],
-    "more": [
-      {
-        "label": "Case study",
-        "href": "/blog/case-study-jev-check"
-      }
-    ]
+    "more": []
   },
   {
     "slug": "claude-skill-router",
@@ -258,12 +239,7 @@
       "Claude Code hooks",
       "Evaluation"
     ],
-    "more": [
-      {
-        "label": "The write-up",
-        "href": "/blog/claude-skills-that-actually-load"
-      }
-    ]
+    "more": []
   },
   {
     "slug": "workshop-assistant",
@@ -581,12 +557,7 @@
       "Paper trading",
       "Out-of-sample tests"
     ],
-    "more": [
-      {
-        "label": "The write-up",
-        "href": "/blog/the-great-work-polymarket"
-      }
-    ]
+    "more": []
   },
   {
     "slug": "agent-harness",

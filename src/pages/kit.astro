@@ -1,6 +1,5 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import { getCollection } from 'astro:content';
 import { identity as canon, education as canonEducation, certifications as canonCerts } from '../data/profile.js';
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
@@ -1237,7 +1236,6 @@ const assetGroups = [
       { label: 'LinkedIn cover (3168×792, 2× of 1584×396)', file: 'linkedin-banner.png', type: 'OG image' },
       { label: 'App icon (180×180)', file: 'apple-touch-icon.png', type: 'Logo' },
       { label: 'Share image · CV page', file: 'og/cv.png', type: 'OG image' },
-      { label: 'Share image · blog page', file: 'og/blog.png', type: 'OG image' },
       { label: 'CV · first page, English', file: 'cv-en-page.webp', type: 'Screenshot' },
       { label: 'CV · first page, French', file: 'cv-fr-page.webp', type: 'Screenshot' },
     ],
@@ -1254,12 +1252,8 @@ const assetGroups = [
       { label: 'Card editor · real app, demo data (3200×2000)', file: 'portfolio/piktechs-editor.webp', type: 'Screenshot' },
       { label: 'Contacts · mobile app, demo data', file: 'portfolio/piktechs-contacts.webp', type: 'Screenshot' },
       { label: 'Analytics · mobile app, demo data', file: 'portfolio/piktechs-analytics.webp', type: 'Screenshot' },
-      { label: 'Bug ticket · a free account told its payment went through', file: 'blog/piktechs-ticket-353-free-account-billing.webp', type: 'Screenshot' },
-      { label: 'Case study · cover illustration', file: 'blog/case-study-piktechs.webp', type: 'Illustration' },
-      { label: 'AI card scanner · cover illustration', file: 'blog/case-study-ai-card-scanner.webp', type: 'Illustration' },
+      { label: 'Bug ticket · a free account told its payment went through', file: 'portfolio/piktechs-ticket-353.webp', type: 'Screenshot' },
       { label: 'Card thumbnail (portfolio)', file: 'work/piktechs.webp', type: 'Thumbnail' },
-      { label: 'Share image · case study', file: 'og/blog/case-study-piktechs.png', type: 'OG image' },
-      { label: 'Share image · AI card scanner case study', file: 'og/blog/case-study-ai-card-scanner.png', type: 'OG image' },
     ],
   },
   {
@@ -1276,10 +1270,9 @@ const assetGroups = [
     name: 'Browsie · jev',
     link: 'https://github.com/mahdidaemon/account-state-check',
     assets: [
-      { label: 'account-state-check · the agent says done, the database says no', file: 'blog/case-study-jev-check.webp', type: 'Illustration' },
       { label: 'account-state-check · repository', file: 'portfolio/jev-check.webp', type: 'Screenshot' },
       { label: 'account-state-check · the audit, raster (2400px)', file: 'portfolio/jev-check-audit.webp', type: 'Diagram' },
-      { label: 'Task runner · architecture', file: 'blog/jev-administrator-architecture.webp', type: 'Diagram' },
+      { label: 'Task runner · architecture', file: 'portfolio/browsie-architecture.webp', type: 'Diagram' },
       { label: 'Browsie · how it works, earlier version (example data)', file: 'portfolio/jev-administrator-illustration.webp', type: 'Diagram' },
       { label: 'Browsie · card thumbnail', file: 'work/browsie.webp', type: 'Thumbnail' },
       { label: 'Browsie · agents, each with its own browser (sample data)', file: 'portfolio/browsie-all-agents.webp', type: 'Screenshot' },
@@ -1289,25 +1282,7 @@ const assetGroups = [
       { label: 'Voice Browser · side panel', file: 'portfolio/jev-voice-panel.webp', type: 'Screenshot' },
       { label: 'Voice Browser · repository', file: 'portfolio/jev-voice-repo.webp', type: 'Screenshot' },
       { label: 'Voice Browser · card thumbnail (portfolio)', file: 'work/jev-voice.webp', type: 'Thumbnail' },
-      { label: 'Browser agent · the loop and the hand-off', file: 'blog/browser-agents-at-work-jev.webp', type: 'Illustration' },
       { label: 'Card thumbnail (portfolio)', file: 'work/jev-check.webp', type: 'Thumbnail' },
-      { label: 'Share image · account-state-check case study', file: 'og/blog/case-study-jev-check.png', type: 'OG image' },
-      { label: 'Share image · browser agents article', file: 'og/blog/browser-agents-at-work-jev.png', type: 'OG image' },
-    ],
-  },
-  {
-    key: 'writing',
-    name: 'Writing · illustrations',
-    link: 'https://moubarak.dev/blog',
-    assets: [
-      { label: 'What I kept telling Claude · cover illustration', file: 'blog/what-i-kept-telling-claude.webp', type: 'Illustration' },
-      { label: 'Lazy by design · cover illustration', file: 'blog/lazy-by-design.webp', type: 'Illustration' },
-      { label: 'The five stages of AI grief · cover illustration', file: 'blog/five-stages-of-ai-grief.webp', type: 'Illustration' },
-      { label: 'The seven deadly sins · cover illustration', file: 'blog/seven-deadly-sins-of-software.webp', type: 'Illustration' },
-      { label: 'Share image · what I kept telling Claude', file: 'og/blog/what-i-kept-telling-claude.png', type: 'OG image' },
-      { label: 'Share image · lazy by design', file: 'og/blog/lazy-by-design.png', type: 'OG image' },
-      { label: 'Share image · the five stages of AI grief', file: 'og/blog/five-stages-of-ai-grief.png', type: 'OG image' },
-      { label: 'Share image · the seven deadly sins', file: 'og/blog/seven-deadly-sins-of-software.png', type: 'OG image' },
     ],
   },
   {
@@ -1320,9 +1295,7 @@ const assetGroups = [
       { label: 'Motion design (45s, MP4)', file: 'portfolio/pdfold-motion.mp4', poster: 'portfolio/pdfold-motion-poster.webp', type: 'Motion' },
       { label: 'Card thumbnail (portfolio)', file: 'work/pdfold.webp', type: 'Thumbnail' },
       { label: 'How it works · illustration', file: 'portfolio/pdfold-illustration.webp', type: 'Diagram' },
-      { label: 'How I built PDFold · cover illustration', file: 'blog/how-i-built-pdfold.webp', type: 'Illustration' },
       { label: 'Homepage · first screen', file: 'portfolio/pdfold-home.webp', type: 'Landing page' },
-      { label: 'Share image · how I built PDFold', file: 'og/blog/how-i-built-pdfold.png', type: 'OG image' },
     ],
   },
   {
@@ -1344,8 +1317,6 @@ const assetGroups = [
     assets: [
       { label: 'Card thumbnail (portfolio)', file: 'work/polymarket.webp', type: 'Thumbnail' },
       { label: 'What it found · illustration, real paper runs', file: 'portfolio/polymarket-illustration.webp', type: 'Diagram' },
-      { label: 'The Great Work · cover illustration', file: 'blog/the-great-work-polymarket.webp', type: 'Illustration' },
-      { label: 'Share image · the Great Work article', file: 'og/blog/the-great-work-polymarket.png', type: 'OG image' },
     ],
   },
   {
@@ -1381,10 +1352,6 @@ const assetGroups = [
       { label: 'Repository · RTX 3080 20 GB', file: 'portfolio/strata-repo.webp', type: 'Screenshot' },
       { label: 'What it measures · illustration, measured numbers', file: 'portfolio/strata-illustration.webp', type: 'Diagram' },
       { label: '8 GB vs 20 GB · chart', file: 'portfolio/strata-8gb-vs-20gb.webp', type: 'Diagram' },
-      { label: 'A 180B model in a shoebox · cover illustration', file: 'blog/a-180b-model-in-a-shoebox.webp', type: 'Illustration' },
-      { label: 'Then I bought a GPU · cover illustration', file: 'blog/then-i-bought-a-gpu.webp', type: 'Illustration' },
-      { label: 'Share image · a 180B model in a shoebox', file: 'og/blog/a-180b-model-in-a-shoebox.png', type: 'OG image' },
-      { label: 'Share image · then I bought a GPU', file: 'og/blog/then-i-bought-a-gpu.png', type: 'OG image' },
     ],
   },
   {
@@ -1644,7 +1611,6 @@ const projectFilterGroups = [
   ] },
   { label: 'Other', filters: [
     { key: 'content', label: 'Channels' },
-    { key: 'writing', label: 'Writing' },
     { key: 'internal', label: 'Internal tools' },
     { key: 'research', label: 'Research' },
   ] },
@@ -1672,7 +1638,6 @@ Voice Browser (open source): https://github.com/mahdidaemon/voice-browser
 Agent Harness: https://moubarak.dev/harness
 Local model benchmarks: https://github.com/mahdidaemon/strata-flash-next-egpu
 LLM Bot: https://github.com/mahdidaemon/llm-bot
-Case studies: https://moubarak.dev/blog#case-studies
 Mon Jouet Montessori: https://mon-jouet-montessori.com/
 Atandem Agency: https://atandemagency.com/
 THE ICON: https://the-icon.be/
@@ -1725,31 +1690,6 @@ const identityCards = [
   { lang: 'FR', langKey: 'fr', idKey: 'idFr', copyAllId: identityBlocks[1].id, copyAllText: identityBlocks[1].text },
 ];
 const bioSections = bios.map((b) => ({ label: b.label, blocks: pair(b) }));
-// ===== Featured (case studies & articles), generated from the blog so it never drifts =====
-const featuredIds = ['case-study-piktechs', 'case-study-ai-card-scanner', 'case-study-jev-check', 'claude-skills-that-actually-load', 'what-i-kept-telling-claude', 'browser-agents-at-work-jev', 'lazy-by-design', 'the-great-work-polymarket'];
-// FR = translation of each article's current English title and description (frontmatter of src/content/blog/*.md)
-const featuredFr = {
-  'case-study-piktechs': ["Étude de cas : Piktechs, d'un prototype de deux semaines à un SaaS en production avec Claude Code", "Comment, seul ingénieur, j'ai fait d'un prototype de deux semaines un SaaS B2B en production : espaces de travail multi-locataires, facturation en conditions réelles, une application Android et une fonctionnalité IA, avec Claude Code comme principal environnement de développement. Ma façon de travailler avec l'agent, et quatre erreurs que j'ai corrigées."],
-  'case-study-ai-card-scanner': ["Étude de cas : choisir le modèle de repli d'un LLM en l'attaquant", "Le scanner de cartes de visite de Piktechs lit la carte d'un inconnu avec un modèle de vision. Comment j'ai choisi son modèle de repli par un test d'injection de prompt avant de comparer les prix, et les garde-fous qui permettent d'exposer sans risque un endpoint LLM payant."],
-  'case-study-jev-check': ["Étude de cas : account-state-check, une QA par agent navigateur où la base de données rend le verdict", "Les tests unitaires et les suites de tests de bout en bout à base de mocks ratent les bugs où le front déployé, le backend et les permissions se contredisent. J'ai construit un outil de QA par agent navigateur qui se connecte à l'app de test déployée sous un compte dans un état exact et vérifie le résultat dans la base de données, puis je l'ai publié en open source comme skill d'agent."],
-  'what-i-kept-telling-claude': ["Ce que je répétais sans cesse à Claude : quatre mois de mes propres corrections", "J'ai relu quatre mois de mes propres prompts, sur deux machines, et retrouvé les six mêmes corrections dans chaque projet. Les écrire ne suffisait pas : une règle qu'un script peut vérifier va maintenant dans un hook, et le reste dans le fichier le plus ciblé qui marche."],
-  'browser-agents-at-work-jev': ["Des agents navigateur au travail : QA, consoles web et relais pour les mots de passe avec jev", "J'utilise jev-ultrafast, l'agent navigateur de Browser Use, tous les jours : pour tester mon propre SaaS sous chaque type de compte, pour travailler dans des consoles web sans API, et pour me rendre la main quand un mot de passe est demandé. Les cas d'usage, l'architecture et dix leçons de mise en place."],
-  'lazy-by-design': ["La flemme comme méthode : ce qu'il faut à un agent avant que je le laisse seul", "Si je fais une chose deux fois, une machine la fait la troisième. Comment cela devient des exécutions d'agents avec une condition d'arrêt vérifiable et un plafond de dépense, des tâches planifiées qui rendent compte, et une seule source pour chaque information."],
-  'the-great-work-polymarket': ["Le Grand Œuvre : j'ai essayé de transformer des pile ou face sur le Bitcoin en or", "J'ai donné à mes bots de trading simulé des noms de mystiques et d'alchimistes, je les ai lancés sur les marchés Bitcoin à cinq minutes de Polymarket, et j'ai passé juin à voir chaque avantage redevenir du plomb. Un récit de terrain sur le marché efficient, en cinq étapes alchimiques."],
-  'claude-skills-that-actually-load': ["Quatre skills sur dix ratés : faire charger les bons à Claude Code", "En rejouant mes propres prompts, j'ai vu que Claude Code ne chargeait que 57 % des skills dont une demande avait besoin. Un hook écrit avec mes propres mots l'a fait passer à 84 % sur des prompts qui n'avaient jamais servi à le régler."],
-};
-const blogPosts = await getCollection('blog', ({ data }) => !data.draft);
-const featuredSections = featuredIds
-  .map((id) => blogPosts.find((p) => p.id === id))
-  .filter(Boolean)
-  .map((p) => {
-    const url = `https://moubarak.dev/blog/${p.id}`;
-    const [frTitle, frDesc] = featuredFr[p.id] ?? [p.data.title, p.data.description];
-    return {
-      label: p.data.title,
-      blocks: pair({ en: `${p.data.title}\n${url}\n${p.data.description}`, fr: `${frTitle} (en anglais)\n${url}\n${frDesc}` }),
-    };
-  });
 const expSections = experiences.map((e) => ({ label: e.label, project: e.project, blocks: pair(e) }));
 const projSections = projects.map((p) => ({ label: p.label, project: p.project, link: p.link, blocks: pair(p) }));
 const serviceBlocks = pair(services);
@@ -1785,7 +1725,6 @@ const eduBlocks = pair(education);
         { key: 'assets', label: 'Assets' },
         { key: 'identity', label: 'Identity' },
         { key: 'bios', label: 'Bios' },
-        { key: 'featured', label: 'Featured' },
         { key: 'experience', label: 'Experience' },
         { key: 'projects', label: 'Projects' },
         { key: 'skills', label: 'Skills' },
@@ -1938,30 +1877,6 @@ const eduBlocks = pair(education);
     <h2 class="font-mono text-xs font-bold text-muted uppercase tracking-widest mb-6">Bios</h2>
     <div class="space-y-8">
       {bioSections.map((s) => (
-        <div>
-          <h3 class="font-mono text-sm font-bold mb-3">{s.label}</h3>
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-            {s.blocks.map((b) => (
-              <div class="b-border bg-paper dark:bg-dark-surface">
-                <div class="flex items-center justify-between px-3 py-2 border-b-2 border-ink dark:border-dark-border bg-paper-alt dark:bg-dark-paper">
-                  <span class="font-mono text-[0.65rem] font-bold uppercase tracking-widest">{b.lang}</span>
-                  <button class="copy-btn font-mono text-[0.65rem] font-bold b-border px-2 py-1 cursor-pointer bg-paper dark:bg-dark-surface hover:bg-accent hover:text-white hover:border-accent transition-colors" data-target={b.id}>Copy</button>
-                </div>
-                <pre id={b.id} class="whitespace-pre-wrap font-sans text-xs leading-relaxed p-3 text-body overflow-x-auto">{b.text}</pre>
-              </div>
-            ))}
-          </div>
-        </div>
-      ))}
-    </div>
-  </section>
-
-  <!-- Featured -->
-  <section class="mb-12 scroll-mt-56" id="featured" data-section="featured" data-project="writing">
-    <h2 class="font-mono text-xs font-bold text-muted uppercase tracking-widest mb-2">Featured · case studies & articles</h2>
-    <p class="text-xs text-muted mb-6">For LinkedIn Featured, Malt and proposals: title, link, one-line summary.</p>
-    <div class="space-y-8">
-      {featuredSections.map((s) => (
         <div>
           <h3 class="font-mono text-sm font-bold mb-3">{s.label}</h3>
           <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
